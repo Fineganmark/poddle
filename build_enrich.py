@@ -24,7 +24,7 @@ BRIEF = {
  "1719-act": "In 1719 Parliament ordered the watercourse cleaned, because mills, dyers and tanners were fouling and draining it.",
  "mills": "For about seven centuries the river turned the wheels of mills for flour, paper, cotton and linen.",
  "floods": "The Poddle has flooded for six centuries; a scheme now stores water upstream to protect over 800 properties.",
- "planning-record": "Facts from the flood scheme’s planning application and four local planning files, placed on a map.",
+ "planning-record": "Facts from the flood scheme’s planning application and five local planning files, placed on a map.",
 }
 P_ = "planning-record.html#"
 PLAN = {
@@ -36,7 +36,7 @@ PLAN = {
  "dodder-overflow": [("the-scheme-place-by-place", "The scheme, place by place: Whitehall Park and the overflow"), ("the-official-record-of-the-watercourses", "The official record of the watercourses")],
  "kimmage-manor": [("the-mills-in-the-report", "The mills in the report")],
  "ravensdale": [("the-scheme-place-by-place", "The scheme, place by place: the Ravensdale storage"), ("the-mills-in-the-report", "The mills in the report")],
- "stone-boat": [("the-river-s-history-from-the-heritage-chapter", "The river’s history, from the heritage chapter"), ("the-official-record-of-the-watercourses", "The official record of the watercourses")],
+ "stone-boat": [("the-river-s-history-from-the-heritage-chapter", "The river’s history, from the heritage chapter"), ("the-official-record-of-the-watercourses", "The official record of the watercourses"), ("dolphin-s-barn-street-the-pipes-behind-the-shop", "Dolphin’s Barn Street: the City Watercourse dug up")],
  "mount-argus": [("the-scheme-place-by-place", "The scheme, place by place: Mount Argus Close"), ("the-mills-in-the-report", "The mills in the report")],
  "mount-jerome": [("flood-history-in-the-report", "Flood history in the report"), ("the-mills-in-the-report", "The mills in the report")],
  "st-patricks": [("floods-back-to-1905", "Floods back to 1905"), ("blackpitts-the-culvert-on-the-drawings", "Blackpitts: the culvert on the drawings"), ("new-row-south-the-culvert-and-the-mill-race", "New Row South: the culvert and the mill race"), ("donore-avenue-keeping-clear-of-the-culvert", "Donore Avenue: keeping clear of the culvert")],
@@ -48,8 +48,8 @@ PLAN = {
  "origins": [("the-river-in-numbers", "The river in numbers"), ("the-river-s-history-from-the-heritage-chapter", "The river’s history, from the heritage chapter")],
  "first-diversion": [("the-river-s-history-from-the-heritage-chapter", "The river’s history, from the heritage chapter")],
  "second-diversion": [("the-river-s-history-from-the-heritage-chapter", "The river’s history, from the heritage chapter"), ("the-official-record-of-the-watercourses", "The official record of the watercourses")],
- "city-watercourse": [("the-official-record-of-the-watercourses", "The official record of the watercourses"), ("what-the-digs-found", "What the digs found")],
- "1719-act": [("the-official-record-of-the-watercourses", "The official record of the watercourses")],
+ "city-watercourse": [("the-official-record-of-the-watercourses", "The official record of the watercourses"), ("what-the-digs-found", "What the digs found"), ("dolphin-s-barn-street-the-pipes-behind-the-shop", "Dolphin’s Barn Street: the Pipes behind the shop, and Spring Bridge")],
+ "1719-act": [("the-official-record-of-the-watercourses", "The official record of the watercourses"), ("dolphin-s-barn-street-the-pipes-behind-the-shop", "Dolphin’s Barn Street: tanners beside the watercourse")],
  "mills": [("the-mills-in-the-report", "The mills in the report"), ("new-row-south-the-culvert-and-the-mill-race", "New Row South: a culverted mill race found on site")],
  "floods": [("flood-history-in-the-report", "Flood history in the report"), ("floods-back-to-1905", "Floods back to 1905"), ("options-and-the-edge-of-the-scheme", "Options and the edge of the scheme"), ("culverts-and-where-the-river-comes-up", "Culverts, and where the river comes up")],
 }

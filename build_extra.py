@@ -189,6 +189,7 @@ PLAN = [
  ("2768/09", "Tenters, Blackpitts", 53.3367, -6.2756, "Drawings for the Tenters development, 2009: long sections through the culverts about 2 m below the street.", "blackpitts-the-culvert-on-the-drawings"),
  ("4156/06", "Donore Avenue", 53.3372, -6.2812, "2006 plans: culvert crossing the old printing works, with a 6 m keep-clear strip.", "donore-avenue-keeping-clear-of-the-culvert"),
  ("4423/19", "27–29 New Row South", 53.3371, -6.2769, "2019 plans: culvert and culverted mill race under the site; 3 m clear each side; Dutch Billy houses found below the slab.", "new-row-south-the-culvert-and-the-mill-race"),
+ ("3853/17", "43–50 Dolphin’s Barn Street", 53.3349, -6.2900, "2017 plans: the City Watercourse runs just west of the site; a dig nearby found it 1 m wide inside, between limestone walls, with a sewer laid down its middle.", "dolphin-s-barn-street-the-pipes-behind-the-shop"),
  ("4223/18", "Ship Street Great", 53.3416, -6.2692, "2018 plans: the Poddle’s line through the city near the Castle, with a Dublin City Council drainage record map.", "ship-street-and-the-castle-the-line-through-the-city"),
 ]
 PLANDATA = json.dumps(dict(river=river, channels=CHANNELS, works=WORKS, files=PLAN), ensure_ascii=False)

@@ -18,7 +18,7 @@
     poddleFlow(map, [{ group: flowLayer, color: river, weight: 4, lines: blue }, { group: flowLayer, color: red, weight: 3, lines: reds }]);
   }
   var bounds = [];
-  var dirs = { "2768/09": ["bottom", [0, 10]], "4423/19": ["top", [0, -10]], "4156/06": ["bottom", [0, 10]], "4223/18": ["left", [-10, 0]] };
+  var dirs = { "2768/09": ["bottom", [0, 10]], "4423/19": ["top", [0, -10]], "4156/06": ["bottom", [0, 10]], "4223/18": ["left", [-10, 0]], "3853/17": ["left", [-10, 0]] };
   PLAN.files.forEach(function (f) {
     var d = dirs[f[0]] || ["right", [10, 0]];
     var icon = L.divIcon({ className: "pin-dig", iconSize: [18, 18], iconAnchor: [9, 9] });
