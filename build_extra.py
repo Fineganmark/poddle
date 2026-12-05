@@ -16,7 +16,7 @@ MILLS = [
  ("Mount Argus mills", 53.3226, -6.2841, "Paper mill, and a flour mill on Mount Argus Road that became a laundry.", "mount-argus"),
  ("Harold’s Cross Park watermill", 53.3246, -6.2789, "One of several 19th-century mills in the village.", "harolds-cross-park"),
  ("Greenmount Mills and the Hospice mill pond", 53.3283, -6.2800, "Greenmount: a corn mill, then a cotton mill by 1807, enlarged by the Pim family. Beside it, the mill pond by Our Lady’s Hospice shown on the 1910 Ordnance Survey map.", "greenmount"),
- ("Double mill, Mill Street", 53.3368, -6.2782, "Oil and flour mill linked to St Thomas’s Abbey. Approximate site.", "mill-street"),
+ ("Double mill, Mill Street", 53.33688, -6.27660, "Oil and flour mill linked to St Thomas’s Abbey. Its millstone, found when the Blackpitts student accommodation was built, is on show there.", "mill-street"),
  ("Medieval mill, Cross Poddle", 53.3386, -6.2725, "Beside St Nicholas’ Bridge, New Street.", "cross-poddle"),
 ]
 WORKS = [
@@ -43,7 +43,7 @@ CROSSINGS = [
 # Mark's own photographs, pinned where they were taken (Mark's phone locations, 5 Dec 2026).
 PHOTOS = [
  ("The Blackpitts millstone", 53.33696, -6.27677, "The old millstone recovered when the student accommodation was built, from the flour and oil mill that stood here from the 16th to the 19th century.", "photo-blackpitts-millstone", "blackpitts-millstone", "blackpitts.html#the-millstone-and-the-mill-stream-today"),
- ("Open channel at Blackpitts", 53.33632, -6.27746, "A short open stretch of channel between gabion walls at the western edge of the student accommodation.", "photo-blackpitts-open-channel", "blackpitts-open-channel", "blackpitts.html#the-millstone-and-the-mill-stream-today"),
+ ("The open Poddle at Blackpitts", 53.33632, -6.27746, "A short open stretch of the Poddle, between gabion walls at the western edge of the student accommodation.", "photo-blackpitts-open-channel", "blackpitts-open-channel", "blackpitts.html#the-millstone-and-the-mill-stream-today"),
 ]
 GAUGES = [
  ("09010", "Waldron’s Bridge, River Dodder", 53.30582, -6.26696),
@@ -162,7 +162,7 @@ MILL_PAGES = [
  ("mount-argus", "Mount Argus mills", "Mount Argus Road", "", "In the 19th century there was a paper mill here, and a flour mill on Mount Argus Road that later became a laundry. The Stone Boat, where the river divides, is nearby.", ["taylor"], ["jerome"]),
  ("harolds-cross-park", "Harold’s Cross Park watermill", "Harold’s Cross Park", "", "One of several 19th-century watermills in Harold’s Cross village. Another was a flour mill by the gates of Mount Jerome.", ["os1843h"], ["jerome"]),
  ("greenmount", "Greenmount Mills and the Hospice mill pond", "Greenmount and Our Lady’s Hospice, Harold’s Cross", "", "The National Monuments Service records a mill site here. Greenmount was a corn mill that became a cotton mill by 1807 and was enlarged by the Quaker Pim family for cotton and linen. Beside it, a mill pond by Our Lady’s Hospice is shown on the 1910 Ordnance Survey map, and Rev. Myles Ronan’s 1927 map shows a mill pond and a Wood Mill on this part of the river, with the dotted line of an older water course beside them. Greenmount’s mill pond was among the last to disappear, covered over in the late 1960s. The lanes around it now hold small businesses.", ["ronan", "os1906mj"], ["greenmount"]),
- ("mill-street", "Double mill, Mill Street", "Mill Street and Sweeney’s Lane", "Approximate site", "An oil and flour mill, linked to St Thomas’s Abbey, which gave Mill Street its name. Mill Street is first mentioned in 1711. By 1830 the street had several tanners and a fancy weaver, and by 1880 five tanners and a parchment maker. A split millstone recovered during the excavation for the Blackpitts student accommodation now stands by its courtyard steps; its plaque says the flour and oil mill worked on that site from the 16th century to the 19th, and the paving to the south of the courtyard marks the line of its mill stream.", ["valuation"], ["blackpitts-millstone"]),
+ ("mill-street", "Double mill, Mill Street", "Mill Street and Blackpitts", "", "An oil and flour mill, linked to St Thomas’s Abbey, which gave Mill Street its name. Mill Street is first mentioned in 1711. By 1830 the street had several tanners and a fancy weaver, and by 1880 five tanners and a parchment maker. A split millstone recovered during the excavation for the Blackpitts student accommodation now stands by its courtyard steps; its plaque says the flour and oil mill worked on that site from the 16th century to the 19th, and the paving to the south of the courtyard marks the line of its mill stream.", ["valuation"], ["blackpitts-millstone"]),
  ("cross-poddle", "Medieval mill, Cross Poddle", "New Street, beside St Nicholas’ Bridge", "", "A medieval mill beside St Nicholas’ Bridge, outside St Nicholas’ Gate, at the junction of New Street, Patrick Street and Kevin Street. The old Cross Poddle ran beside it. In 1990 an excavation near Patrick Street led by Claire Walsh uncovered the timbers of a 13th-century corn mill.", ["valuation"], []),
 ]
 def mill_fig(kind, key):
