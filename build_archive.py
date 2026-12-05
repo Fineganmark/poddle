@@ -77,7 +77,12 @@ NEW_STOPS = [
  dict(slug="blackpitts", name="Blackpitts", place="Clanbrassil Street and Warrenmount",
       teaser="Tanners’ pits, mill streams and a river that marked a boundary.",
       brief="North of the canal the river runs underground past Warrenmount to Blackpitts, a district of tanners and mills named after the pits along the stream.",
-      sections=_move, images=[]),
+      sections=_move + [("The millstone and the mill stream today", [
+       "The Blackpitts student accommodation, built in 2018 between Blackpitts and the wall of Warrenmount Convent, keeps two reminders of the river. By the courtyard steps stands an old millstone, split in two, recovered during the excavation of the site. Its plaque says it was a central part of a flour and oil mill that stood here from the 16th century to the 19th, powered by the old mill stream from the Poddle, and that the stream’s route is marked by the different paving to the south of the courtyard. That is the double mill for oil and flour that gave Mill Street its name.",
+       "Along the site’s western edge, under the old stone wall, the Poddle itself runs in the open for a short stretch, between gabion walls and overgrown with shrubs.",
+       '<p class="xlink"><a href="mill-sites.html#mill-street">The Mill Street mill →</a> · <a href="map.html?mill=photo-blackpitts-millstone">Where the photos were taken →</a></p>'])],
+      images=[("blackpitts-millstone", "The old millstone at the Blackpitts student accommodation, recovered when the site was excavated. Its plaque says it was part of a flour and oil mill on this site from the 16th to the 19th century, powered by the mill stream from the River Poddle. Photo: Mark Finegan, December 2026."),
+              ("blackpitts-open-channel", "The Poddle in the open, between gabion walls, under the old stone wall at the western edge of the Blackpitts student accommodation. Photo: Mark Finegan, December 2026.")]),
  dict(slug="cross-poddle", name="Cross Poddle", place="New Row and Dean Street",
       teaser="Where six streets met at the old crossing of the river.",
       brief="The Poddle’s old crossing at Dean Street, once called Cross Poddle, and the covered channels known as the Poddle Hole.",
