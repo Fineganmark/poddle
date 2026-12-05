@@ -40,10 +40,9 @@ CROSSINGS = [
  ("Abbey Stream at Parnell Road", 53.33016, -6.27984, "The Abbey Stream passes under the Grand Canal here, about 180 m west of the Poddle’s own siphon. Monitoring at 25 Parnell Road in 2003 found a manhole onto a fast-flowing watercourse at least 5 m down, deep enough to pass beneath the canal, so it most likely crosses in a siphon like the Poddle. Position from the mapped line of the stream.", "mount-jerome.html#under-the-grand-canal", None),
  ("City Watercourse at Dolphin’s Barn", 53.33212, -6.29280, "The City Watercourse reached the canal just east of Dolphin’s Barn Bridge. In 1937 it ran underground for 400 yards from above Rutland Cottages and emptied into the canal here; today the Grand Canal drainage tunnel intercepts it. Position approximate.", "mount-jerome.html#the-siphon-today", None),
 ]
-# Mark's own photographs, pinned where they were taken. Open channel: Mark's phone location, 5 Dec 2026.
-# Millstone: placed on the site for now (the uploaded copy had no GPS); move it once Mark gives the spot.
+# Mark's own photographs, pinned where they were taken (Mark's phone locations, 5 Dec 2026).
 PHOTOS = [
- ("The Blackpitts millstone", 53.33640, -6.27570, "The old millstone recovered when the student accommodation was built, from the flour and oil mill that stood here from the 16th to the 19th century. Position approximate.", "photo-blackpitts-millstone", "blackpitts-millstone", "blackpitts.html#the-millstone-and-the-mill-stream-today"),
+ ("The Blackpitts millstone", 53.33696, -6.27677, "The old millstone recovered when the student accommodation was built, from the flour and oil mill that stood here from the 16th to the 19th century.", "photo-blackpitts-millstone", "blackpitts-millstone", "blackpitts.html#the-millstone-and-the-mill-stream-today"),
  ("Open channel at Blackpitts", 53.33632, -6.27746, "A short open stretch of channel between gabion walls at the western edge of the student accommodation.", "photo-blackpitts-open-channel", "blackpitts-open-channel", "blackpitts.html#the-millstone-and-the-mill-stream-today"),
 ]
 GAUGES = [
