@@ -130,6 +130,18 @@
   });
   crossings.addTo(map);
 
+  // Photos taken on the river, pinned where they were taken
+  var photos = L.layerGroup();
+  (DATA.photos || []).forEach(function (p) {
+    var icon = L.divIcon({ className: "pin-photo", iconSize: [14, 14], iconAnchor: [7, 7] });
+    var mk = L.marker([p[1], p[2]], { icon: icon, title: p[0] })
+      .bindPopup("<div class=\"pop\"><img src=\"" + p[5] + "\" alt=\"" + esc(p[0]) + "\" loading=\"lazy\"><p class=\"pk\">Photo taken here</p><h3>" + esc(p[0]) + "</h3><p>" + esc(p[3]) +
+        " Photo: Mark Finegan, December 2026.</p><a href=\"" + p[6] + "\">Read more →</a></div>", { maxWidth: 260 })
+      .addTo(photos);
+    byId[p[4]] = mk;
+  });
+  photos.addTo(map);
+
   var gauges = L.layerGroup();
   DATA.gauges.forEach(function (g) {
     var icon = L.divIcon({ className: "pin-gauge", iconSize: [16, 16], iconAnchor: [8, 8] });
@@ -141,7 +153,7 @@
 
   var layerCtl = L.control.layers(null, {
     "The river": riverLayer, "Abbey Stream": groups.abbey, "City Watercourse, Tenter and Commons Waters": groups.watercourse, "Dodder Overflow": groups.overflow, "River walk stops": stops, "Mill sites": mills, "Canal crossings": crossings,
-    "Flood scheme works": works, "Archaeology and monuments": digs, "Dodder gauges": gauges
+    "Flood scheme works": works, "Archaeology and monuments": digs, "Photos": photos, "Dodder gauges": gauges
   }, { collapsed: false }).addTo(map);
   // The tick boxes sit in the box below the map, so they never cover it.
   var below = document.getElementById("layers");
