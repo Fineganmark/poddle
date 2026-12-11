@@ -142,6 +142,25 @@
   });
   photos.addTo(map);
 
+  // Planning applications we have read: the site outline where we have it, otherwise a pin
+  var planning = L.layerGroup();
+  var plancol = "#b5541b";
+  (DATA.planning || []).forEach(function (f) {
+    var link = DATA.portal ? "<a href=\"" + DATA.portal + "\" rel=\"noopener\">Council planning file (search " + esc(f.ref) + ") →</a>" : "";
+    var html = "<div class=\"pop\"><p class=\"pk\">Planning application " + esc(f.ref) + "</p><h3>" + esc(f.name) + "</h3><p class=\"muted\">" + esc(f.addr) + ". " + esc(f.date) + ".</p><p>" + esc(f.what) + "</p><p>" + esc(f.why) + "</p>" +
+      (f.outline ? (f.approx ? "<p class=\"muted\">Outline approximate, drawn by us.</p>" : "<p class=\"muted\">Outline from the council’s site boundary.</p>") : "<p class=\"muted\">Pin placed from the site address.</p>") +
+      "<a href=\"planning-record.html#" + f.anchor + "\">What the planning file says →</a><br>" + link + "</div>";
+    var shape;
+    if (f.outline) {
+      shape = L.polygon(f.outline, { color: plancol, weight: 2, fillColor: plancol, fillOpacity: 0.18, dashArray: f.approx ? "5 4" : null });
+    } else {
+      shape = L.marker([f.lat, f.lon], { icon: L.divIcon({ className: "pin-plan", iconSize: [14, 14], iconAnchor: [7, 7] }), title: f.ref + " " + f.name });
+    }
+    shape.bindPopup(html, { maxWidth: 280 }).addTo(planning);
+    byId[f.id] = shape;
+  });
+  planning.addTo(map);
+
   var gauges = L.layerGroup();
   DATA.gauges.forEach(function (g) {
     var icon = L.divIcon({ className: "pin-gauge", iconSize: [16, 16], iconAnchor: [8, 8] });
@@ -153,7 +172,7 @@
 
   var layerCtl = L.control.layers(null, {
     "The river": riverLayer, "Abbey Stream": groups.abbey, "City Watercourse, Tenter and Commons Waters": groups.watercourse, "Dodder Overflow": groups.overflow, "River walk stops": stops, "Mill sites": mills, "Canal crossings": crossings,
-    "Flood scheme works": works, "Archaeology and monuments": digs, "Photos": photos, "Dodder gauges": gauges
+    "Flood scheme works": works, "Archaeology and monuments": digs, "Planning applications": planning, "Photos": photos, "Dodder gauges": gauges
   }, { collapsed: false }).addTo(map);
   // The tick boxes sit in the box below the map, so they never cover it.
   var below = document.getElementById("layers");
@@ -164,7 +183,7 @@
   home();
   if (window.poddleMapSafe) poddleMapSafe(map, home);
   var q = /[?&]mill=([\w-]+)/.exec(location.search);
-  if (q && byId[q[1]]) { var mk = byId[q[1]]; map.setView(mk.getLatLng(), 17); mk.openPopup(); }
+  if (q && byId[q[1]]) { var mk = byId[q[1]]; if (mk.getBounds) map.fitBounds(mk.getBounds(), { maxZoom: 18, padding: [40, 40] }); else map.setView(mk.getLatLng(), 17); mk.openPopup(); }
   // ?at=lat,lon&n=Name drops a temporary marker for one place on the walk or a meander (no extra layer)
   var at = /[?&]at=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);
   if (at) {
