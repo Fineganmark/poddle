@@ -142,21 +142,25 @@
   });
   photos.addTo(map);
 
-  // Planning applications we have read: the site outline where we have it, otherwise a pin
+  // Planning applications along the river: the site outline where we have it, otherwise a pin.
+  // Files written up on the planning-record page are in colour and link there; the rest are grey until we read them.
   var planning = L.layerGroup();
-  var plancol = "#b5541b";
+  var P = DATA.portals || {};
   (DATA.planning || []).forEach(function (f) {
-    var link = DATA.portal ? "<a href=\"" + DATA.portal + "\" rel=\"noopener\">Council planning file (search " + esc(f.ref) + ") →</a>" : "";
+    var col = f.anchor ? "#b5541b" : "#8a8a8a";
+    var src = [];
+    if (f.acp) src.push("<a href=\"" + P.ACP + f.acp + "\" rel=\"noopener\">Appeal file, An Coimisiún Pleanála →</a>");
+    if (P[f.council]) src.push("<a href=\"" + P[f.council] + "\" rel=\"noopener\">" + (f.council === "SDCC" ? "South Dublin" : "Dublin City") + " Council planning search (" + esc(f.ref) + ") →</a>");
     var html = "<div class=\"pop\"><p class=\"pk\">Planning application " + esc(f.ref) + "</p><h3>" + esc(f.name) + "</h3><p class=\"muted\">" + esc(f.addr) + ". " + esc(f.date) + ".</p><p>" + esc(f.what) + "</p><p>" + esc(f.why) + "</p>" +
-      (f.outline ? (f.approx ? "<p class=\"muted\">Outline approximate, drawn by us.</p>" : "<p class=\"muted\">Outline from the council’s site boundary.</p>") : "<p class=\"muted\">Pin placed from the site address.</p>") +
-      "<a href=\"planning-record.html#" + f.anchor + "\">What the planning file says →</a><br>" + link + "</div>";
+      "<p class=\"muted\">" + (f.outline ? (f.approx ? "Outline approximate, drawn by us." : "Outline from the council’s site boundary.") : "Pin placed from the site address, so approximate.") + (f.anchor ? "" : " Not yet written up on this site.") + "</p>" +
+      (f.anchor ? "<a href=\"planning-record.html#" + f.anchor + "\">What the planning file says →</a><br>" : "") + src.join("<br>") + "</div>";
     var shape;
     if (f.outline) {
-      shape = L.polygon(f.outline, { color: plancol, weight: 2, fillColor: plancol, fillOpacity: 0.18, dashArray: f.approx ? "5 4" : null });
+      shape = L.polygon(f.outline, { color: col, weight: 2, fillColor: col, fillOpacity: 0.18, dashArray: f.approx ? "5 4" : null });
     } else {
-      shape = L.marker([f.lat, f.lon], { icon: L.divIcon({ className: "pin-plan", iconSize: [14, 14], iconAnchor: [7, 7] }), title: f.ref + " " + f.name });
+      shape = L.marker([f.lat, f.lon], { icon: L.divIcon({ className: f.anchor ? "pin-plan" : "pin-plan pin-plan-grey", iconSize: [14, 14], iconAnchor: [7, 7] }), title: f.ref + " " + f.name });
     }
-    shape.bindPopup(html, { maxWidth: 280 }).addTo(planning);
+    shape.bindPopup(html, { maxWidth: 290 }).addTo(planning);
     byId[f.id] = shape;
   });
   planning.addTo(map);

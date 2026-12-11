@@ -393,6 +393,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 600px) { .wb { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } .wb-d { display: none; } .wb .buy { padding: 8px; font-size: .8rem; } .facts strong { font-size: 1.35rem; } }
 @media (max-width: 760px) { .shop-hero-in, .set-panel { grid-template-columns: minmax(0, 1fr); } .shop-hero-fig { order: -1; } }
 .k-plan, .pin-plan { width: 11px; height: 11px; background: rgba(181,84,27,.25); border: 2px solid #b5541b; border-radius: 2px; box-sizing: content-box; }
+.k-plan-grey, .pin-plan-grey { background: rgba(138,138,138,.25); border-color: #8a8a8a; }
 .k-photo, .pin-photo { width: 10px; height: 10px; background: #2e7d4f; border: 2px solid var(--paper); border-radius: 50%; box-sizing: content-box; box-shadow: 0 0 0 1px var(--ink); }
 .k-cross, .pin-cross { width: 12px; height: 12px; background: var(--river); border: 2px solid var(--paper); border-radius: 0 0 8px 8px; box-sizing: content-box; box-shadow: 0 0 0 1px var(--ink); }
 .fig.diagram { margin: 18px 0 6px; max-width: 100%; }
