@@ -142,6 +142,29 @@
   });
   photos.addTo(map);
 
+  // Planning applications along the river: the site outline where we have it, otherwise a pin.
+  // Files written up on the planning-record page are in colour and link there; the rest are grey until we read them.
+  var planning = L.layerGroup();
+  var P = DATA.portals || {};
+  (DATA.planning || []).forEach(function (f) {
+    var col = f.anchor ? "#b5541b" : "#8a8a8a";
+    var src = [];
+    if (f.acp) src.push("<a href=\"" + P.ACP + f.acp + "\" rel=\"noopener\">Appeal file, An Coimisiún Pleanála →</a>");
+    if (P[f.council]) src.push("<a href=\"" + P[f.council] + "\" rel=\"noopener\">" + (f.council === "SDCC" ? "South Dublin" : "Dublin City") + " Council planning search (" + esc(f.ref) + ") →</a>");
+    var html = "<div class=\"pop\"><p class=\"pk\">Planning application " + esc(f.ref) + "</p><h3>" + esc(f.name) + "</h3><p class=\"muted\">" + esc(f.addr) + ". " + esc(f.date) + ".</p><p>" + esc(f.what) + "</p><p>" + esc(f.why) + "</p>" +
+      "<p class=\"muted\">" + (f.outline ? (f.approx ? "Outline approximate, drawn by us." : "Outline from the council’s site boundary.") : "Pin placed from the site address, so approximate.") + (f.anchor ? "" : " Not yet written up on this site.") + "</p>" +
+      (f.anchor ? "<a href=\"planning-record.html#" + f.anchor + "\">What the planning file says →</a><br>" : "") + src.join("<br>") + "</div>";
+    var shape;
+    if (f.outline) {
+      shape = L.polygon(f.outline, { color: col, weight: 2, fillColor: col, fillOpacity: 0.18, dashArray: f.approx ? "5 4" : null });
+    } else {
+      shape = L.marker([f.lat, f.lon], { icon: L.divIcon({ className: f.anchor ? "pin-plan" : "pin-plan pin-plan-grey", iconSize: [14, 14], iconAnchor: [7, 7] }), title: f.ref + " " + f.name });
+    }
+    shape.bindPopup(html, { maxWidth: 290 }).addTo(planning);
+    byId[f.id] = shape;
+  });
+  planning.addTo(map);
+
   var gauges = L.layerGroup();
   DATA.gauges.forEach(function (g) {
     var icon = L.divIcon({ className: "pin-gauge", iconSize: [16, 16], iconAnchor: [8, 8] });
@@ -153,7 +176,7 @@
 
   var layerCtl = L.control.layers(null, {
     "The river": riverLayer, "Abbey Stream": groups.abbey, "City Watercourse, Tenter and Commons Waters": groups.watercourse, "Dodder Overflow": groups.overflow, "River walk stops": stops, "Mill sites": mills, "Canal crossings": crossings,
-    "Flood scheme works": works, "Archaeology and monuments": digs, "Photos": photos, "Dodder gauges": gauges
+    "Flood scheme works": works, "Archaeology and monuments": digs, "Planning applications": planning, "Photos": photos, "Dodder gauges": gauges
   }, { collapsed: false }).addTo(map);
   // The tick boxes sit in the box below the map, so they never cover it.
   var below = document.getElementById("layers");
@@ -164,7 +187,7 @@
   home();
   if (window.poddleMapSafe) poddleMapSafe(map, home);
   var q = /[?&]mill=([\w-]+)/.exec(location.search);
-  if (q && byId[q[1]]) { var mk = byId[q[1]]; map.setView(mk.getLatLng(), 17); mk.openPopup(); }
+  if (q && byId[q[1]]) { var mk = byId[q[1]]; if (mk.getBounds) map.fitBounds(mk.getBounds(), { maxZoom: 18, padding: [40, 40] }); else map.setView(mk.getLatLng(), 17); mk.openPopup(); }
   // ?at=lat,lon&n=Name drops a temporary marker for one place on the walk or a meander (no extra layer)
   var at = /[?&]at=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);
   if (at) {

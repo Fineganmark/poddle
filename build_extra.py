@@ -86,7 +86,79 @@ CHANNELS = [
       c=[[53.30671, -6.31738], [53.30664, -6.31572], [53.30672, -6.31447], [53.3068, -6.3138], [53.3069, -6.3127], [53.3065, -6.3117], [53.3055, -6.3112], [53.3056, -6.3108], [53.3060, -6.3068], [53.30495, -6.29968], [53.30530, -6.29880], [53.30585, -6.29760]],
       note="Traced from the flood scheme’s map of the Lakeland Overflow: it leaves the Poddle where the river bends north-east beside Whitehall Park, runs past Wainsfort Manor and along College Drive, crosses Wainsfort Road, turns north-east at Fortfield Road and ends at the lake in the grounds of Terenure College (the Lakelands), which drains to the Dodder at Bushy Park. The 1911 Ordnance Survey map shows the same lake at Lakelands Park, and appears to show a small stream taken off the Poddle near Whitehall and flowing east past Wainsfort, an older version of the same idea. Route traced by eye, so approximate."),
 ]
-MAPDATA = json.dumps(dict(river=river, stops=stops_js, mills=MILLS, works=WORKS, digs=DIGS, gauges=GAUGES, channels=CHANNELS, crossings=CROSSINGS, meanders=MEANDERS_JS, photos=[p[:5] + (small('img/' + p[5] + '.jpg'),) + p[6:] for p in PHOTOS]), ensure_ascii=False)
+# Planning applications we have read, for the map's "Planning applications" layer and the planning-record page map.
+# outline: site boundary as [[lat, lon], ...] (None = pin only); approx: True if the outline is drawn by us, not the council's red line.
+DCC_PORTAL = "https://planning.agileapplications.ie/dublincity"
+SDCC_PORTAL = "https://sdcc.ie/en/services/planning-building-control/online-planning/"
+ACP_CASE = "https://www.pleanala.ie/en-ie/case/"
+PLANNING = [
+ dict(id="plan-abp-306725-20", ref="ABP-306725-20", council="ABP", name="River Poddle Flood Alleviation Scheme", addr="Tymon Park to Mount Argus, Harold’s Cross", lat=53.30410, lon=-6.33720, date="Lodged 21 February 2020; granted",
+      what="The flood scheme by South Dublin County Council and Dublin City Council, with the OPW: storage at Tymon Lake, walls and channel works down to Mount Argus.",
+      why="The whole river: its planning report is the source for much of this site, from flood history to culverts, mills and archaeology. The pin is at the Tymon Lake storage; the works are on the map as Flood scheme works.",
+      short="", anchor="where-this-comes-from", outline=None, approx=True, acp="306725"),
+ dict(id="plan-2768-09", ref="2768/09", council="DCC", name="Tenters, Blackpitts", addr="Tenters, Blackpitts, Dublin 8", lat=53.3367, lon=-6.2756, date="Lodged 9 April 2009",
+      what="Tenters development for BAM Property: housing on the old tannery ground at Blackpitts and Mill Street.",
+      why="Culvert: the engineers’ drawings show long sections through two existing Poddle culverts about 2 m below the street, and a new 1.8 m wide concrete box to reroute it. Archaeology: digs on the site found a brick culvert, river channel deposits and tannery remains.",
+      short="Drawings for the Tenters development, 2009: long sections through the culverts about 2 m below the street.",
+      anchor="blackpitts-the-culvert-on-the-drawings", outline=None, approx=True, acp=None),
+ dict(id="plan-4156-06", ref="4156/06", council="DCC", name="Donore Avenue", addr="Donore Avenue, Dublin 8 (old printing works)", lat=53.3372, lon=-6.2812, date="Lodged 21 July 2006",
+      what="Mixed-use development on the site of a printing works beside the White Swan Business Park.",
+      why="Culvert: the drainage drawing shows the culverted Poddle running diagonally across the site, with a strip marked “Poddle keep 6 m distance”.",
+      short="2006 plans: culvert crossing the old printing works, with a 6 m keep-clear strip.",
+      anchor="donore-avenue-keeping-clear-of-the-culvert", outline=None, approx=True, acp=None),
+ dict(id="plan-4423-19", ref="4423/19", council="DCC", name="27–29 New Row South", addr="27–29 New Row South, Dublin 8", lat=53.3371, lon=-6.2769, date="Lodged 2019; planner recommended grant, 30 March 2020",
+      what="Hotel and shared living, 4 to 8 storeys, round a protected former laundry, for TC Fumbally Properties.",
+      why="Culvert: the Poddle runs in a culvert along the site’s eastern edge, with a culverted mill race; 3 m kept clear each side. Flooding: small strip in Flood Zone B. Archaeology: three late 17th-century Dutch Billy houses found below the slab.",
+      short="2019 plans: culvert and culverted mill race under the site; 3 m clear each side; Dutch Billy houses found below the slab.",
+      anchor="new-row-south-the-culvert-and-the-mill-race", outline=None, approx=True, acp=None),
+ dict(id="plan-3853-17", ref="3853/17", council="DCC", name="43–50 Dolphin’s Barn Street", addr="43–50 Dolphin’s Barn Street, Dublin 8 (Aldi)", lat=53.3349, lon=-6.2900, date="Lodged 2017; granted on appeal (ABP-302149-18), 31 October 2018",
+      what="Aldi shop with apartments above and a basement.",
+      why="Watercourse: the City Watercourse (“the Pipes”) runs just outside the west boundary; a dig 40 m south found it 1 m wide inside, between limestone walls, with a sewer laid down its middle. Archaeology: the report’s old maps show a branch labelled “Poddle” crossing the street at Spring Bridge.",
+      short="2017 plans: the City Watercourse runs just west of the site; a dig nearby found it 1 m wide inside, between limestone walls, with a sewer laid down its middle.",
+      anchor="dolphin-s-barn-street-the-pipes-behind-the-shop", outline=None, approx=True, acp="302149"),
+ dict(id="plan-4223-18", ref="4223/18", council="DCC", name="Ship Street Great", addr="Ship Street Great and Chancery Lane, Dublin 8", lat=53.3416, lon=-6.2692, date="Lodged 22 October 2018",
+      what="Office and convention centre between Ship Street Great and Chancery Lane.",
+      why="Culvert: the engineering report describes the Poddle’s piped line past the city wall and round Dublin Castle, and includes a Dublin City Council drainage record map of the streets around the site.",
+      short="2018 plans: the Poddle’s line through the city near the Castle, with a Dublin City Council drainage record map.",
+      anchor="ship-street-and-the-castle-the-line-through-the-city", outline=None, approx=True, acp=None),
+ dict(id="plan-sd168-0003", ref="SD168/0003 (as printed; may be SD16A/0003)", council="SDCC", name="Castletymon Library", addr="Castletymon Road, Tallaght", lat=53.2968, lon=-6.345, date="Built 2019 to 2020",
+      what="Public library (council Part VIII scheme).", why="The flood scheme’s planning report says the site is “adjacent to the River Poddle”.", anchor=None, outline=None, approx=True, acp=None),
+ dict(id="plan-sd16a-0257", ref="SD16A/0257 and SD19A/0289", council="SDCC", name="Scoil Aonghusa, Balrothery", addr="Balrothery, Tallaght", lat=53.2862, lon=-6.344, date="Granted 2016 and 2019",
+      what="School extension (done December 2017) and a temporary prefab classroom.", why="Listed in the flood scheme’s planning history; mostly more than 100 m from the river.", anchor=None, outline=None, approx=True, acp=None),
+ dict(id="plan-sd18a-0360", ref="SD18A/0360", council="SDCC", name="Terenure Badminton Club", addr="Whitehall Road, Dublin 12", lat=53.3062, lon=-6.305, date="Deemed withdrawn",
+      what="Seven houses.", why="Listed in the flood scheme’s planning history.", anchor=None, outline=None, approx=True, acp=None),
+ dict(id="plan-sd24a-0059", ref="SD24A/0059 and SD23A/0111", council="SDCC", name="180 Whitehall Road", addr="180 Whitehall Road, Dublin 12", lat=53.307, lon=-6.316, date="Refused 2023 and 14 May 2024; appeal ABP-319916-24",
+      what="A house to the rear of No. 180.", why="Flooding: “located adjacent to the River Poddle and within the fluvial Flood Zone A and B”, overlapping the Poddle riparian corridor; refused for flood risk.", anchor=None, outline=None, approx=True, acp='319916'),
+ dict(id="plan-sd22a-0094", ref="SD22A/0094", council="SDCC", name="42 Whitehall Road", addr="42 Whitehall Road, Terenure, Dublin 12", lat=53.3083, lon=-6.309, date="Refused 26 May 2022; appeal ABP-313855-22",
+      what="Infill house.", why="Flooding: a third party said it is “within the fluvial flood zone of the River Poddle”.", anchor=None, outline=None, approx=True, acp='313855'),
+ dict(id="plan-3193-19", ref="3193/19", council="DCC", name="KCR Estate, Ravensdale Park", addr="Unit 1, KCR Estate, Ravensdale Park, Kimmage", lat=53.3128, lon=-6.2985, date="Lodged 2019",
+      what="12 apartments.", why="The flood scheme report says it is “in the vicinity of the River Poddle”.", anchor=None, outline=None, approx=True, acp=None),
+ dict(id="plan-lrd6018-22-s3", ref="LRD6018/22-S3", council="DCC", name="Carlisle site, 208 apartments", addr="Kimmage Road West, Dublin 12", lat=53.315, lon=-6.304, date="Granted 2023, quashed May 2025, granted again October 2025 (ACP-322982-25)",
+      what="208 apartments.", why="Flooding: residents raised “flooding from the Poddle River”.", anchor=None, outline=None, approx=True, acp='322982'),
+ dict(id="plan-weblrd6073-25-s3b", ref="WEBLRD6073/25-S3B", council="DCC", name="Carlisle site, 145 apartments", addr="Kimmage Road West, Dublin 12", lat=53.3146, lon=-6.3032, date="DCC granted August 2025; appeal ACP-323664-25",
+      what="145 apartments.", why="Flooding: residents cited “the flooding history of the Poddle River”.", anchor=None, outline=None, approx=True, acp='323664'),
+ dict(id="plan-mount-argus-lands", ref="No reference found", council="DCC", name="Mount Argus church lands", addr="Kimmage Road Lower, Harold’s Cross", lat=53.3222, lon=-6.2862, date="Being built in 2020",
+      what="Large housing scheme.", why="Culvert and channel: the river runs through the site, with “two new road bridges and concrete channels”.", anchor=None, outline=None, approx=True, acp=None),
+ dict(id="plan-3739-20", ref="3739/20", council="DCC", name="Lot 1, Mount Argus Road", addr="Kimmage Road Lower and Mount Argus Road", lat=53.3214, lon=-6.2878, date="Granted 17 November 2021",
+      what="Retention of gates and railings.", why="The file does not mention the Poddle; it is on the river’s line at Mount Argus.", anchor=None, outline=None, approx=True, acp='309422'),
+ dict(id="plan-abp-309442", ref="ABP-309442, ABP-308842, ABP-312274-21", council="DCC", name="Mount Argus, church grounds", addr="Mount Argus, Harold’s Cross", lat=53.3229, lon=-6.285, date="Not known",
+      what="Retention works, 21 homes and 22 apartments.", why="Named in the flood scheme inspector’s report; not checked.", anchor=None, outline=None, approx=True, acp='312274'),
+ dict(id="plan-3400-23", ref="3400/23 and 2027/17", council="DCC", name="69D Donore Avenue", addr="69D Donore Avenue, Dublin 8", lat=53.3356, lon=-6.2838, date="Refused by DCC (river setback); appeal ABP-318518-23",
+      what="68 apartments and two shops (2023); an earlier scheme in 2017.", why="Culvert: “a culverted section of the River Poddle crosses the site” for about 20 m; the Abbey Stream setback was about 5 m in 2017.", anchor=None, outline=None, approx=True, acp='318518'),
+ dict(id="plan-4261-03", ref="4261/03", council="DCC", name="White Swan Business Park", addr="Donore Avenue / South Circular Road, Dublin 8", lat=53.3376, lon=-6.2798, date="Granted 2003",
+      what="Business park works.", why="Included a “new guardrail to the River Poddle”.", anchor=None, outline=None, approx=True, acp=None),
+ dict(id="plan-2475-18", ref="2475/18", council="DCC", name="St Teresa’s Gardens", addr="Donore Avenue, Dublin 8", lat=53.3346, lon=-6.2864, date="Part 8, 2018; LDA scheme ABP-315306",
+      what="Demolition, then 543 homes.", why="The flood scheme has works here; the part of the report we read does not mention the Poddle.", anchor=None, outline=None, approx=True, acp='315306'),
+ dict(id="plan-3826-22", ref="3826/22 and 3389/05", council="DCC", name="Sweeney’s Terrace", addr="Sweeney’s Terrace, Dublin 8", lat=53.336, lon=-6.2772, date="DCC granted 7 October 2022; appeal ABP-314978-22",
+      what="25 apartments; earlier permissions in 2005.", why="Culvert: “the River Poddle which is largely culverted”; plans to culvert an exposed 2 m length, with 360 sq m of open space along the river. A 2005 condition gave public access to the exposed river from the laneway.", anchor=None, outline=None, approx=True, acp='314978'),
+ dict(id="plan-abp-303436-19", ref="ABP-303436-19", council="DCC", name="Sweeney’s Corner", addr="Mill Street and Clarence Mangan Road, Dublin 8", lat=53.3363, lon=-6.276, date="Granted April 2019 (not checked)",
+      what="Student beds and 37 build-to-rent flats.", why="Culvert: the Poddle runs east–west at the south end of the site and enters a culvert at the eastern boundary; flood wall recladding.", anchor=None, outline=None, approx=True, acp='303436'),
+ dict(id="plan-3475-14", ref="3475/14", council="DCC", name="10 Mill Street and Warrenmount Lane", addr="Mill Street, Dublin 8", lat=53.337, lon=-6.277, date="Granted (dates conflict between sources); appeal PL29S.244805",
+      what="Student housing and offices.", why="Culvert: reported to “realign the existing River Poddle overflow culvert” (not checked).", anchor=None, outline=None, approx=True, acp='244805'),
+ dict(id="plan-4685-05", ref="4685/05", council="DCC", name="Tenters archway", addr="Tenters, Blackpitts, Dublin 8", lat=53.3364, lon=-6.2752, date="2005",
+      what="Underpinning to keep an old archway.", why="Named on the 2009 culvert drawings for the Tenters development.", anchor=None, outline=None, approx=True, acp=None),
+]
+MAPDATA = json.dumps(dict(river=river, stops=stops_js, mills=MILLS, works=WORKS, digs=DIGS, gauges=GAUGES, channels=CHANNELS, crossings=CROSSINGS, meanders=MEANDERS_JS, photos=[p[:5] + (small('img/' + p[5] + '.jpg'),) + p[6:] for p in PHOTOS], planning=[{k: f[k] for k in ('id', 'ref', 'council', 'name', 'addr', 'lat', 'lon', 'date', 'what', 'why', 'anchor', 'outline', 'approx', 'acp')} for f in PLANNING], portals=dict(DCC=DCC_PORTAL, SDCC=SDCC_PORTAL, ACP=ACP_CASE)), ensure_ascii=False)
 
 map_body = (
  '<div class="wrap page"><header class="page-head"><p class="kicker">Map</p><h1>The Poddle on today’s map</h1>'
@@ -97,7 +169,7 @@ map_body = (
  '<li><span class="k k-open"></span>River, open channel</li><li><span class="k k-under"></span>River, underground</li>'
  '<li><span class="k k-water"></span>City Watercourse (approx.)</li><li><span class="k k-abbey"></span>Abbey Stream</li><li><span class="k k-commons"></span>Commons Water (approx.)</li><li><span class="k k-overflow"></span>Dodder Overflow (approx.)</li><li><span class="k k-flow" aria-hidden="true"><svg viewBox="0 0 26 14" width="26" height="14"><path d="M1 7h24" stroke="currentColor" stroke-width="4"/><path d="M10 2.5l5.5 4.5-5.5 4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Direction of flow</li><li><span class="k k-stop">1</span>River walk stop</li>'
  '<li><span class="k k-mill"></span>Mill site</li><li><span class="k k-works"></span>Flood scheme works</li>'
- '<li><span class="k k-cross"></span>Canal crossing</li><li><span class="k k-dig"></span>Archaeology and monuments</li><li><span class="k k-photo"></span>Photo taken here</li><li><span class="k k-pint">' + PINT_SVG.replace('width="24" height="32"', 'width="18" height="24"') + f'</span>Stop {WALK_N["meander-st-jamess-gate"]}: Guinness and St James’s Gate</li>' + '<li><span class="k k-meander"></span>Meander off the walk</li><li><span class="k k-gauge"></span>River gauge (Dodder)</li></ul></div>'
+ '<li><span class="k k-cross"></span>Canal crossing</li><li><span class="k k-dig"></span>Archaeology and monuments</li><li><span class="k k-photo"></span>Photo taken here</li><li><span class="k k-plan"></span>Planning file we have read</li><li><span class="k k-plan k-plan-grey"></span>Planning file, not yet read</li><li><span class="k k-pint">' + PINT_SVG.replace('width="24" height="32"', 'width="18" height="24"') + f'</span>Stop {WALK_N["meander-st-jamess-gate"]}: Guinness and St James’s Gate</li>' + '<li><span class="k k-meander"></span>Meander off the walk</li><li><span class="k k-gauge"></span>River gauge (Dodder)</li></ul></div>'
  '<p class="note">River line © OpenStreetMap contributors. The City Watercourse, Tenter Water and Dodder Overflow are approximate routes, not surveyed lines. The City Watercourse as far as the Grand Canal follows the OpenStreetMap line, which was drawn from old Ordnance Survey and Taylor maps, except between Clogher Road and Rutland House, where it is redrawn from the 1876 and 1909 Ordnance Survey sheets; from the canal at Dolphin’s Barn up the Back of the Pipes it is traced from the 1909 Ordnance Survey sheets. The drain off the City Watercourse at Rutland Avenue is traced from the 1909 Ordnance Survey sheet. The Tenter Water is drawn from Donore after Ronan (1927) and Jackson (1959). The rest of the City Watercourse, the Commons Water and the lower Abbey Stream follow the hand-drawn map of the <a href=\"sources.html#poddle-research\">Crumlin and Walkinstown History Group’s Poddle project</a>, which gives no source for its lines. The underground Poddle from Patrick Street to Wellington Quay, including the City Hall branch, is redrawn along today’s streets from written descriptions and a plan in McEntee and Corcoran, Ronan (1927) and Fitzgerald (1973); the route is theirs, but the exact line under each street is our best fit. Some mill sites are approximate too, and say so.</p>'
  '<noscript><p>The map needs JavaScript. The river walk is also listed on the <a href="walk.html">river walk page</a>.</p></noscript></div>'
  '<link rel="stylesheet" href="vendor/leaflet.css">'
@@ -191,16 +263,10 @@ mills_body = (
 write("mill-sites.html", shell("mill-sites", f"Mill sites · {SITE}", "The mills on the River Poddle, one by one, with historic maps and photographs of the sites today.", mills_body, "history.html"))
 
 # ---- planning-record page: clickable map of the files
-PLAN = [
- ("2768/09", "Tenters, Blackpitts", 53.3367, -6.2756, "Drawings for the Tenters development, 2009: long sections through the culverts about 2 m below the street.", "blackpitts-the-culvert-on-the-drawings"),
- ("4156/06", "Donore Avenue", 53.3372, -6.2812, "2006 plans: culvert crossing the old printing works, with a 6 m keep-clear strip.", "donore-avenue-keeping-clear-of-the-culvert"),
- ("4423/19", "27–29 New Row South", 53.3371, -6.2769, "2019 plans: culvert and culverted mill race under the site; 3 m clear each side; Dutch Billy houses found below the slab.", "new-row-south-the-culvert-and-the-mill-race"),
- ("3853/17", "43–50 Dolphin’s Barn Street", 53.3349, -6.2900, "2017 plans: the City Watercourse runs just west of the site; a dig nearby found it 1 m wide inside, between limestone walls, with a sewer laid down its middle.", "dolphin-s-barn-street-the-pipes-behind-the-shop"),
- ("4223/18", "Ship Street Great", 53.3416, -6.2692, "2018 plans: the Poddle’s line through the city near the Castle, with a Dublin City Council drainage record map.", "ship-street-and-the-castle-the-line-through-the-city"),
-]
+PLAN = [(f["ref"], f["name"], f["lat"], f["lon"], f["short"], f["anchor"], f["outline"], f["approx"]) for f in PLANNING if f.get("short")]
 PLANDATA = json.dumps(dict(river=river, channels=CHANNELS, works=WORKS, files=PLAN), ensure_ascii=False)
 _pm = ('<div class="plan-map"><div id="planmap" role="region" aria-label="Map of the planning files"></div>'
-       '<p class="note">River line © OpenStreetMap contributors. Marker positions are approximate, from the site addresses.</p></div>'
+       '<p class="note">River line © OpenStreetMap contributors. Site outlines and markers: see each popup for whether the outline is the council’s boundary or our approximation. The same outlines are on the <a href="map.html">main map</a> as the Planning applications layer.</p></div>'
        '<link rel="stylesheet" href="vendor/leaflet.css"><script src="vendor/leaflet.js"></script>'
        '<script>const PLAN = ' + PLANDATA + ';</script><script src="mapsafe.js?v=' + ASSET_V + '"></script><script src="flow.js?v=' + ASSET_V + '"></script><script src="planmap.js?v=' + ASSET_V + '"></script>')
 _p = os.path.join(OUT, "planning-record.html")
