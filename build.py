@@ -1070,36 +1070,8 @@ write("wildlife.html", shell("wildlife", f"Wildlife of the Poddle · {SITE}",
       "Otters, bats, herons, sticklebacks and rare plants: what lives along the River Poddle in Dublin, from the flood scheme’s ecology surveys.",
       wild, "wildlife.html", article=True))
 
-# Media
-MEDIA = [
- ("Video", "Dublin’s Hidden Rivers", "A short film on the Poddle and the city’s other buried rivers.", "https://www.youtube.com/watch?v=K5ygnHSLKLY"),
- ("Video", "River Poddle in Dublin’s city centre, previously unseen", "Footage from inside the culverted river in the city centre.", "https://www.youtube.com/watch?v=SLwzXheosOI"),
- ("Video", "The Poddle, by Gerard O’Kelly (1975)", "A 1975 film following the river from Fettercairn to Wellington Quay, with the Dubh Linn, the 1244 diversion and Red Hugh O’Donnell’s escape. Shared by the Harold’s Cross Festival.", "https://www.youtube.com/watch?v=42T1AVpYQTM"),
- ("Video", "Poddle River, Dublin: part 1, by Noel Heenan", "The first of two short films on the river posted by Noel Heenan.", "https://www.youtube.com/watch?v=xHRS5iWKziw"),
- ("Video", "Poddle River, Dublin: part 2, by Noel Heenan", "The second part of Noel Heenan’s films on the river.", "https://www.youtube.com/watch?v=-8o9vQx_90E"),
- ("Video", "Tymon Park’s esker", "The Echo, on the glacial ridge beside Tymon Castle.", "https://youtu.be/-oMSnnBhdbI"),
- ("Video", "Kimmage Manor from the air", "Drone footage of the manor where the river is piped under the buildings.", "https://youtu.be/e3bgOMpW9Z4"),
- ("Video", "Medieval Dublin Online: Wood Quay", "How the Viking and medieval town grew beside the Poddle and the Liffey.", "https://vimeo.com/147322671"),
- ("Video", "The Poddle and Temple Bar, by Love Temple Bar (Instagram reel)", "A short reel from Love Temple Bar on the hidden river that runs under Temple Bar to the Liffey.", "https://www.instagram.com/reel/DARIJ2qsINV/"),
- ("Television", "Go Outside and Play: Dublin’s Secret River (RTÉ, 2023)", "Carl Mullan follows his local river, the Poddle, from source to mouth.", "https://www.youtube.com/watch?v=yrl9EXPO2ko"),
- ("Television", "Cities of the Underworld: Viking Underground (History Channel, 2008)", "Don Wildman goes beneath the Viking towns of Europe, including Dublin.", "https://www.youtube.com/watch?v=ue_KBxfdI8Q"),
- ("Television", "The Liffey, episode 1: Protection and Defence (RTÉ, 2022)", "Dublin City Council’s David Green takes the cameras underground on the Poddle.", "https://presspack.rte.ie/2022/05/15/the-liffey-brand-new-series"),
- ("Article", "Underground Dublin: a pilgrimage through an ancient tunnel network", "Patrick Freyne in The Irish Times, 2021, walking the Poddle beneath the city.", "https://www.irishtimes.com/culture/heritage/underground-dublin-a-pilgrimage-through-an-ancient-tunnel-network-1.4662108"),
- ("Article", "The Ship Street archaeological dig", "RTÉ News, June 2020, on the ravine found south of Dublin Castle.", "https://www.rte.ie/news/dublin/2020/0609/1146385-archaeological-dig/"),
- ("Photographs", "Hidden Dublin: the River Poddle", "Photographs of the river, from the culverts under Dublin Castle and Temple Bar to Blackpitts, Donore Avenue and the grating at its outfall.", "https://www.hidden-dublin.com/poddle/river_poddle.html"),
- ("Writing", "Undercurrents, by Amanda Bell", "Haiku and prose on Irish rivers, with a section on the Poddle.", "https://www.littletoller.co.uk/?p=12682"),
-]
-med = '<div class="wrap page"><header class="page-head"><p class="kicker">Media</p><h1>Watch, read and listen</h1><p class="dek">Films, television and writing about the Poddle. Links open on other sites.</p></header><ol class="media-list">'
-med += "".join(f'<li><a href="{u}" target="_blank" rel="noopener noreferrer"><span class="mtype">{esc(k)}</span><strong>{esc(t)}</strong><span>{esc(d)}</span></a></li>' for k, t, d, u in MEDIA)
-med += '</ol>' + MEDIA_NEWS_CARD
-# Clips grouped under their own heading (Mark, 5 Nov 2026)
-# BANK_TUNNEL (the clips) is defined in build_archive.py, with the bank tunnel meander
-med += ('<section class="media-group"><h2>The Dame Street bank tunnel, 1985</h2>'
-        '<p>Over the Easter weekend of 1985 a gang tunnelled from waste ground beside the Dublin Castle wall, crawled through the sewers under Dame Street and cut through a basement wall of the AIB branch. It was the ladies’ toilet. The alarm went off and they fled empty-handed. The news reports of the time don’t name the Poddle, but the river runs under this corner of Dame Street, and the film Dublin’s Hidden Rivers shows the wall in the culvert that the gang tried to use. The whole story is told on the <a href="meander-bank-tunnel.html">bank tunnel meander</a>.</p>'
-        '<ol class="media-list">')
-med += "".join(f'<li><a href="{u}" target="_blank" rel="noopener noreferrer"><span class="mtype">{esc(k)}</span><strong>{esc(t)}</strong><span>{esc(d)}</span></a></li>' for k, t, d, u in BANK_TUNNEL)
-med += '</ol></section></div>'
-write("media.html", shell("media", f"Media · {SITE}", "Films, television and writing about the River Poddle.", med, "media.html"))
+# Media: build_media.py (along the river, by date, by theme; Dec 2026)
+exec(open(os.path.join(OUT, "build_media.py"), encoding="utf-8").read())
 
 # About
 about = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">About</p><h1>About this site</h1>

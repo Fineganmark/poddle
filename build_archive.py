@@ -2,7 +2,7 @@
 # group's agreement (November 2026). Executed by build.py after build_enrich.py, sharing its namespace.
 #  - data/places.txt: our edited texts for their 54 places, each placed on a walk stop, a meander or a history page
 #  - new walk stops (Blackpitts, Cross Poddle) and "meander" pages off the main walk line
-#  - people.html (new People section), media-newspapers.html (their newspaper index), and a section on sources.html
+#  - people.html (new People section), one page per newspaper article (indexed on media.html), and a section on sources.html
 #  - redirects from the old archive*.html / place-*.html addresses
 # Raw source files from their site are in data/crumlin/.
 import json as _json
@@ -421,7 +421,7 @@ for _i, a in enumerate(_ARTS_ORDER):
     pn = ('<nav class="pn news-pn" aria-label="Other articles">'
           + (f'<a href="news-{prev["slug"]}.html"><span>Earlier</span>{esc(prev["title"])}</a>' if prev else '<span></span>')
           + (f'<a class="next" href="news-{nxt["slug"]}.html"><span>Later</span>{esc(nxt["title"])}</a>' if nxt else '<span></span>') + '</nav>')
-    body = ('<div class="wrap page narrow"><p class="crumb"><a href="media-newspapers.html">The Poddle in the newspapers</a></p>'
+    body = ('<div class="wrap page narrow"><p class="crumb"><a href="media.html?show=news">The Poddle in the newspapers</a></p>'
             '<article class="news-article"><header class="page-head news-head">'
             + (f'<a class="zoom news-thumb-link" href="img/scans/{a["slug"]}.jpg" title="See the original cutting"><img class="news-thumb scan" src="img/scans/thumb/{a["slug"]}.jpg" alt="The original cutting from the {esc(a["source"] or "newspaper")}" loading="lazy"></a>'
                if a["slug"] in SCANS else '<img class="news-thumb" src="img/newspaper-article.svg" alt="" width="120" height="150">')
@@ -438,26 +438,7 @@ for _i, a in enumerate(_ARTS_ORDER):
     write(f'news-{a["slug"]}.html', shell(f'news-{a["slug"]}', f'{a["title"]} ({a["year"]}) · The Poddle in the newspapers · {SITE}',
           desc[:300], body, "media.html", article=True))
 NEWS_FULL = sum(a["mode"] == "full" for a in ARTS.values())
-news_groups = "".join(
-  f'<details class="news-group" id="{t}"><summary><strong>{esc(THEME_NAMES[t])}</strong> <span>{_count[t]} article{"" if _count[t] == 1 else "s"}</span></summary><ul class="arch-news">'
-  + "".join(_news_li(n) for n in sorted(NEWS, key=lambda n: ARTS[n["slug"]]["year"] if n["slug"] in ARTS else 9999) if n["themes"][0] == t) + '</ul></details>' for t in _order)
-news_body = ('<div class="wrap page"><p class="crumb"><a href="media.html">Media</a></p><header class="page-head"><p class="kicker">Media</p><h1>The Poddle in the newspapers</h1>'
-  f'<p class="dek">{len(NEWS)} newspaper articles about the river, from the 1730s to the 2010s, found and transcribed by volunteers of the {CWHG}. Open a theme to see its articles, oldest first, or search them all.</p></header>'
-  f'<aside class="brief"><strong>How to read them</strong><p>Every headline opens its own page. The {NEWS_FULL} articles from before 1950 are given in full, transcribed and corrected, most with a picture of the original cutting; '
-  'later ones, still in copyright, have a summary and a short quotation. A star marks a story worth reading first.</p></aside>'
-  '<label class="arch-search"><span>Search the headlines</span><input type="search" id="news-q" placeholder="e.g. flood, mill, Swift" autocomplete="off"></label>'
-  f'<p class="note" id="news-n" aria-live="polite">{len(NEWS)} articles in {len(_order)} themes.</p>'
-  f'<div class="news-groups" id="news-groups">{news_groups}</div>'
-  + CREDIT_NOTE + '</div>'
-  '<script>(function(){var q=document.getElementById("news-q"),n=document.getElementById("news-n"),gs=[].slice.call(document.querySelectorAll(".news-group"));'
-  'q.addEventListener("input",function(){var s=q.value.trim().toLowerCase(),c=0;gs.forEach(function(g){var k=0;[].forEach.call(g.querySelectorAll("li"),function(li){'
-  'var ok=!s||li.textContent.toLowerCase().indexOf(s)>-1;li.hidden=!ok;if(ok)k++;});g.hidden=!k;g.open=!!s&&k>0;c+=k;});'
-  'n.textContent=s?c+" matching articles.":"' + str(len(NEWS)) + ' articles in ' + str(len(_order)) + ' themes.";});})();</script>')
-write("media-newspapers.html", shell("media-newspapers", f"The Poddle in the newspapers · {SITE}",
-      f"{len(NEWS)} newspaper articles about Dublin’s River Poddle, by theme: floods, mills, culverts, the Poddle Tax and more.", news_body, "media.html"))
-MEDIA_NEWS_CARD = ('<section class="media-group" id="newspapers"><h2>The Poddle in the newspapers</h2>'
-  f'<p>{len(NEWS)} newspaper articles about the river, from the 1730s to the 2010s, gathered by volunteers of the {CWHG}: floods, mills, culverts, crimes, the Poddle Tax and the Poddle Guard.</p>'
-  '<p class="xlink"><a href="media-newspapers.html">Read the newspaper articles →</a></p></section>')
+# The index of the articles is on the Media page (build_media.py); the old address redirects there.
 
 # ---- the group's research, as a section of the Sources page
 WHERE_NOW = "".join(f'<li><a href="{p["url"]}">{esc(p["title"])}</a></li>' for p in sorted(PLACES, key=lambda p: p["title"].lower().lstrip("‘’")))
@@ -467,7 +448,7 @@ SOURCES_RESEARCH = (
   'Its volunteers gave more than 500 hours to finding, transcribing and sorting newspaper articles, photographs, stories and reports about the Poddle and the City Watercourse, '
   'and first published them in October 2024 at the Dublin Festival of History, in Walkinstown Library, with a talk by Cathy Scuffil. Part of the project was funded by the Local Authority Waters Programme.</p>'
   f'<p>In November 2026 the group generously agreed to bring their research together with poddle.ie, so that the river’s story can be told in one place. Their place histories are now part of the '
-  '<a href="walk.html">river walk</a> and its meanders, their people are on the <a href="people.html">Poddle People</a> page, and the newspaper articles they found are on <a href="media-newspapers.html">The Poddle in the newspapers</a>, '
+  '<a href="walk.html">river walk</a> and its meanders, their people are on the <a href="people.html">Poddle People</a> page, and the newspaper articles they found are on the <a href="media.html?show=news">Media</a> page, '
   f'{len(ARTS)} of them, each with its own page: the {NEWS_FULL} from before 1950 in full, transcribed and corrected, and the later ones as a summary with a short quotation.</p>'
   f'<p>Thank you to the volunteers: {VOLUNTEERS}, and to the writers and Poddleologists whose work they gathered, among them Finola Watchorn, author of <em>Crumlin and the Way it Was</em>, and Betty Brunkard, author of <em>Basin Street Harbour</em>.</p>'
   '<details class="where-now"><summary>Their places, and where to find them now</summary><ul class="links plain cols">' + WHERE_NOW + '</ul></details>'
@@ -488,7 +469,8 @@ for p in PLACES:
 _redirect("archive.html", "sources.html#poddle-research")
 _redirect("archive-places.html", "sources.html#poddle-research")
 _redirect("archive-people.html", "people.html")
-_redirect("archive-news.html", "media-newspapers.html")
+_redirect("archive-news.html", "media.html?show=news")
+_redirect("media-newspapers.html", "media.html?show=news")
 _redirect("archive-overview.html", "origins.html#words-and-phrases")
 
 # Map data (read by build_extra.py): meander pins sit in the walk stops layer; places are looked up by ?at=
