@@ -1,0 +1,86 @@
+# Where along the river each newspaper article belongs, for the Media page (source to Liffey).
+# One "## key | Heading | walk stop slugs" line per stretch, in river order, then the article slugs (from data/crumlin/articles.json).
+# An article not listed here goes under "The whole river".
+
+## whole | The whole river |
+sewerage-in-the-city purification-of-the-liffey dublin-alarming-statement-denied lg-board-inquiry
+dublin-civic-maps-in-the-national-gallery a-quaint-system seen-and-heard-notes-on-notions-for-men-and-matters
+the-story-of-our-nation bubbles-about-dublin-fountains commentary-on-crumlin-cross the-rathmines-of-the-past
+interview-with-the-minister-satisfactory-re to-prevent-floods when-dublin-monks-had-trading-fleet-citys-ancient-rivers
+porter-or-stout fill-her-up-please-with-water why-are-they-writing pollution-of-liffey high-time-for-action
+heavy-penalties-proposed-200-pollution-fines wanderly-wagon a-nun-who-dipped-into-history-and-got-wet water-is-life
+war-against-pollution water-pollution-could-lead-to-disaster days-of-liffey-smell-numbered many-homes-hit-by-flooding
+the-dublin-rivers-that-vanished-from-sight how-history-flows-through-dublin the-river-poddle e7m-work-on-poddle-protect-800-homes
+a-glance-backward-ye-old-citie two-centuries-ago-9 two-centuries-ago-3
+
+## source | Tallaght, Tymon and the Dodder | fettercairn-house bancroft tymon balrothery-weir m50-crossing dodder-overflow
+firhouse-wi watery-ways-when-the-dodder-helped-out-the-poddle bad-planning-may-bury-ancient-water-course
+20000-claim-against-corporation the-watercourse city-watercourse storms-trail-of-havoc-grows-longer
+in-ca-headline-indistinguishable polluted-river-gave-girl-gangrene operation-clean-up-on-the-poddle
+schools-league-champions the-phantoms-last-stand-in-his-shirt
+
+## kimmage | Kimmage, Perrystown and Poddle Park | kimmage-manor ravensdale
+co-dublin-land-cases cottages-and-land-known-as-perrystown terenure-sewage trail-of-the-storm road-repair
+poddle-forced-families-out rescued-man-better stage-which-poddle-flows canal-may-be-closed-soon poddle-river-to-be
+martins-lands-re-alignment-deepening-and-regrading bangor-circle-bridge mills-at-kimmage
+opposition-to-hibernian-trusts-kimmage-plan two-authorities-ban-plan proposal-to-let-public-to-see-plans
+residents-clean-up cider-gangs-terrify-residents what-a-caveman-did-to-a-quiet-surburban-road
+from-tolka-to-the-poddle gardens-fall-into-river poddle-surfaces-in-garden
+culverting-of-poddle-river-at-kimmage-road-lower culverting-of-poddle-river-at-kimmage-road-lower-2
+flooding-work-is-held-up that-sinking-feeling notices-to-motorist-south-city-grafton-street
+7-horses-dead-after-suspected-poisoning riverside-poddle-park pensioner-84-in-all-night-vigil-to-keep-floods-at-bay
+proposed-new-footbridge
+
+## harolds-cross | Harold’s Cross: the Stone Boat, Mount Argus and the canal | stone-boat mount-argus mount-jerome
+remarkable-city-scenes die-hards-ignore-b-and-t-office harolds-cross-ancient-and-modern christy-and-brendan
+the-liberty-watercourse mount-argus dublin-rescue our-ladys-hospice-new-wing night-of-terror-for-4-families
+mount-argus-harolds-cross the-poddle-at-mount-argus beside-the-poddle big-mop-up-after-floods river-burst
+parishes-face-problems follow-me-says-sister-ann mount-argus-2 singer-family-trapped-in-flood
+mount-argus-gets-go-ahead discovering-the-poodle mount-argus-20-m-scheme-launched-today new-homes-choice
+cllrs-oppose-plans-on-poddle-cover-up city-painter-inspired-by-drains-project telephone-service-dislocated
+scheme-to-deal-with-poddle-river-flooding letters-to-the-editor-the-grand-canal assurances-on-canal-doubted
+deputy-lemass-will-not-submits-to-threats
+
+## watercourse | Dolphin’s Barn, Donore and the mill streams | meander-dolphins-barn meander-abbey-stream meander-st-jamess-gate
+drowned-in-a-public-street inquest the-corporation-of-dublins-public-sewers a-crime-of-a-most-fiendish-nature
+new-national-schools loans-for-improvements body-of-infant-found cottages-invaded position-of-short-term-tenants
+new-flat-scheme-for-dublin-to-cost-250000 george-bernard-shaw-and-dolphins-barn its-a-proud-day-for-irish-amateur-boxing
+st-james-gate street-of-the-tanners in-marrowbone-lane two-poddle-bridges left-from-the-tanner
+found-the-missing-river-poddle up-the-creek-at-the-poddle-millrace a-liberty-stree
+
+## liberties | Blackpitts, Cross Poddle and the Liberties | blackpitts cross-poddle meander-liberties
+two-centuries-ago-5 two-centuries-ago-2 two-centuries-ago-6 two-centuries-ago-8 two-centuries-ago-7
+punishment-for-stealing-meal to-the-commissioners-of-the-paving-board the-storm river-poddle-tax river-poddle-tax-2
+great-fire-in-dublin serious-fire-outbreak-in-dublin great-heritage-work-of-catholic-lay-teachers
+when-weather-is-wild-it-might-be-worse the-night-of-the-big-wind historic-palace-is-now-garda-station
+school-in-blackpitts bishop-street industrial-liberties former old-cross-poddle on-sale-spy-marys-old-estate
+crosstick-alley city-scen old-water-pipes-found anglers-take-the-biscuit open-modern-bottling-premises
+
+## st-patricks | St Patrick’s Cathedral and Patrick Street | st-patricks
+floods-in-dublin three-persons-killed-recheck bull-alley-improvement-sc bull-bride-alley-improvement health-of-dublin
+gossip-of-the-day the-recent-discovery-at-st-patricks-an-old-drawing interesting-discovery-at-st-patricks-cathedral
+liberty-of-st-patricks-as-it-was-and-as-it-is lord-iveagh-and-the-poddle removal-of-the-old-houses-on-patrick-street
+relief-of-dublin-distress letter-from-the-minister-for-local-government dublin-relief-works picture-stories-of-the-day
+whalleys-house-no-1-st-patrick-street drinking-habits-old-and-new around-and-about-st-patricks-cathedral-recheck
+public-health-in-the-saorstate dublin-floods-of-former-days cameos-of-old-dublin make-liffey-beautifu
+saint-patricks-dublins-ancient-cathedral dean-swift-his-association-with-st-patricks-cathedral-dublin
+parish-of-st-nicholas-without poddle-poses-problem appeal-launched-for-st-patricks-cathedral
+place-of-worship-since-the-time-of-st-patrick dreaming-spires high-heeled-shoes-damage-cathedral
+poddle-treasures-found old-corn-mill-find-needs-excavation 13th-century-corn-mill-find claire-digs-in-to-save-treasures
+underground-recheck
+
+## castle | Dublin Castle, Ship Street and Christ Church | ship-street-little dubh-linn meander-christ-church
+two-centuries-ago labourers-finger-crushed crown-forces-and-sewer-arrangements-near-castle
+a-dublin-street-in-the-olden-days the-bermingham-tower-in-dublin-castle the-revenges-of-time the-irish-rebellion
+the-scene-of-tonights-reception a-forgotten-dublin-parish crucifix-for-council-chamber water-underneath
+this-building-survives-in-paintings dublin-castle-tunnel-found the-face-of-dublin the-castle-moat
+a-chronicler-of-oliver-cromwell near-poddle-mouth south-of-the-moat combating-floods-in-dublin
+challenge-of-poddle-overcome oliver-st-john-gogarty historic-irish-battles the-danes-in-dublin
+the-scandinavian-kings-of-dublin viking-dublin restoring-dublin-old-city-wall complex-piece-of-irish-history full-tide
+
+## liffey | Dame Street, Temple Bar and the Liffey | palace-street meander-bank-tunnel meander-st-andrews liffey
+two-centuries-ago-4 bull-in-poddle mysterious-precautions norse-dublin two-level-streets across-the-river
+new-dublin-district-office-for-irish-life wheres-standfast-dick olympia-gets-a-reprieve and-whatever-the-fare-it-flows
+youre-a-model-for-a-coddle-if-you-toddle-up-the-poddle on-the-poddle memories-of-the-liberties
+bridging-the-gap-what-dubliners-th councillors-vote-down-bridge liffey-bridge-architect-hits-back-at-objectors
+appeal-on-dublin-footbridge liffey-bridge-plan-appealed we-growl-often-about-the-rain litter-louts

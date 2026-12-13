@@ -619,6 +619,42 @@ a.zoom:hover img, a.zoom:focus-visible img { outline: 2px solid var(--river); ou
 .news-thumb-link { display: block; }
 .news-orig { margin: 8px 0 0; font: 600 .9rem/1.3 var(--label); }
 
+/* Media page: along the river, by date, by theme (Dec 2026) */
+.mcontrols { display: grid; gap: 12px; margin: 0 0 18px; max-width: 60rem; }
+.mcontrols[hidden] { display: none; }
+.mseg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--label); }
+.mseg > span { font-weight: 600; font-size: .9rem; min-width: 5.2rem; }
+.mseg button { font: 500 .92rem/1 var(--label); padding: 8px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.mseg button:hover { border-color: var(--river); color: var(--river); }
+.mseg button[aria-pressed="true"] { background: var(--river); border-color: var(--river); color: #fff; }
+.mcontrols .arch-search { margin: 4px 0 0; }
+.mjump { margin: 6px 0 4px; }
+.river-line { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; font: 500 .9rem/1.2 var(--label); }
+.river-line li { display: flex; align-items: center; }
+.river-line li[hidden] { display: none; }
+.river-line li + li::before { content: "→"; color: var(--muted); margin: 0 6px 0 2px; }
+.river-line.chips li + li::before { content: none; }
+.river-line a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; background: color-mix(in srgb, var(--river) 9%, var(--paper)); color: var(--river); text-decoration: none; }
+.river-line a:hover { background: color-mix(in srgb, var(--river) 18%, var(--paper)); }
+.mnum { display: inline-grid; place-items: center; min-width: 1.45em; height: 1.45em; margin-right: 8px; border-radius: 50%; background: var(--river); color: #fff; font: 600 .78rem/1 var(--label); }
+.river-line .mnum { margin-right: 0; }
+.mgroups { max-width: 60rem; }
+.mgroup summary strong { display: inline-flex; align-items: center; }
+.mgroup-body { padding: 0 18px 8px; }
+.mgroup-intro { margin: 12px 0 4px; font-size: .95rem; color: var(--muted); }
+.mgroup .media-list { margin: 10px 0 6px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.mgroup .media-list a { padding: 14px 14px 16px 0; }
+.mgroup .media-list strong { font-size: 1.05rem; }
+.mgroup .media-list[hidden], .mitem[hidden] { display: none; }
+.mgroup .arch-news { padding: 0; }
+.mwhere { display: block; font: 500 .8rem/1.3 var(--label); color: var(--muted); }
+.mhow { margin-top: 28px; }
+@media (max-width: 760px) { .mseg > span { min-width: 0; width: 100%; } .mgroup-body { padding: 0 12px 6px; } }
+.news-group summary .mnum { color: #fff; font-size: .78rem; white-space: normal; }
+.mgroup { scroll-margin-top: 80px; }
+.mjump[hidden] { display: none; }
+@media (max-width: 760px) { .mgroup summary { flex-direction: column; align-items: flex-start; gap: 4px; } .mgroup summary .mcount { white-space: normal; padding-left: calc(1.45em + 8px); } }
+.mgroups[hidden] { display: none; }
 /* old-map year buttons on the map */
 .oldmap-ctl { background: var(--sheet, #fff); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 8px 8px; box-shadow: 0 1px 4px rgba(0,0,0,.15); font: 500 .85rem/1.2 var(--label); color: var(--ink); }
 .oldmap-ctl .oc-h { margin: 0 0 5px; font: 600 .7rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--antiquity); }
