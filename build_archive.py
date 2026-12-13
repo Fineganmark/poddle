@@ -389,6 +389,7 @@ NEWS.sort(key=lambda n: n["title"].lower().lstrip("‘'\"“"))
 
 # ---- one page per newspaper article. Before 1950: the corrected transcription in full. Later: a summary, a short quote and the citation.
 ARTS = {a["slug"]: a for a in _json.loads(_arch("articles.json"))}
+SCANS = _json.loads(_arch("scans.json"))  # slug -> number of pages; images of the original cuttings, pre-1950 articles only
 def _cite(a):
     bits = [a["source"] or "Newspaper not identified", a["date"]]
     if a.get("page"):
@@ -422,9 +423,13 @@ for _i, a in enumerate(_ARTS_ORDER):
           + (f'<a class="next" href="news-{nxt["slug"]}.html"><span>Later</span>{esc(nxt["title"])}</a>' if nxt else '<span></span>') + '</nav>')
     body = ('<div class="wrap page narrow"><p class="crumb"><a href="media-newspapers.html">The Poddle in the newspapers</a></p>'
             '<article class="news-article"><header class="page-head news-head">'
-            '<img class="news-thumb" src="img/newspaper-article.svg" alt="" width="120" height="150">'
-            f'<div><p class="kicker">{esc(a["source"] or "Newspaper")} · {esc(a["date"])}</p><h1>{esc(a["title"])}</h1>'
-            f'<p class="news-cite">{esc(_cite(a))}' + (f' · {themes}' if themes else '') + '</p></div></header>'
+            + (f'<a class="zoom news-thumb-link" href="img/scans/{a["slug"]}.jpg" title="See the original cutting"><img class="news-thumb scan" src="img/scans/thumb/{a["slug"]}.jpg" alt="The original cutting from the {esc(a["source"] or "newspaper")}" loading="lazy"></a>'
+               if a["slug"] in SCANS else '<img class="news-thumb" src="img/newspaper-article.svg" alt="" width="120" height="150">')
+            + f'<div><p class="kicker">{esc((a["source"] or "Newspaper").split(";")[0])} · {esc(a["date"])}</p><h1>{esc(a["title"])}</h1>'
+            f'<p class="news-cite">{esc(_cite(a))}' + (f' · {themes}' if themes else '') + '</p>'
+            + (f'<p class="news-orig"><a class="zoom" href="img/scans/{a["slug"]}.jpg">See the original cutting</a>'
+               + "".join(f' · <a class="zoom" href="img/scans/{a["slug"]}-{k}.jpg">part {k}</a>' for k in range(2, SCANS.get(a["slug"], 1) + 1)) + '</p>' if a["slug"] in SCANS else '')
+            + '</div></header>'
             f'<div class="news-text">{main}</div>{note}{foot}'
             f'<p class="note credit">Found by volunteers of the {CWHG} for the Poddle River History Project. '
             f'<a href="{esc(a["cwhg"])}" rel="noopener">See it on their site</a> · <a href="sources.html#poddle-research">About their research</a>.</p>'
@@ -438,7 +443,7 @@ news_groups = "".join(
   + "".join(_news_li(n) for n in sorted(NEWS, key=lambda n: ARTS[n["slug"]]["year"] if n["slug"] in ARTS else 9999) if n["themes"][0] == t) + '</ul></details>' for t in _order)
 news_body = ('<div class="wrap page"><p class="crumb"><a href="media.html">Media</a></p><header class="page-head"><p class="kicker">Media</p><h1>The Poddle in the newspapers</h1>'
   f'<p class="dek">{len(NEWS)} newspaper articles about the river, from the 1730s to the 2010s, found and transcribed by volunteers of the {CWHG}. Open a theme to see its articles, oldest first, or search them all.</p></header>'
-  f'<aside class="brief"><strong>How to read them</strong><p>Every headline opens its own page. The {NEWS_FULL} articles from before 1950 are given in full, transcribed and corrected; '
+  f'<aside class="brief"><strong>How to read them</strong><p>Every headline opens its own page. The {NEWS_FULL} articles from before 1950 are given in full, transcribed and corrected, most with a picture of the original cutting; '
   'later ones, still in copyright, have a summary and a short quotation. A star marks a story worth reading first.</p></aside>'
   '<label class="arch-search"><span>Search the headlines</span><input type="search" id="news-q" placeholder="e.g. flood, mill, Swift" autocomplete="off"></label>'
   f'<p class="note" id="news-n" aria-live="polite">{len(NEWS)} articles in {len(_order)} themes.</p>'

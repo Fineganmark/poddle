@@ -605,3 +605,6 @@ a.zoom:hover img, a.zoom:focus-visible img { outline: 2px solid var(--river); ou
 .news-text p { margin: 0 0 1em; }
 .news-quote { margin: 18px 0; }
 @media (max-width: 560px) { .news-head { grid-template-columns: 64px 1fr; gap: 14px; } .news-thumb { width: 64px; } }
+.news-thumb.scan { border: 1px solid var(--rule); box-shadow: 0 2px 6px rgb(0 0 0 / .15); background: #fff; }
+.news-thumb-link { display: block; }
+.news-orig { margin: 8px 0 0; font: 600 .9rem/1.3 var(--label); }
