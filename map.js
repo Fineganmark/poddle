@@ -163,7 +163,6 @@
     shape.bindPopup(html, { maxWidth: 290 }).addTo(planning);
     byId[f.id] = shape;
   });
-  planning.addTo(map);
 
   var gauges = L.layerGroup();
   DATA.gauges.forEach(function (g) {
@@ -187,7 +186,7 @@
   home();
   if (window.poddleMapSafe) poddleMapSafe(map, home);
   var q = /[?&]mill=([\w-]+)/.exec(location.search);
-  if (q && byId[q[1]]) { var mk = byId[q[1]]; if (mk.getBounds) map.fitBounds(mk.getBounds(), { maxZoom: 18, padding: [40, 40] }); else map.setView(mk.getLatLng(), 17); mk.openPopup(); }
+  if (q && byId[q[1]]) { var mk = byId[q[1]]; if (/^plan-/.test(q[1])) planning.addTo(map); if (mk.getBounds) map.fitBounds(mk.getBounds(), { maxZoom: 18, padding: [40, 40] }); else map.setView(mk.getLatLng(), 17); mk.openPopup(); }
   // ?at=lat,lon&n=Name drops a temporary marker for one place on the walk or a meander (no extra layer)
   var at = /[?&]at=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);
   if (at) {
