@@ -26,6 +26,7 @@
       .bindTooltip(f[0] + " · " + f[1], { permanent: true, direction: d[0], offset: d[1], className: "plan-tip" })
       .bindPopup("<div class=\"pop\"><p class=\"pk\">Planning ref " + esc(f[0]) + "</p><h3>" + esc(f[1]) + "</h3><p>" + esc(f[4]) +
         "</p><a href=\"#" + f[5] + "\">Read this section ↓</a></div>", { maxWidth: 260 }).addTo(map);
+    if (f[6]) L.polygon(f[6], { color: "#b5541b", weight: 2, fillColor: "#b5541b", fillOpacity: 0.15, dashArray: f[7] ? "5 4" : null, interactive: false }).addTo(map);
     bounds.push([f[2], f[3]]);
   });
   function home() { map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 }); }
