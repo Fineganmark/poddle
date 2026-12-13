@@ -386,13 +386,65 @@ for n in NEWS:
     _count[n["themes"][0]] = _count.get(n["themes"][0], 0) + 1
 _order = [t for t in THEME_NAMES if t in _count]
 NEWS.sort(key=lambda n: n["title"].lower().lstrip("‘'\"“"))
+
+# ---- one page per newspaper article. Before 1950: the corrected transcription in full. Later: a summary, a short quote and the citation.
+ARTS = {a["slug"]: a for a in _json.loads(_arch("articles.json"))}
+SCANS = _json.loads(_arch("scans.json"))  # slug -> number of pages; images of the original cuttings, pre-1950 articles only
+def _cite(a):
+    bits = [a["source"] or "Newspaper not identified", a["date"]]
+    if a.get("page"):
+        bits.append(f'page {a["page"]}')
+    return ", ".join(bits)
+def _news_li(n):
+    a = ARTS.get(n["slug"])
+    if not a:
+        return f'<li>{esc(n["title"])}</li>'
+    star = ' <span class="star" title="A notable story">★</span>' if a["notable"] else ""
+    return (f'<li><a href="news-{a["slug"]}.html">{esc(n["title"])}</a>{star}<small class="news-meta">{esc(_cite(a))}</small>'
+            f'<span class="news-sum">{esc(a["summary"])}</span></li>')
+_NEWS_BY = {n["slug"]: n for n in NEWS}
+_ARTS_ORDER = sorted(ARTS.values(), key=lambda a: (a["year"], a["title"].lower()))
+for _i, a in enumerate(_ARTS_ORDER):
+    if a["mode"] == "full":
+        main = "".join(f'<p>{esc(p)}</p>' for p in a.get("text", []))
+        foot = (f'<p class="note">Transcribed by volunteers of the {CWHG} and checked against the original for poddle.ie. '
+                'Spelling and punctuation follow the original; words in square brackets could not be read with certainty.</p>')
+    else:
+        main = (f'<p class="lede">{esc(a["summary"])}</p>'
+                + (f'<blockquote class="news-quote"><p>{esc(a["quote"])}</p></blockquote>' if a["quote"] else ""))
+        foot = ('<p class="note">This article is still in copyright, so we give a summary and a short quotation rather than the full text. '
+                'It can be read in the newspaper’s archive or on microfilm at Dublin City Library and Archive, Pearse Street.</p>')
+    note = f'<p class="note">{esc(a["note"])}</p>' if a["note"] else ""
+    themes = " · ".join(esc(THEME_NAMES[t]) for t in _NEWS_BY.get(a["slug"], {}).get("themes", []) if t != "general-information")
+    prev = _ARTS_ORDER[_i - 1] if _i else None
+    nxt = _ARTS_ORDER[_i + 1] if _i + 1 < len(_ARTS_ORDER) else None
+    pn = ('<nav class="pn news-pn" aria-label="Other articles">'
+          + (f'<a href="news-{prev["slug"]}.html"><span>Earlier</span>{esc(prev["title"])}</a>' if prev else '<span></span>')
+          + (f'<a class="next" href="news-{nxt["slug"]}.html"><span>Later</span>{esc(nxt["title"])}</a>' if nxt else '<span></span>') + '</nav>')
+    body = ('<div class="wrap page narrow"><p class="crumb"><a href="media-newspapers.html">The Poddle in the newspapers</a></p>'
+            '<article class="news-article"><header class="page-head news-head">'
+            + (f'<a class="zoom news-thumb-link" href="img/scans/{a["slug"]}.jpg" title="See the original cutting"><img class="news-thumb scan" src="img/scans/thumb/{a["slug"]}.jpg" alt="The original cutting from the {esc(a["source"] or "newspaper")}" loading="lazy"></a>'
+               if a["slug"] in SCANS else '<img class="news-thumb" src="img/newspaper-article.svg" alt="" width="120" height="150">')
+            + f'<div><p class="kicker">{esc((a["source"] or "Newspaper").split(";")[0])} · {esc(a["date"])}</p><h1>{esc(a["title"])}</h1>'
+            f'<p class="news-cite">{esc(_cite(a))}' + (f' · {themes}' if themes else '') + '</p>'
+            + (f'<p class="news-orig"><a class="zoom" href="img/scans/{a["slug"]}.jpg">See the original cutting</a>'
+               + "".join(f' · <a class="zoom" href="img/scans/{a["slug"]}-{k}.jpg">part {k}</a>' for k in range(2, SCANS.get(a["slug"], 1) + 1)) + '</p>' if a["slug"] in SCANS else '')
+            + '</div></header>'
+            f'<div class="news-text">{main}</div>{note}{foot}'
+            f'<p class="note credit">Found by volunteers of the {CWHG} for the Poddle River History Project. '
+            f'<a href="{esc(a["cwhg"])}" rel="noopener">See it on their site</a> · <a href="sources.html#poddle-research">About their research</a>.</p>'
+            f'</article>{pn}</div>')
+    desc = f'{a["summary"]} From the {a["source"] or "newspapers"}, {a["date"]}.'
+    write(f'news-{a["slug"]}.html', shell(f'news-{a["slug"]}', f'{a["title"]} ({a["year"]}) · The Poddle in the newspapers · {SITE}',
+          desc[:300], body, "media.html", article=True))
+NEWS_FULL = sum(a["mode"] == "full" for a in ARTS.values())
 news_groups = "".join(
   f'<details class="news-group" id="{t}"><summary><strong>{esc(THEME_NAMES[t])}</strong> <span>{_count[t]} article{"" if _count[t] == 1 else "s"}</span></summary><ul class="arch-news">'
-  + "".join(f'<li>{esc(n["title"])}</li>' for n in NEWS if n["themes"][0] == t) + '</ul></details>' for t in _order)
+  + "".join(_news_li(n) for n in sorted(NEWS, key=lambda n: ARTS[n["slug"]]["year"] if n["slug"] in ARTS else 9999) if n["themes"][0] == t) + '</ul></details>' for t in _order)
 news_body = ('<div class="wrap page"><p class="crumb"><a href="media.html">Media</a></p><header class="page-head"><p class="kicker">Media</p><h1>The Poddle in the newspapers</h1>'
-  f'<p class="dek">{len(NEWS)} newspaper articles about the river, from the 1730s to the 2010s, found and transcribed by volunteers of the {CWHG}. Open a theme to see its headlines, or search them all.</p></header>'
-  '<aside class="brief"><strong>Coming soon</strong><p>The full transcriptions and scans of these articles are being added to the site. Until then, many of their stories are told on the '
-  '<a href="walk.html">river walk</a> pages, and 17 original clippings can be seen on the <a href="floods.html">floods</a> and <a href="city-watercourse.html">City Watercourse</a> pages.</p></aside>'
+  f'<p class="dek">{len(NEWS)} newspaper articles about the river, from the 1730s to the 2010s, found and transcribed by volunteers of the {CWHG}. Open a theme to see its articles, oldest first, or search them all.</p></header>'
+  f'<aside class="brief"><strong>How to read them</strong><p>Every headline opens its own page. The {NEWS_FULL} articles from before 1950 are given in full, transcribed and corrected, most with a picture of the original cutting; '
+  'later ones, still in copyright, have a summary and a short quotation. A star marks a story worth reading first.</p></aside>'
   '<label class="arch-search"><span>Search the headlines</span><input type="search" id="news-q" placeholder="e.g. flood, mill, Swift" autocomplete="off"></label>'
   f'<p class="note" id="news-n" aria-live="polite">{len(NEWS)} articles in {len(_order)} themes.</p>'
   f'<div class="news-groups" id="news-groups">{news_groups}</div>'
@@ -400,12 +452,12 @@ news_body = ('<div class="wrap page"><p class="crumb"><a href="media.html">Media
   '<script>(function(){var q=document.getElementById("news-q"),n=document.getElementById("news-n"),gs=[].slice.call(document.querySelectorAll(".news-group"));'
   'q.addEventListener("input",function(){var s=q.value.trim().toLowerCase(),c=0;gs.forEach(function(g){var k=0;[].forEach.call(g.querySelectorAll("li"),function(li){'
   'var ok=!s||li.textContent.toLowerCase().indexOf(s)>-1;li.hidden=!ok;if(ok)k++;});g.hidden=!k;g.open=!!s&&k>0;c+=k;});'
-  'n.textContent=s?c+" matching headlines.":"' + str(len(NEWS)) + ' articles in ' + str(len(_order)) + ' themes.";});})();</script>')
+  'n.textContent=s?c+" matching articles.":"' + str(len(NEWS)) + ' articles in ' + str(len(_order)) + ' themes.";});})();</script>')
 write("media-newspapers.html", shell("media-newspapers", f"The Poddle in the newspapers · {SITE}",
       f"{len(NEWS)} newspaper articles about Dublin’s River Poddle, by theme: floods, mills, culverts, the Poddle Tax and more.", news_body, "media.html"))
 MEDIA_NEWS_CARD = ('<section class="media-group" id="newspapers"><h2>The Poddle in the newspapers</h2>'
   f'<p>{len(NEWS)} newspaper articles about the river, from the 1730s to the 2010s, gathered by volunteers of the {CWHG}: floods, mills, culverts, crimes, the Poddle Tax and the Poddle Guard.</p>'
-  '<p class="xlink"><a href="media-newspapers.html">Browse the newspaper index →</a></p></section>')
+  '<p class="xlink"><a href="media-newspapers.html">Read the newspaper articles →</a></p></section>')
 
 # ---- the group's research, as a section of the Sources page
 WHERE_NOW = "".join(f'<li><a href="{p["url"]}">{esc(p["title"])}</a></li>' for p in sorted(PLACES, key=lambda p: p["title"].lower().lstrip("‘’")))
@@ -415,7 +467,8 @@ SOURCES_RESEARCH = (
   'Its volunteers gave more than 500 hours to finding, transcribing and sorting newspaper articles, photographs, stories and reports about the Poddle and the City Watercourse, '
   'and first published them in October 2024 at the Dublin Festival of History, in Walkinstown Library, with a talk by Cathy Scuffil. Part of the project was funded by the Local Authority Waters Programme.</p>'
   f'<p>In November 2026 the group generously agreed to bring their research together with poddle.ie, so that the river’s story can be told in one place. Their place histories are now part of the '
-  '<a href="walk.html">river walk</a> and its meanders, their people are on the <a href="people.html">Poddle People</a> page, and their newspaper index is on the <a href="media-newspapers.html">Media</a> page.</p>'
+  '<a href="walk.html">river walk</a> and its meanders, their people are on the <a href="people.html">Poddle People</a> page, and the newspaper articles they found are on <a href="media-newspapers.html">The Poddle in the newspapers</a>, '
+  f'{len(ARTS)} of them, each with its own page: the {NEWS_FULL} from before 1950 in full, transcribed and corrected, and the later ones as a summary with a short quotation.</p>'
   f'<p>Thank you to the volunteers: {VOLUNTEERS}, and to the writers and Poddleologists whose work they gathered, among them Finola Watchorn, author of <em>Crumlin and the Way it Was</em>, and Betty Brunkard, author of <em>Basin Street Harbour</em>.</p>'
   '<details class="where-now"><summary>Their places, and where to find them now</summary><ul class="links plain cols">' + WHERE_NOW + '</ul></details>'
   '<p class="note">Corrections and new material are very welcome, through the <a href="about.html#contact">contact form</a>.</p></section>')
