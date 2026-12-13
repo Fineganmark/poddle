@@ -173,13 +173,81 @@
       .addTo(gauges);
   });
 
-  var layerCtl = L.control.layers(null, {
-    "The river": riverLayer, "Abbey Stream": groups.abbey, "City Watercourse, Tenter and Commons Waters": groups.watercourse, "Dodder Overflow": groups.overflow, "River walk stops": stops, "Mill sites": mills, "Canal crossings": crossings,
-    "Flood scheme works": works, "Archaeology and monuments": digs, "Planning applications": planning, "Photos": photos, "Dodder gauges": gauges
-  }, { collapsed: false }).addTo(map);
-  // The tick boxes sit in the box below the map, so they never cover it.
-  var below = document.getElementById("layers");
-  if (below) below.appendChild(layerCtl.getContainer());
+  // Old Ordnance Survey maps: one year at a time, under the river lines.
+  map.createPane("oldmap"); map.getPane("oldmap").style.zIndex = 350;
+  var oldOpacity = 0.85, oldMaps = (DATA.oldmaps || []).map(function (m) {
+    var g = L.layerGroup();
+    m.img.forEach(function (im) { L.imageOverlay(im[0], im[1], { pane: "oldmap", opacity: oldOpacity, attribution: m.short, interactive: false }).addTo(g); });
+    return { name: m.name, layer: g };
+  });
+
+  // One panel beside the map that is both the key and the switches, in three groups, plus the old-map chooser.
+  var FLOW = "<svg viewBox=\"0 0 26 14\" width=\"26\" height=\"14\"><path d=\"M1 7h24\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M10 2.5l5.5 4.5-5.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+  function k(cls, inner) { return "<span class=\"k " + cls + "\">" + (inner || "") + "</span>"; }
+  var PANEL = [
+    ["Waterways", [
+      [riverLayer, "The Poddle", k("k-open"), "Solid where it runs open, dotted where it is underground. Arrows show the way it flows.", k("k-under")],
+      [groups.abbey, "Abbey Stream", k("k-abbey")],
+      [groups.watercourse, "City Watercourse, Tenter and Commons Waters", k("k-water"), "Thick amber band: Commons Water.", k("k-commons")],
+      [groups.overflow, "Dodder Overflow", k("k-overflow")]]],
+    ["Places", [
+      [stops, "River walk stops", k("k-stop", "1"), "Dashed " + k("k-meander") + " a side trip off the walk. " + k("k-pint", DATA.pint || "") + " stop " + (DATA.pintStop || 15) + ", Guinness."],
+      [mills, "Mill sites", k("k-mill")],
+      [crossings, "Canal crossings", k("k-cross")],
+      [photos, "Photos taken here", k("k-photo")]]],
+    ["Records", [
+      [works, "Flood scheme works", k("k-works")],
+      [digs, "Archaeology and monuments", k("k-dig")],
+      [planning, "Planning files", k("k-plan"), "Grey: a file we have not read yet.", k("k-plan k-plan-grey")],
+      [gauges, "River gauges (Dodder)", k("k-gauge")]]]
+  ];
+  var panel = document.getElementById("layers"), boxes = [];
+  if (panel) {
+    var h = "";
+    PANEL.forEach(function (grp, gi) {
+      h += "<fieldset class=\"lp-group\"><legend>" + grp[0] + "</legend>";
+      grp[1].forEach(function (row, ri) {
+        h += "<label class=\"lp-row\"><input type=\"checkbox\" data-g=\"" + gi + "\" data-r=\"" + ri + "\"> <span class=\"lp-sw\">" + row[2] + (row[4] || "") + "</span> <span class=\"lp-name\">" + row[1] + "</span></label>";
+        if (row[3]) h += "<p class=\"lp-hint\">" + row[3] + "</p>";
+      });
+      h += "</fieldset>";
+    });
+    panel.innerHTML = h;
+    PANEL.forEach(function (grp, gi) { grp[1].forEach(function (row, ri) {
+      var cb = panel.querySelector("input[data-g=\"" + gi + "\"][data-r=\"" + ri + "\"]");
+      cb.checked = map.hasLayer(row[0]); boxes.push([cb, row[0]]);
+      cb.addEventListener("change", function () { if (cb.checked) row[0].addTo(map); else map.removeLayer(row[0]); });
+    }); });
+    map.on("layeradd layerremove", function () { boxes.forEach(function (b) { b[0].checked = map.hasLayer(b[1]); }); });
+  }
+  // Old maps: year buttons on the map itself, with a fade slider once a year is chosen.
+  if (oldMaps.length) {
+    var OldCtl = L.Control.extend({ options: { position: "topright" }, onAdd: function () {
+      var d = L.DomUtil.create("div", "oldmap-ctl");
+      d.innerHTML = "<p class=\"oc-h\">Old maps</p><div class=\"oc-years\" role=\"group\" aria-label=\"Show an old map\">" +
+        "<button type=\"button\" data-i=\"\" aria-pressed=\"true\">Today</button>" +
+        oldMaps.map(function (m, i) { return "<button type=\"button\" data-i=\"" + i + "\" aria-pressed=\"false\">" + m.name + "</button>"; }).join("") +
+        "</div><label class=\"oc-fade\" hidden>Fade <input type=\"range\" min=\"10\" max=\"100\" value=\"85\" aria-label=\"Fade the old map\"></label>" +
+        "<a class=\"oc-src\" href=\"#map-notes\" hidden>About the old maps</a>";
+      L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+      var fade = d.querySelector(".oc-fade"), src = d.querySelector(".oc-src");
+      Array.prototype.forEach.call(d.querySelectorAll("button"), function (bt) {
+        bt.addEventListener("click", function () {
+          oldMaps.forEach(function (m) { if (map.hasLayer(m.layer)) map.removeLayer(m.layer); });
+          if (bt.dataset.i !== "") oldMaps[+bt.dataset.i].layer.addTo(map);
+          Array.prototype.forEach.call(d.querySelectorAll("button"), function (o) { o.setAttribute("aria-pressed", o === bt ? "true" : "false"); });
+          fade.hidden = src.hidden = bt.dataset.i === "";
+        });
+      });
+      fade.querySelector("input").addEventListener("input", function (e) {
+        oldOpacity = e.target.value / 100;
+        oldMaps.forEach(function (m) { m.layer.eachLayer(function (l) { l.setOpacity(oldOpacity); }); });
+      });
+      src.addEventListener("click", function () { var n = document.getElementById("map-notes"); if (n) n.open = true; });
+      return d;
+    } });
+    new OldCtl().addTo(map);
+  }
 
   var all = L.featureGroup(stops.getLayers().filter(function (l) { return !/Meander/.test(l.options.title || ""); }));
   function home() { map.fitBounds(all.getBounds(), { padding: map.getSize().x < 500 ? [10, 10] : [28, 28] }); }

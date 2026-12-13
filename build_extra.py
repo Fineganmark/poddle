@@ -171,19 +171,39 @@ for f in PLANNING:
         f["lon"] = round(sum(p[1] for p in ring[:-1]) / (len(ring) - 1), 5)
 # Read files last, so their outlines sit on top where sites overlap.
 PLANNING.sort(key=lambda f: bool(f.get("short")))
-MAPDATA = json.dumps(dict(river=river, stops=stops_js, mills=MILLS, works=WORKS, digs=DIGS, gauges=GAUGES, channels=CHANNELS, crossings=CROSSINGS, meanders=MEANDERS_JS, photos=[p[:5] + (small('img/' + p[5] + '.jpg'),) + p[6:] for p in PHOTOS], planning=[{k: f[k] for k in ('id', 'ref', 'council', 'name', 'addr', 'lat', 'lon', 'date', 'what', 'why', 'anchor', 'outline', 'approx', 'acp')} for f in PLANNING], portals=dict(DCC=DCC_PORTAL, SDCC=SDCC_PORTAL, ACP=ACP_CASE)), ensure_ascii=False)
+# Old Ordnance Survey maps as switchable layers (13 Dec 2026). Each image is a north-up mosaic made from the sheet
+# photos, stretched to today's streets from pins (project files dcla-maps/through-the-years); expect errors of 10-30 m,
+# more near a book's spine. Colour, as the archive maps are (exception to the B&W rule).
+_UCD = 'Ordnance Survey Ireland, published by <a href="https://digital.ucd.ie/c0055/timeline.html">UCD Library</a>, CC BY-NC-SA 4.0'
+_DCLA = 'Ordnance Survey sheets annotated by the Dublin Corporation Waterworks Department, {ref}. Courtesy of Dublin City Library &amp; Archive'
+OLDMAPS = [
+ dict(name="1847", img=[["img/oldmaps/1847.webp", [[53.3288598634567, -6.2843732201714255], [53.3461298957959, -6.255056524420573]]]],
+      short="1847 map: UCD Library, CC BY-NC-SA",
+      credit="1847 five-foot town plan of Dublin, sheets 20, 21, 26 and 31: " + _UCD),
+ dict(name="1876", img=[["img/oldmaps/1876-rathmines.webp", [[53.32000700682716, -6.3000318555109], [53.3315323392023, -6.270722680718425]]],
+                       ["img/oldmaps/1876.webp", [[53.325326549321595, -6.301346910437399], [53.349, -6.255105299699143]]]],
+      short="1876 maps: UCD Library, CC BY-NC-SA; Dublin City Library &amp; Archive",
+      credit="1876 Rathmines and Rathgar township plan, sheets XVIII.85, .95 and .96: " + _UCD + ". 1876-77 city sheets (Greenmount, Rutland, Wellington Quay): " + _DCLA.format(ref="WW/12/17–18")),
+ dict(name="c.1890", img=[["img/oldmaps/c1890.webp", [[53.33062724605794, -6.301873408933117], [53.34340282361569, -6.255]]]],
+      short="c.1890 map: Courtesy of Dublin City Library &amp; Archive",
+      credit="City sheets reprinted c.1886–94: " + _DCLA.format(ref="WW/12/17–18")),
+ dict(name="1907–11", img=[["img/oldmaps/1907-11.webp", [[53.30424954162083, -6.32], [53.34574770810414, -6.255255727840778]]],
+                          ["img/oldmaps/1909-wellington-quay.webp", [[53.34419857312723, -6.267626353790614], [53.345787395957196, -6.264059115523466]]]],
+      short="1907–11 maps: Courtesy of Dublin City Library &amp; Archive",
+      credit="City sheets revised 1907–09 and county sheets XVIII.15 and XXII.2, published 1911: " + _DCLA.format(ref="WW/12/17–19")),
+]
+MAPDATA = json.dumps(dict(oldmaps=OLDMAPS, pint=PINT_SVG.replace('width="24" height="32"', 'width="14" height="19"'), pintStop=WALK_N["meander-st-jamess-gate"], river=river, stops=stops_js, mills=MILLS, works=WORKS, digs=DIGS, gauges=GAUGES, channels=CHANNELS, crossings=CROSSINGS, meanders=MEANDERS_JS, photos=[p[:5] + (small('img/' + p[5] + '.jpg'),) + p[6:] for p in PHOTOS], planning=[{k: f[k] for k in ('id', 'ref', 'council', 'name', 'addr', 'lat', 'lon', 'date', 'what', 'why', 'anchor', 'outline', 'approx', 'acp')} for f in PLANNING], portals=dict(DCC=DCC_PORTAL, SDCC=SDCC_PORTAL, ACP=ACP_CASE)), ensure_ascii=False)
 
 map_body = (
  '<div class="wrap page"><header class="page-head"><p class="kicker">Map</p><h1>The Poddle on today’s map</h1>'
- '<p class="dek">Every stop on the river walk, the City Watercourse, the Abbey Stream, the Tenter and Commons Waters, the Dodder Overflow, the canal crossings, the mill sites and the flood works, on a modern street map. '
- 'Tap a marker to see the place, then follow the link to its history. Routes are drawn as best we can: the river has been moved, culverted and rebuilt many times, so treat every line as a friendly guide rather than a survey.</p></header>'
+ '<p class="dek">The river, its old branches, the walk stops, mills and flood works on today’s streets, with old maps underneath if you want them. '
+ 'Tap anything on the map to read about it. Use the panel to choose what to show.</p></header>'
  '<div class="map-shell"><div id="map" role="region" aria-label="Map of the River Poddle"></div>'
- '<div id="layers" class="layers-below" aria-label="Choose what to show on the map"></div><ul class="legend" aria-label="Map key">'
- '<li><span class="k k-open"></span>River, open channel</li><li><span class="k k-under"></span>River, underground</li>'
- '<li><span class="k k-water"></span>City Watercourse (approx.)</li><li><span class="k k-abbey"></span>Abbey Stream</li><li><span class="k k-commons"></span>Commons Water (approx.)</li><li><span class="k k-overflow"></span>Dodder Overflow (approx.)</li><li><span class="k k-flow" aria-hidden="true"><svg viewBox="0 0 26 14" width="26" height="14"><path d="M1 7h24" stroke="currentColor" stroke-width="4"/><path d="M10 2.5l5.5 4.5-5.5 4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Direction of flow</li><li><span class="k k-stop">1</span>River walk stop</li>'
- '<li><span class="k k-mill"></span>Mill site</li><li><span class="k k-works"></span>Flood scheme works</li>'
- '<li><span class="k k-cross"></span>Canal crossing</li><li><span class="k k-dig"></span>Archaeology and monuments</li><li><span class="k k-photo"></span>Photo taken here</li><li><span class="k k-plan"></span>Planning file we have read</li><li><span class="k k-plan k-plan-grey"></span>Planning file, not yet read</li><li><span class="k k-pint">' + PINT_SVG.replace('width="24" height="32"', 'width="18" height="24"') + f'</span>Stop {WALK_N["meander-st-jamess-gate"]}: Guinness and St James’s Gate</li>' + '<li><span class="k k-meander"></span>Meander off the walk</li><li><span class="k k-gauge"></span>River gauge (Dodder)</li></ul></div>'
- '<p class="note">River line © OpenStreetMap contributors. The City Watercourse, Tenter Water and Dodder Overflow are approximate routes, not surveyed lines. The City Watercourse as far as the Grand Canal follows the OpenStreetMap line, which was drawn from old Ordnance Survey and Taylor maps, except between Clogher Road and Rutland House, where it is redrawn from the 1876 and 1909 Ordnance Survey sheets; from the canal at Dolphin’s Barn up the Back of the Pipes it is traced from the 1909 Ordnance Survey sheets. The drain off the City Watercourse at Rutland Avenue is traced from the 1909 Ordnance Survey sheet. The Tenter Water is drawn from Donore after Ronan (1927) and Jackson (1959). The rest of the City Watercourse, the Commons Water and the lower Abbey Stream follow the hand-drawn map of the <a href=\"sources.html#poddle-research\">Crumlin and Walkinstown History Group’s Poddle project</a>, which gives no source for its lines. The underground Poddle from Patrick Street to Wellington Quay, including the City Hall branch, is redrawn along today’s streets from written descriptions and a plan in McEntee and Corcoran, Ronan (1927) and Fitzgerald (1973); the route is theirs, but the exact line under each street is our best fit. Some mill sites are approximate too, and say so.</p>'
+ '<div id="layers" class="map-panel" aria-label="Choose what to show on the map"></div></div>'
+ '<details class="map-notes note" id="map-notes"><summary>How the lines were drawn, and where the old maps come from</summary>'
+ '<p>Old maps: pick a year at the top right of the map to lay an old Ordnance Survey map under the river lines, and use the slider to fade it. Each one is pieced together from photographs of the sheets and stretched to fit today’s streets, so expect errors of 10 to 30 metres, more where a sheet crossed the spine of the book. ' + ' '.join(m['credit'] + '.' for m in OLDMAPS) + '</p>'
+ '<p>River line © OpenStreetMap contributors. The City Watercourse, Tenter Water and Dodder Overflow are approximate routes, not surveyed lines. The City Watercourse as far as the Grand Canal follows the OpenStreetMap line, which was drawn from old Ordnance Survey and Taylor maps, except between Clogher Road and Rutland House, where it is redrawn from the 1876 and 1909 Ordnance Survey sheets; from the canal at Dolphin’s Barn up the Back of the Pipes it is traced from the 1909 Ordnance Survey sheets. The drain off the City Watercourse at Rutland Avenue is traced from the 1909 Ordnance Survey sheet. The Tenter Water is drawn from Donore after Ronan (1927) and Jackson (1959). The rest of the City Watercourse, the Commons Water and the lower Abbey Stream follow the hand-drawn map of the <a href=\"sources.html#poddle-research\">Crumlin and Walkinstown History Group’s Poddle project</a>, which gives no source for its lines. The underground Poddle from Patrick Street to Wellington Quay, including the City Hall branch, is redrawn along today’s streets from written descriptions and a plan in McEntee and Corcoran, Ronan (1927) and Fitzgerald (1973); the route is theirs, but the exact line under each street is our best fit. Some mill sites are approximate too, and say so.</p>'
+ '</details>'
  '<noscript><p>The map needs JavaScript. The river walk is also listed on the <a href="walk.html">river walk page</a>.</p></noscript></div>'
  '<link rel="stylesheet" href="vendor/leaflet.css">'
  '<script src="vendor/leaflet.js"></script>'
