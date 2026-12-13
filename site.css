@@ -590,3 +590,18 @@ a.zoom:hover img, a.zoom:focus-visible img { outline: 2px solid var(--river); ou
 .flood-timeline .tl-src { display: block; font: 400 .8rem/1.45 var(--label); color: var(--muted); }
 .flood-timeline .approx { font: 600 .7rem/1 var(--label); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 2px 5px; margin-left: 6px; white-space: nowrap; }
 @media (max-width: 560px) { .flood-timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* newspaper articles */
+.arch-news li a { font-weight: 600; color: var(--ink); }
+.arch-news li a:hover { color: var(--river); }
+.arch-news .star { color: var(--antiquity); margin-left: 4px; }
+.arch-news .news-meta { display: block; margin-top: 2px; font: 500 .8rem/1.3 var(--label); letter-spacing: .03em; color: var(--muted); }
+.arch-news .news-sum { display: block; margin-top: 3px; font-size: .95rem; line-height: 1.45; color: var(--ink); }
+.news-head { display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: start; }
+.news-thumb { width: 96px; height: auto; margin-top: 4px; }
+.news-head h1 { margin-top: 4px; }
+.news-cite { margin: 6px 0 0; font: 500 .88rem/1.4 var(--label); letter-spacing: .02em; color: var(--muted); }
+.news-text { max-width: var(--measure, 40rem); margin-top: 18px; }
+.news-text p { margin: 0 0 1em; }
+.news-quote { margin: 18px 0; }
+@media (max-width: 560px) { .news-head { grid-template-columns: 64px 1fr; gap: 14px; } .news-thumb { width: 64px; } }
