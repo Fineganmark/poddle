@@ -617,7 +617,7 @@ def para(p):
         return flood_timeline()
     return p if p.startswith("<") else f"<p>{esc(p)}</p>"
 
-NAV = [("walk.html", "River walk"), ("map.html", "Map"), ("history.html", "History"), ("people.html", "Poddle People"), ("wildlife.html", "Wildlife"), ("river-data.html", "Live data"), ("media.html", "Media"), ("sources.html", "Sources"), ("shop.html", "Shop"), ("about.html", "About")]
+NAV = [("walk.html", "River walk"), ("map.html", "Map"), ("history.html", "History"), ("people.html", "Poddle People"), ("wildlife.html", "Wildlife"), ("river-data.html", "Live data"), ("media.html", "Media"), ("sources.html", "Sources"), ("shop.html", "Shop"), ("about.html", "About &amp; News")]
 
 def shell(slug, title, desc, body, active, image=None, article=False, noindex=False):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
@@ -1097,10 +1097,12 @@ write("wildlife.html", shell("wildlife", f"Wildlife of the Poddle · {SITE}",
 # Media: build_media.py (along the river, by date, by theme; Dec 2026)
 exec(open(os.path.join(OUT, "build_media.py"), encoding="utf-8").read())
 
-# About
-about = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">About</p><h1>About this site</h1>
-<p class="dek">A personal project tracing the Poddle from Tallaght to the Liffey.</p></header>
-<section><p>As an engineer with an interest in both history and how things work, the Poddle has long been a fascination of mine. I hope you have enjoyed these pages, and if you get a chance to <a href="shop.html">support the page</a> to keep it alive and free, that would be amazing.</p></section>
+# About & News (Dec 2026): news articles from build_news.py, then the About text and contact
+exec(open(os.path.join(OUT, "build_news.py"), encoding="utf-8").read())
+about = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">About &amp; News</p><h1>About &amp; News</h1>
+<p class="dek">News from the river, and about this personal project tracing the Poddle from Tallaght to the Liffey.</p></header>
+<section id="news"><h2>News</h2>{NEWS_LIST}</section>
+<section id="about"><h2>About this site</h2><p>As an engineer with an interest in both history and how things work, the Poddle has long been a fascination of mine. I hope you have enjoyed these pages, and if you get a chance to <a href="shop.html">support the page</a> to keep it alive and free, that would be amazing.</p></section>
 <section id="contact"><h2>Get in touch</h2>
 <ul>
 <li>We would love to hear more interesting facts and stories about the Poddle, so please share them.</li>
@@ -1109,7 +1111,7 @@ about = f'''<div class="wrap page narrow"><header class="page-head"><p class="ki
 </ul>
 <p>To get in touch, please email <a href="mailto:hello@poddle.ie">hello@poddle.ie</a>.</p></section>
 </div>'''
-write("about.html", shell("about", f"About · {SITE}", "About poddle.ie, a free local-history site about the River Poddle, Dublin’s hidden river. Send corrections, memories and photographs.", about, "about.html"))
+write("about.html", shell("about", f"About & News · {SITE}", "News from the River Poddle, and about poddle.ie, a free local-history site on Dublin’s hidden river. Send corrections, memories and photographs.", about, "about.html"))
 write("thanks.html", shell("thanks", f"Thank you · {SITE}", "Message sent.", '<div class="wrap page narrow"><header class="page-head"><h1>Thank you</h1><p class="dek">Your message has been sent. We will be in touch if a reply is needed.</p></header><p><a href="index.html">Back to the home page</a></p></div>', "about.html", noindex=True))
 
 # ---------------------------------------------------------------- teachers and privacy

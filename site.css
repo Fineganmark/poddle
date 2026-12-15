@@ -666,6 +666,25 @@ a.zoom:hover img, a.zoom:focus-visible img { outline: 2px solid var(--river); ou
 .oc-fade input { flex: 1; min-width: 0; }
 .oc-src { display: block; margin-top: 5px; font-size: .78rem; }
 @media (max-width: 760px) { .oldmap-ctl { max-width: calc(100vw - 110px); padding: 4px 6px 5px; } .oldmap-ctl .oc-h { margin-bottom: 3px; } .oc-years { overflow-x: auto; scrollbar-width: none; } .oc-years button { padding: 3px 6px; min-height: 30px; flex: none; } .oc-src { display: none !important; } }
+
+/* About & News (Dec 2026) */
+.page.narrow .news-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; }
+.news-card a { display: grid; gap: 14px; align-items: start; padding: 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: inherit; text-decoration: none; }
+.news-card.has-img a { grid-template-columns: 160px minmax(0, 1fr); }
+.news-card a:hover { border-color: var(--river); }
+.news-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.news-card div { display: grid; gap: 4px; min-width: 0; }
+.news-card time { font: 600 .75rem/1.3 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--antiquity); }
+.news-card strong { font-size: 1.1rem; color: var(--ink); }
+.news-card span { color: var(--muted); font-size: .95rem; }
+@media (max-width: 520px) { .news-card.has-img a { grid-template-columns: 1fr; } }
+.news-video video { width: 100%; height: auto; background: #000; border: 1px solid var(--rule); }
+.news-post { display: grid; gap: 14px; }
+.news-post .page-head { margin-bottom: 8px; }
+.news-post h2 { font-size: 1.5rem; margin-top: 14px; }
+.news-post figure { margin: 6px 0; }
+.page.narrow .news-stories { gap: 10px; }
+.news-post + .xlink { margin-top: 28px; }
 .kf-list details { border-top: 1px solid var(--rule); }
 .kf-list details:last-of-type { border-bottom: 1px solid var(--rule); }
 .kf-list summary { cursor: pointer; padding: 10px 0; font: 600 .95rem/1.3 var(--label); color: var(--river); }
