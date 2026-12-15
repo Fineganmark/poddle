@@ -1009,6 +1009,22 @@ write("sources.html", shell("sources", f"Sources · {SITE}", "Maps, reports and 
 
 # Wildlife: from the flood scheme's ecology surveys (2018-2022). Badger sett locations are
 # withheld in the reports on purpose, so never add them here.
+KINGFISHER_LIST = [
+ ("Birds", "Grey heron, little egret, grey wagtail, mallard, dipper, sparrowhawk, song thrush, mistle thrush, woodpigeon, collared dove, magpie, rook, hooded crow, jackdaw, robin, wren, goldcrest, goldfinch, chaffinch, greenfinch, bullfinch, dunnock, great tit, blue tit, coal tit, long-tailed tit, starling, swallow, kingfisher, Brent goose, ring-necked parakeet, herring gull, black-headed gull, peregrine falcon"),
+ ("Bats", "Leisler’s bat, common pipistrelle, soprano pipistrelle"),
+ ("Other mammals", "Red fox, grey squirrel, brown rat, house mouse, pygmy shrew"),
+ ("Butterflies", "Meadow brown, small tortoiseshell, red admiral, peacock, large white, green-veined white, orange-tip, common blue, holly blue, speckled wood, comma"),
+ ("Moths", "Brimstone, heart and dart, Vine’s rustic, small magpie, common swift, common marbled carpet, currant clearwing, large ivy tortrix, common emerald, silver Y, scalloped oak, common rustic, dark arches, square-spot rustic, large yellow underwing, lesser yellow underwing, box-tree moth, common pug, double-striped pug, mother of pearl, riband wave, buff arches, feathered ranunculus, Blair’s shoulder-knot, garden carpet"),
+ ("Bumblebees", "Common carder bee, red-tailed bumblebee, buff-tailed bumblebee, white-tailed bumblebee, tree bumblebee, early bumblebee, garden bumblebee, gypsy cuckoo bee"),
+ ("Solitary bees", "Patchwork leafcutter bee, Willughby’s leafcutter bee, red mason bee, chocolate mining bee, orange-tailed mining bee, Gwynne’s mining bee, fork-jawed nomad bee, Gooden’s nomad bee, Marsham’s nomad bee, common yellow-faced bee, orange-legged furrow bee, hairy-footed flower bee"),
+ ("Wasps", "Common wasp, mourning wasp, potter wasps, ichneumon wasps (various)"),
+ ("Ladybirds", "22-spot ladybird, harlequin ladybird, 10-spot ladybird"),
+]
+def kingfisher_list():
+    return ('<div class="kf-list">' + "".join(
+        f'<details><summary>{esc(h)} ({len(v.split(", "))})</summary><p>{esc(v)}.</p></details>' for h, v in KINGFISHER_LIST)
+      + '<p class="note">Species list: The Kingfisher Project volunteers, <a href="https://kingfisherproject.ie/biodiversity/" rel="noopener">kingfisherproject.ie/biodiversity</a>, used with thanks. It is a volunteer record of what has been seen at the hub, with no dates or survey method given.</p></div>')
+
 WILDLIFE = [
  ("Where the wildlife is", [
    wfig("tymon-2", "tymon-1"),
@@ -1036,12 +1052,19 @@ WILDLIFE = [
    wfig("swan"),
    "The Tymon lakes are the best place for birds on the river. Ecologists counted 19 kinds of waterbird there in early 2018, and 2,616 birds over eight visits in the winter of 2021–22. The commonest are black-headed gulls, common gulls, herring gulls, mallard, moorhens, coots, mute swans, tufted ducks, little grebes and teal. Wigeon, shoveler and snipe have also been seen.",
    "Mute swans, mallard, coots and moorhens nest around the ponds. In April 2022 a swan was sitting on a nest in the reedbed at the south-east corner of Tymon Lake. The flood scheme’s plans include floating nesting platforms for the lake.",
-   "Grey herons and little egrets fish in the river and the ponds, and grey wagtails feed along the stream. A water rail was reported in the Tymon reedbeds in the winter of 2021–22, a new record that the ecologists rated of county importance. No kingfishers or dippers were seen, though both live on the Dodder nearby.",
+   "Grey herons and little egrets fish in the river and the ponds, and grey wagtails feed along the stream. A water rail was reported in the Tymon reedbeds in the winter of 2021–22, a new record that the ecologists rated of county importance. The flood scheme surveys saw no kingfishers or dippers, though both live on the Dodder nearby. Since then, volunteers at the Kingfisher Project in Kimmage have recorded both at their hub beside the river (see below).",
    wfig("heron", "egret", "grey-wagtail"),
    '<figure class="fig"><img src="img/wild-tymon-heron.jpg" alt="A grey heron standing at the edge of the lake in Tymon Park, west of the M50, among autumn reflections" loading="lazy"><figcaption>A grey heron (right, at the water’s edge) on the lake in Tymon Park, west of the M50, November 2026. Photo: poddle.ie.</figcaption></figure>',
    "Tymon Park used to be an important feeding ground for Brent geese, which fly in from Arctic Canada for the winter: about 1,200 were reported in 2008 and 700 in 2009. Disturbance by dogs has largely stopped this, and only a few have been seen since. An Taisce argued that the flood scheme’s report played them down."]),
  ("Frogs, newts and insects", [
    "Common frogs and smooth newts probably breed in the ponds at Tymon Park and Mount Argus, although the surveys did not find any. Dragonflies, including the brown rod dragonfly, hunt over the Tymon lakes, and the meadows and reedbeds hold a wide variety of insects."]),
+ ("The Kingfisher Project, Kimmage", [
+   "The Kingfisher Project is a community nature hub on the banks of the Poddle at Blarney Park Allotments in Kimmage, Dublin 12, reached by the laneway opposite Pickles café. Its volunteers grow food, compost, sow wildflowers and help local households make their gardens friendlier to nature through the PIXEL Garden Initiative.",
+   "They also keep a record of the wildlife they see. Between them they have noted more than a hundred species at the hub, including kingfisher, dipper, peregrine falcon, little egret, three kinds of bat and dozens of bees, butterflies and moths. The kingfisher that gives the project its name has been seen there too.",
+   "Everyone is welcome to visit the hub on Wednesday and Saturday mornings, between 10am and 12pm. Most of the day-to-day organising happens on WhatsApp, so the easiest way to get involved is to call in or get in touch through their website or Instagram.",
+   '<p class="xlink"><a href="https://kingfisherproject.ie/" rel="noopener">kingfisherproject.ie →</a><br><a href="https://www.instagram.com/kingfisherprojectgrow/" rel="noopener">Instagram: @kingfisherprojectgrow →</a></p>',
+   "<h3>What the volunteers have seen</h3>",
+   kingfisher_list()]),
  ("Plants", [
    wfig("flowering-rush", "helleborine"),
    "In the river itself grow watercress, spiked water-milfoil, pink water-speedwell, pondweed and green algae. Around Tymon Lake there are reedbeds of common reed and bulrush, with yellow iris, great willowherb, meadowsweet and purple-loosestrife. The meadow north and east of the lake is rich in wildflowers, including yellow-rattle, selfheal and what is probably a common spotted-orchid.",
@@ -1052,6 +1075,7 @@ WILDLIFE_SRC = [
  ("Flood scheme EIAR, Chapter 7: Biodiversity (NM Ecology, February 2020)", "https://www.pleanala.ie/publicaccess/EIAR-NIS/306725/River%20Poddle%20FAS/Part%203%20EIAR/Volume%202%20EIAR/Part%20II/7.%20Biodiversity.pdf"),
  ("Electrofishing survey and Q-value analysis (AQUAFACT, 2020)", "https://www.poddlefas.ie/_fileupload/Appendix%206%20Electrofishing%20Survey%20&%20Q%20Value%20Analysis/Appendix%206_%20River%20Poddle%20Electrofishing%20Report%20&%20Q%20Value%20Analysis.pdf"),
  ("Winter bird and mammal surveys, including the 2021 otter survey (NM Ecology, April 2022)", "https://www.poddlefas.ie/_fileupload/RFI%20Attachment%20no_%202%20Wintering%20Birds%20&%20Mammals%20Report.pdf"),
+ ("The Kingfisher Project: species recorded by volunteers at the Kimmage hub", "https://kingfisherproject.ie/biodiversity/"),
  ("The Echo: study of Dublin’s waterways finds 200 signs of otters", "https://www.echo.ie/?p=119981"),
  ("Ask About Ireland: wildlife of the lakes in South Dublin’s parks", "https://askaboutireland.ie/reading-room/environment-geography/flora-fauna/wildlife-of-the-parks-of-/lakes-and-lakesides"),
  ("Dublin Inquirer: residents debate the environmental impact of the flood scheme (March 2020)", "https://www.dublininquirer.com/residents-debate-environmental-impact-of-a-plan-to-build-flood-defences-on-the-river-poddle/"),
