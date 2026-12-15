@@ -16,6 +16,7 @@ NEWS_POSTS = [
    '<source src="img/kingfisher-hub-dec-2026.mp4" type="video/mp4">'
    '<a href="img/kingfisher-hub-dec-2026.mp4">Watch the video</a></video>'
    '<figcaption>A kingfisher perched by the river at the Kingfisher Hub, Blarney Park, Kimmage, December 2026. The bird is at the bottom left. Video: The Kingfisher Project, shared with thanks.</figcaption></figure>',
+   '<p class="note"><strong>Update, 15 December 2026:</strong> the kingfisher is back. <a href="https://www.instagram.com/reel/Dg-9_Osow6u/" rel="noopener">Watch the reel about its return on Instagram</a>.</p>',
    '<p>It is a welcome sight. The ecology surveys done for the flood scheme recorded no kingfishers on the Poddle, though they are known on the Dodder nearby. Kingfishers feed on small fish, so one sitting by the river in Kimmage is good news for this stretch of the Poddle.</p>',
    '<p>The project’s volunteers also keep a record of the wildlife they see at the hub, from dippers and little egrets to bats, bees and moths. We have added their species list to the <a href="wildlife.html#the-kingfisher-project-kimmage">Wildlife page</a>, with thanks.</p>',
    '<h2>Visit the hub</h2>',
