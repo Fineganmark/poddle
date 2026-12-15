@@ -21,7 +21,7 @@ NEWS_POSTS = [
    '<h2>Visit the hub</h2>',
    '<p>The Kingfisher Hub is at Blarney Park Allotments, Kimmage, Dublin 12, reached by the laneway opposite Pickles café. Everyone is welcome to call in on Wednesday and Saturday mornings between 10am and 12pm. You can find out more on <a href="https://kingfisherproject.ie" rel="noopener">kingfisherproject.ie</a> and follow them on <a href="https://www.instagram.com/kingfisherprojectgrow/" rel="noopener">Instagram</a>.</p>',
  ]),
- dict(slug="newspaper-archive", date="15 December 2026",
+ dict(slug="newspaper-archive", date="8 December 2026",
       title="236 old newspaper articles about the Poddle",
       summary="Newspaper reports from 1730 to 2019, gathered by the Crumlin and Walkinstown History Group, are now on the Media page, arranged along the river.",
       image=None,
