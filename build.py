@@ -924,7 +924,7 @@ hist = f'''<div class="wrap page"><header class="page-head"><p class="kicker">Hi
 <ol class="tl big">{"".join(f'<li><a href="{h["slug"]}.html"><span class="when">{esc(h["when"])}</span><strong>{esc(h["name"])}</strong><span>{esc(h["teaser"])}</span></a></li>' for h in HISTORY)}</ol></div>'''
 write("history.html", shell("history", f"History · {SITE}", "How the River Poddle shaped Dublin, from the black pool of Dubh Linn to medieval diversions, mills, the 1719 Act and today’s flood scheme.", hist, "history.html"))
 
-# Wildlife page photos: Wikimedia Commons, converted to black and white (img/wild-*.jpg).
+# Wildlife page photos: Wikimedia Commons, in colour, resized (img/wild-*.jpg).
 WILD_PHOTOS = {
  "tymon-2": ("The Poddle at Poddle Park, Kimmage", "O’Dea", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:River_Poddle_at_Poddle_Park.jpg", "https://creativecommons.org/licenses/by-sa/4.0"),
  "tymon-1": ("The waterfall crossing between the lakes in Tymon Park", "Alan James", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:The_waterfall_crossing_-_geograph.org.uk_-_1821668.jpg", "https://creativecommons.org/licenses/by-sa/2.0"),
@@ -960,6 +960,7 @@ src = f'''<div class="wrap page narrow"><header class="page-head"><p class="kick
 <li><a href="https://commons.wikimedia.org/wiki/File:Location_of_the_Well_of_Saint_Patrick.JPG" rel="noopener">The well plaque</a>: Archaeomoonwalker, CC0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener">licence</a>)</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Saint_Patricks_Cathedral_%E2%80%93_Pre_Guinness_Restoration.jpg" rel="noopener">The cathedral in 1814</a>: James Whitelaw, Public domain</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Cathedral,_Dublin_-_WL.jpg" rel="noopener">Lawrence Collection photograph</a>: William Lawrence (Lawrence Collection), Public domain</li>
+</ul><p>Wildlife page photographs from Wikimedia Commons, shown in colour. Licences as stated; adapted (resized).</p><ul class="links plain">
 {"".join(f'<li><a href="{v[3]}" rel="noopener">{esc(v[0])}</a>: {esc(v[1])}, {v[2]} (<a href="{v[4]}" rel="noopener">licence</a>)</li>' for v in WILD_PHOTOS.values())}</ul></section>
 <section><h2>Old town plans to explore</h2><p>Ordnance Survey of Ireland’s large five-foot town plans of Dublin (1847, revised 1864) and of the Rathmines and Rathgar township (1876) show the Poddle street by street, often with mills, sluices and the open river before it was culverted. UCD Library has scanned them in its <a href="https://digital.ucd.ie/c0055/timeline.html" rel="noopener">OSi 19th Century Historical Maps collection</a>. Extracts from some of them appear on the river walk pages. The full sheets along the river, from upstream to the Liffey, are linked here:</p><ul class="links plain">
 <li><a href="https://digital.ucd.ie/c0055/items/c0055_o0559.html" rel="noopener">Rathmines and Rathgar Township, sheet XVIII.95 (1876)</a>: Mount Argus</li>
