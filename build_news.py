@@ -6,6 +6,19 @@ def _story(slug, when, text):
     return f'<li><a href="news-{slug}.html"><strong>{when}</strong></a> {text}</li>'
 
 NEWS_POSTS = [
+ dict(slug="guinness-water-lease", date="18 December 2026",
+      title="Arthur Guinness, a pickaxe and a lease for 8,975 years",
+      summary="The Guinness Archive has confirmed the date of the 1784 water lease that ended Arthur Guinness’s fight with the city over the City Watercourse.",
+      image=None,
+      body=[
+   '<p>Guinness was first brewed with water from the Poddle. It came down the City Watercourse, fed by the Poddle and the Dodder, to St James’s Gate. Arthur Guinness’s lease of 1759 gave him that water free. When the city decided he was taking far too much, he went to extraordinary lengths to keep it. The full story is on the <a href="meander-st-jamess-gate.html#the-pickaxe-1775">Guinness and St James’s Gate</a> page, which we have now updated with help from the Guinness Archive.</p>',
+   '<h2>The pickaxe</h2>',
+   '<p>In May 1775 a Corporation committee arrived with labourers to fill in the channel that fed the brewery. Notes written in the 1930s by Henry S. Guinness, now in the Guinness Archive, quote the committee’s report: Arthur “violently rushed upon them, wrenching a pick-axe from one” and stood in their way until they stopped work. He then went to law. He filed a bill against the Corporation and won an injunction, which was served on the Lord Mayor. Years of lawsuits and quarrels followed.</p>',
+   '<h2>A lease for 8,975 years</h2>',
+   '<p>Accounts of how the fight ended have given different dates, 1784 or 1785. The Guinness Archive has now confirmed that the lease was dated 28 September 1784. Dublin Corporation leased Arthur Guinness part of the Pipes, the city’s water supply, for 8,975 years at £10 a year. The number is not as odd as it looks: 1784 plus 8,975 comes to 10759, the same year his 9,000-year brewery lease of 1759 runs out. The water lease was simply made to match it.</p>',
+   '<h2>Thank you</h2>',
+   '<p>Many thanks to the Guinness Archive, Diageo Ireland, for answering our questions and sharing these records. If you know more about the Poddle and the brewery, we would love to hear from you at <a href="mailto:hello@poddle.ie">hello@poddle.ie</a>.</p>',
+ ]),
  dict(slug="kingfisher-on-camera", date="15 December 2026",
       title="A kingfisher on camera in Kimmage",
       summary="The Kingfisher Project’s cameras beside the Poddle at Blarney Park have caught their first good video of a kingfisher.",
