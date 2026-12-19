@@ -1185,7 +1185,7 @@ write("privacy.html", shell("privacy", f"Privacy · {SITE}", "How poddle.ie hand
 # Empty string = not signed up yet; the page then shows "Coming soon".
 SHOP = dict(
   downloads="https://payhip.com/ThePoddle",
-  tees="",                 # e.g. https://thepoddle.teemill.com
+  tees="https://poddle.myspreadshop.ie/",   # Spreadshop (Spreadshirt), printed to order
   price_single="€4",
   price_pack="€9",
   price_all="€25",
@@ -1262,9 +1262,11 @@ shop_page = f'''<section class="shop-hero"><div class="wrap shop-hero-in">
 <section class="set-panel" id="complete-set"><figure><img src="img/shop/complete-set.webp" alt="The complete set of Poddle workbooks" loading="lazy" width="1200" height="600"></figure>
 <div><p class="kicker">Best value</p><h2>The complete set</h2><p>All twenty-one workbooks for {SHOP["price_all"]}. It’s a ready-made local-history programme for a whole school, a teacher with several classes, or a family who wants the lot.</p>
 <p class="cta">{set_btn}</p><p class="small">Paid securely by card or PayPal through Payhip. Your download arrives straight away.</p></div></section>
-<section class="shop-sec tee"><div class="sec-head"><p class="kicker">Coming soon</p><h2>Poddle t-shirts</h2>
-<p class="dek">Shirts and totes printed with the river: the 1848 line of the Poddle, the culvert arch, and the dubh linn that gave Dublin its name. They will be printed to order, so nothing is wasted.</p></div>
-<p class="cta">{shop_btn(SHOP["tees"], "See the t-shirts")}</p></section>
+<section class="shop-sec tee" id="t-shirts"><div class="sec-head"><p class="kicker">T-shirts</p><h2>Poddle t-shirts</h2>
+<p class="dek">Navy shirts for adults with the arch and Poddle.ie on the chest, and on the back either the river’s whole course from Tallaght to the Liffey, solid where it runs open and dotted where it runs underground, or the big Poddle arch. For children, a Hidden River Detective shirt and a Poddle Explorer badge with a mill wheel. Each one is printed when you order it, so nothing is wasted.</p></div>
+<figure class="tee-fig"><img src="img/shop/tshirts.webp" alt="Five Poddle t-shirts: the navy adult shirt’s chest logo, its two back designs (the river line and the arch), and the yellow and blue children’s shirts" loading="lazy" width="2000" height="560"></figure>
+<p class="cta">{shop_btn(SHOP["tees"], "See the t-shirts")}</p>
+<p class="small">Sold and posted by Spreadshop, which prints European orders in the EU, so there are no customs charges for Irish buyers.</p></section>
 <section class="shop-sec"><div class="sec-head"><h2>Other ways to help</h2></div>
 <ul class="help">
 <li><strong>Tell us what we have wrong.</strong> Corrections and local memories are worth more to this site than money. <a href="about.html#contact">Get in touch</a>.</li>
