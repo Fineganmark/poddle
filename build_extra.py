@@ -1,5 +1,5 @@
 # Map and live-data pages. Executed at the end of build.py, sharing its namespace.
-import json
+import json, os
 
 COORDS = {
  "fettercairn-house": (53.29208, -6.38936), "bancroft": (53.29255, -6.35076), "tymon": (53.29092, -6.33429),
@@ -196,7 +196,7 @@ OLDMAPS = [
 ]
 # More old maps as tile layers loaded from Dublin Historic Maps (dublinhistoricmaps.ie, compiled by Brian Hollinshead),
 # added 21 Dec 2026. The site states no licence; Mark chose to show them with full credit and a link back. Tiles come
-# from the compiler's own server (static.hollinshead.net) and mapwarper.net; each "courtesy" line is the one they give.
+# were taken from the compiler's own server (static.hollinshead.net) and mapwarper.net; each "courtesy" line is the one they give.
 _HS = "https://static.hollinshead.net/mapdata/{}/tiles/{{z}}/{{x}}/{{y}}.png"
 def _t(src, lo=None, hi=None):
     t = dict(url=_HS.format(src) if "/" not in src else src)
@@ -218,9 +218,19 @@ DHMAPS = [
  dict(name="1948 OS 1:25,000", tiles=[_t("33905", 7, 14)], courtesy="Morrough Lacey"),
 ]
 DHM_LINK = '<a href="https://www.dublinhistoricmaps.ie/">Dublin Historic Maps</a>'
+# Local copies (21 Dec 2026, Mark asked): tiles along the river corridor, zoom 12-17, downloaded once into img/dhm/<map>-<sheet>/
+# as webp (script kept in project files dhm-tiles/fetch.py). The site no longer loads anything from the source servers.
+for i, m in enumerate(DHMAPS):
+    for j, t in enumerate(m["tiles"]):
+        d = f"img/dhm/{i}-{j}"
+        zs = sorted(int(z) for z in os.listdir(d)) if os.path.isdir(d) else []
+        t["src"] = t["url"]
+        t["url"] = d + "/{z}/{x}/{y}.webp"
+        if zs: t["minNativeZoom"], t["maxNativeZoom"] = zs[0], zs[-1]
+    m["tiles"] = [t for t in m["tiles"] if os.path.isdir(t["url"].split("/{z}")[0])]
 for m in DHMAPS:
     m["short"] = m["name"] + ": " + DHM_LINK + (", courtesy " + m["courtesy"] if m["courtesy"] else "")
-MAPDATA = json.dumps(dict(oldmaps=OLDMAPS, dhmaps=[{k: m[k] for k in ("name", "tiles", "short")} for m in DHMAPS], pint=PINT_SVG.replace('width="24" height="32"', 'width="14" height="19"'), pintStop=WALK_N["meander-st-jamess-gate"], river=river, stops=stops_js, mills=MILLS, works=WORKS, digs=DIGS, gauges=GAUGES, channels=CHANNELS, crossings=CROSSINGS, meanders=MEANDERS_JS, photos=[p[:5] + (small('img/' + p[5] + '.jpg'),) + p[6:] for p in PHOTOS], planning=[{k: f[k] for k in ('id', 'ref', 'council', 'name', 'addr', 'lat', 'lon', 'date', 'what', 'why', 'anchor', 'outline', 'approx', 'acp')} for f in PLANNING], portals=dict(DCC=DCC_PORTAL, SDCC=SDCC_PORTAL, ACP=ACP_CASE)), ensure_ascii=False)
+MAPDATA = json.dumps(dict(oldmaps=OLDMAPS, dhmaps=[dict(name=m["name"], short=m["short"], tiles=[{k: v for k, v in t.items() if k != "src"} for t in m["tiles"]]) for m in DHMAPS], pint=PINT_SVG.replace('width="24" height="32"', 'width="14" height="19"'), pintStop=WALK_N["meander-st-jamess-gate"], river=river, stops=stops_js, mills=MILLS, works=WORKS, digs=DIGS, gauges=GAUGES, channels=CHANNELS, crossings=CROSSINGS, meanders=MEANDERS_JS, photos=[p[:5] + (small('img/' + p[5] + '.jpg'),) + p[6:] for p in PHOTOS], planning=[{k: f[k] for k in ('id', 'ref', 'council', 'name', 'addr', 'lat', 'lon', 'date', 'what', 'why', 'anchor', 'outline', 'approx', 'acp')} for f in PLANNING], portals=dict(DCC=DCC_PORTAL, SDCC=SDCC_PORTAL, ACP=ACP_CASE)), ensure_ascii=False)
 
 map_body = (
  '<div class="wrap page"><header class="page-head"><p class="kicker">Map</p><h1>The Poddle on today’s map</h1>'
@@ -230,7 +240,7 @@ map_body = (
  '<div id="layers" class="map-panel" aria-label="Choose what to show on the map"></div></div>'
  '<details class="map-notes note" id="map-notes"><summary>How the lines were drawn, and where the old maps come from</summary>'
  '<p>Old maps: pick a year at the top right of the map to lay an old Ordnance Survey map under the river lines, and use the slider to fade it. Each one is pieced together from photographs of the sheets and stretched to fit today’s streets, so expect errors of 10 to 30 metres, more where a sheet crossed the spine of the book. ' + ' '.join(m['credit'] + '.' for m in OLDMAPS) + '</p>'
- '<p>More old maps: the “More old maps” list under the year buttons loads maps from ' + DHM_LINK + ', compiled by Brian Hollinshead, who scanned and fitted them to today’s streets with other collectors and libraries. Shown with thanks: ' + '; '.join(m['name'] + (' (courtesy ' + m['courtesy'] + ')' if m['courtesy'] else '') for m in DHMAPS) + '. Some cover only part of the river, and the older surveys are less accurate than the Ordnance Survey sheets.</p>'
+ '<p>More old maps: the “More old maps” list under the year buttons shows copies of maps from ' + DHM_LINK + ', compiled by Brian Hollinshead, who scanned and fitted them to today’s streets with other collectors and libraries. We keep copies only for the area around the river. Shown with thanks: ' + '; '.join(m['name'] + (' (courtesy ' + m['courtesy'] + ')' if m['courtesy'] else '') for m in DHMAPS) + '. Some cover only part of the river, and the older surveys are less accurate than the Ordnance Survey sheets.</p>'
  '<p>River line © OpenStreetMap contributors. The City Watercourse, Tenter Water and Dodder Overflow are approximate routes, not surveyed lines. The City Watercourse as far as the Grand Canal follows the OpenStreetMap line, which was drawn from old Ordnance Survey and Taylor maps, except between Clogher Road and Rutland House, where it is redrawn from the 1876 and 1909 Ordnance Survey sheets; from the canal at Dolphin’s Barn up the Back of the Pipes it is traced from the 1909 Ordnance Survey sheets. The drain off the City Watercourse at Rutland Avenue is traced from the 1909 Ordnance Survey sheet. The Tenter Water is drawn from Donore after Ronan (1927) and Jackson (1959). The rest of the City Watercourse, the Commons Water and the lower Abbey Stream follow the hand-drawn map of the <a href=\"sources.html#poddle-research\">Crumlin and Walkinstown History Group’s Poddle project</a>, which gives no source for its lines. The underground Poddle from Patrick Street to Wellington Quay, including the City Hall branch, is redrawn along today’s streets from written descriptions and a plan in McEntee and Corcoran, Ronan (1927) and Fitzgerald (1973); the route is theirs, but the exact line under each street is our best fit. Some mill sites are approximate too, and say so.</p>'
  '</details>'
  '<noscript><p>The map needs JavaScript. The river walk is also listed on the <a href="walk.html">river walk page</a>.</p></noscript></div>'
