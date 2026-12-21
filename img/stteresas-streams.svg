@@ -1,132 +1,271 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1180" width="1200" height="1180" font-family="'IBM Plex Sans Condensed','Arial Narrow',Arial,sans-serif" font-size="15" fill="#1c2530">
-  <title>Waters under St Teresa's Gardens, Donore Avenue: a schematic</title>
-  <defs>
-    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2a7f9e"/></marker>
-    <marker id="arb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2c6b9a"/></marker>
-    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b3b2a"/></marker>
-    <g id="n"><circle r="13" fill="#1c2530"/></g>
-  </defs>
-  <rect width="1200" height="1180" fill="#f2f3ee"/>
-
-  <text x="40" y="48" font-family="'Young Serif',Georgia,serif" font-size="28">Waters under St Teresa’s Gardens</text>
-  <text x="40" y="74" font-size="15" fill="#5b6672">A schematic, not to scale. North is up. Lines are placed from the planning files and old maps, so positions are approximate.</text>
-
-  <!-- roads -->
-  <g stroke="#d5d9d3" stroke-width="22" stroke-linecap="round" fill="none">
-    <path d="M70 140 L760 140"/>
-    <path d="M800 800 L830 470 L880 150"/>
-    <path d="M848 330 L1010 330"/>
-  </g>
-  <g font-size="13" fill="#5b6672" letter-spacing=".08em">
-    <text x="420" y="128">CORK STREET</text>
-    <text x="823" y="640" transform="rotate(-85 823 640)">DONORE AVENUE</text>
-    <text x="890" y="320">BROWN STREET SOUTH</text>
-  </g>
-
-  <!-- site -->
-  <path d="M215 190 L770 190 L800 480 L770 760 L330 760 L215 560 Z" fill="#b5541b" fill-opacity=".06" stroke="#b5541b" stroke-width="2.5" stroke-dasharray="9 6"/>
-  <text x="300" y="222" fill="#b5541b" font-weight="600">ST TERESA’S GARDENS</text>
-  <text x="300" y="240" fill="#b5541b" font-size="13">site of the 2018 scheme (2475/18)</text>
-  <rect x="650" y="680" width="70" height="40" fill="#fbfbf8" stroke="#8a8a8a"/>
-  <text x="685" y="705" text-anchor="middle" font-size="12" fill="#5b6672">Church</text>
-
-  <!-- Poddle -->
-  <path d="M1140 820 C1135 600 1120 400 1110 100" stroke="#0f2a44" stroke-width="12" fill="none" opacity=".9"/>
-  <path d="M1140 820 C1135 600 1120 400 1112 110" stroke="#2f86d0" stroke-width="7" fill="none" marker-end="url(#arb)"/>
-  <text x="1090" y="112" text-anchor="end" font-weight="600" fill="#2c6b9a">River Poddle</text>
-  <text x="1090" y="130" text-anchor="end" font-size="13" fill="#5b6672">to Blackpitts</text>
-
-  <!-- Abbey Stream outside the site -->
-  <path d="M1136 740 C1040 740 960 720 930 660 C905 610 905 560 870 545 C830 530 790 560 760 640 L735 680" stroke="#2a7f9e" stroke-width="5" stroke-dasharray="10 6" fill="none"/>
-  <text x="1110" y="770" text-anchor="end" font-size="14" fill="#2a7f9e" font-weight="600">Abbey Stream</text>
-  <!-- culvert through the site -->
-  <path d="M735 680 C640 620 560 560 470 470 C390 390 320 300 262 175" stroke="#2a7f9e" stroke-width="6" fill="none"/>
-  <path d="M262 175 C250 140 230 105 130 100" stroke="#2a7f9e" stroke-width="4" stroke-dasharray="3 7" fill="none" marker-end="url(#ar)"/>
-
-  <!-- Donore Avenue culvert and overflow -->
-  <path d="M812 800 L838 520 L884 170" stroke="#2c6b9a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" fill="none" marker-end="url(#arb)"/>
-  <path d="M818 700 L745 686" stroke="#2c6b9a" stroke-width="3" stroke-dasharray="2 6" fill="none"/>
-
-  <!-- manholes -->
-  <g fill="#fbfbf8" stroke="#1c2530" stroke-width="2">
-    <circle cx="820" cy="700" r="9"/><circle cx="735" cy="680" r="9"/><circle cx="560" cy="560" r="9"/><circle cx="262" cy="175" r="9"/>
-  </g>
-
-  <!-- Hangman's Stream / Tenter Water -->
-  <path d="M770 800 C760 760 750 720 742 694" stroke="#9b3b2a" stroke-width="3.5" stroke-dasharray="3 6" fill="none" marker-end="url(#arr)"/>
-  <text x="700" y="820" font-size="13" fill="#9b3b2a" text-anchor="end">Hangman’s Stream</text>
-  <path d="M600 600 C640 500 690 420 740 340 L782 262" stroke="#9b3b2a" stroke-width="3.5" stroke-dasharray="3 6" fill="none" marker-end="url(#arr)"/>
-  <text x="742" y="252" font-size="13" fill="#9b3b2a" text-anchor="end">Tenter Water</text>
-
-  <!-- Roaring Meg channel and the mill -->
-  <path d="M500 500 C560 450 700 400 818 345" stroke="#9b3b2a" stroke-width="3.5" stroke-dasharray="8 5" fill="none" marker-end="url(#arr)"/>
-  <rect x="489" y="489" width="20" height="20" fill="#9b3b2a" transform="rotate(45 499 499)"/>
-  <rect x="823" y="320" width="24" height="20" fill="#9b3b2a"/>
-
-  <!-- north-west channel, laundry channel -->
-  <path d="M330 300 C300 330 260 400 236 462" stroke="#9b3b2a" stroke-width="3" stroke-dasharray="8 5" fill="none" marker-end="url(#arr)"/>
-  <path d="M420 420 C340 440 220 460 96 470" stroke="#2a7f9e" stroke-width="3" stroke-dasharray="3 6" fill="none" marker-end="url(#ar)"/>
-
-  <circle cx="648" cy="614" r="6" fill="#9b3b2a"/><path d="M652 608 L670 586" stroke="#1c2530" stroke-width="1.2"/>
-  <!-- numbered callouts -->
-  <g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
-    <g transform="translate(1040 715)"><use href="#n"/><text y="5">1</text></g>
-    <g transform="translate(950 590)"><use href="#n"/><text y="5">2</text></g>
-    <g transform="translate(850 730)"><use href="#n"/><text y="5">3</text></g>
-    <g transform="translate(640 650)"><use href="#n"/><text y="5">4</text></g>
-    <g transform="translate(590 545)"><use href="#n"/><text y="5">5</text></g>
-    <g transform="translate(232 172)"><use href="#n"/><text y="5">6</text></g>
-    <g transform="translate(470 520)"><use href="#n"/><text y="5">7</text></g>
-    <g transform="translate(870 360)"><use href="#n"/><text y="5">8</text></g>
-    <g transform="translate(770 790)"><use href="#n"/><text y="5">9</text></g>
-    <g transform="translate(305 360)"><use href="#n"/><text y="5">10</text></g>
-    <g transform="translate(150 490)"><use href="#n"/><text y="5">11</text></g>
-    <g transform="translate(678 575)"><use href="#n"/><text y="5">12</text></g>
-    <g transform="translate(400 640)"><use href="#n"/><text y="5">13</text></g>
-  </g>
-
-  <!-- key -->
-  <g transform="translate(40 830)">
-    <rect width="330" height="200" fill="#fbfbf8" stroke="#d5d9d3"/>
-    <text x="16" y="26" font-size="13" font-weight="600" fill="#9b3b2a" letter-spacing=".1em">KEY</text>
-    <path d="M16 46h40" stroke="#2f86d0" stroke-width="6"/><text x="68" y="51">River Poddle</text>
-    <path d="M16 72h40" stroke="#2a7f9e" stroke-width="6"/><text x="68" y="77">Abbey Stream culvert (2014 survey)</text>
-    <path d="M16 98h40" stroke="#2a7f9e" stroke-width="5" stroke-dasharray="10 6"/><text x="68" y="103">Abbey Stream beyond the site</text>
-    <path d="M16 124h40" stroke="#9b3b2a" stroke-width="3.5" stroke-dasharray="8 5"/><text x="68" y="129">Older channels (approximate)</text>
-    <path d="M16 150h40" stroke="#2c6b9a" stroke-width="3" stroke-dasharray="2 6"/><text x="68" y="155">Culvert under Donore Avenue</text>
-    <circle cx="36" cy="176" r="8" fill="#fbfbf8" stroke="#1c2530" stroke-width="2"/><text x="68" y="181">Manhole</text>
-  </g>
-
-  <!-- notes: A = Part 8 file 2475/18 (2013-18); B = LDA application, ABP-315306 (2022-23) -->
-  <g font-size="14" transform="translate(395 850)">
-    <text y="0"><tspan font-weight="700">1</tspan>  The Abbey Stream leaves the Poddle near Mount Jerome</text>
-    <text y="19" fill="#5b6672">     and passes under the canal and Dufferin Road. A</text>
-    <text y="42"><tspan font-weight="700">2</tspan>  At the White Swan it runs open for about 35 m. A</text>
-    <text y="65"><tspan font-weight="700">3</tspan>  Overflow manhole on Donore Avenue: the main flow</text>
-    <text y="84" fill="#5b6672">     carries on; the overflow sits about 0.7 m higher. A, B</text>
-    <text y="107"><tspan font-weight="700">4</tspan>  Church grounds: this stretch stays full and holds water,</text>
-    <text y="126" fill="#5b6672">     draining out through a 225 mm pipe. B</text>
-    <text y="149"><tspan font-weight="700">5</tspan>  Probable partial collapse, found in the 2014 survey. A</text>
-    <text y="172"><tspan font-weight="700">6</tspan>  Emerald Terrace manhole, Cork Street; the stream</text>
-    <text y="191" fill="#5b6672">     goes on by Thomas Court back to the Poddle. A</text>
-    <text y="214"><tspan font-weight="700">7</tspan>  Roaring Meg sluice, on a mill channel to Donore Avenue. A, B</text>
-  </g>
-  <g font-size="14" transform="translate(830 850)">
-    <text y="0"><tspan font-weight="700">8</tspan>  Mill on Wilson’s map of 1798; dug in 2019:</text>
-    <text y="19" fill="#5b6672">     later a house with a hydraulic ram, and signs</text>
-    <text y="38" fill="#5b6672">     of tanning and glue-making. A, B</text>
-    <text y="61"><tspan font-weight="700">9</tspan>  Hangman’s Stream joins; north of the Abbey</text>
-    <text y="80" fill="#5b6672">     Stream it carries on as the Tenter Water. A, B</text>
-    <text y="103"><tspan font-weight="700">10</tspan> Channel along the north-west edge. A</text>
-    <text y="126"><tspan font-weight="700">11</tspan> Channel to the Mirror Laundry, early 1900s. A, B</text>
-    <text y="149"><tspan font-weight="700">12</tspan> 2014 test pit: the Abbey Stream’s silted bed,</text>
-    <text y="168" fill="#5b6672">     filled in by the 18th century. B</text>
-    <text y="191"><tspan font-weight="700">13</tspan> 2021 trenches: timber stakes, planks and</text>
-    <text y="210" fill="#5b6672">     posts in one old channel. B</text>
-  </g>
-  <g font-size="12" fill="#5b6672">
-    <text x="40" y="1100">A: Dublin City Council Part 8 file 2475/18 (2013 to 2018).   B: Land Development Agency application, An Coimisiún Pleanála case 315306 (2022 to 2023).</text>
-    <text x="40" y="1120">Culvert size: 1.4 m by 1.4 m in the 2014 survey (A); 1,030 mm on the council records cited in B.</text>
-    <text x="40" y="1140">Rain from the new homes now goes to the sewer under Donore Avenue, which reaches the Poddle about 0.65 km to the north-east (B).</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1710" width="1200" height="1710" font-family="'IBM Plex Sans Condensed','Arial Narrow',Arial,sans-serif" font-size="15" fill="#1c2530">
+<title>Waters under St Teresa's Gardens, Donore Avenue, drawn to scale over today's streets</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2a7f9e"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b3b2a"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b6b86"/></marker>
+<clipPath id="mapclip"><rect x="0" y="108" width="1200" height="1060"/></clipPath>
+</defs>
+<rect width="1200" height="1710" fill="#f2f3ee"/>
+<text x="40" y="46" font-family="'Young Serif',Georgia,serif" font-size="28">Waters under St Teresa’s Gardens</text>
+<text x="40" y="72" font-size="15" fill="#5b6672">Drawn to scale over today’s streets. North is up. The culvert from the church grounds to Emerald Terrace follows the mapped line;</text>
+<text x="40" y="91" font-size="15" fill="#5b6672">the other channels are placed from the planning files’ descriptions, so their positions are approximate.</text>
+<g clip-path="url(#mapclip)"><rect x="0" y="108" width="1200" height="1060" fill="#fbfbf8"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M557.6 74.8 L586.1 102.9 L618.5 137.6 L623.7 144.1 L741.7 265.5 L781.8 306.6 L788.3 313.1 L797.4 321.8 L803.9 330.5 L807.8 334.8" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M1229.0 692.4 L1203.1 698.9 L1161.6 711.9 L1120.2 729.2 L1112.4 731.4 L1050.2 753.1 L978.9 776.9" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M895.9 1320.8 L876.5 1314.3 L868.7 1312.2 L862.2 1310.0 L669.1 1232.0 L612.0 1210.3 L552.4 1186.5 L538.2 1180.0 L529.1 1177.8" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M-107.4 885.2 L-91.8 867.9 L-54.2 826.7 L-49.0 820.2 L-21.8 792.1" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M1511.6 631.7 L1499.9 636.0 L1389.8 657.7 L1229.0 692.4" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M-21.8 792.1 L-3.7 772.6" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M-21.8 792.1 L-42.6 833.2 L-65.9 861.4 L-78.8 876.6 L-97.0 900.4" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M557.6 74.8 L590.0 55.3 L595.2 50.9 L603.0 46.6 L622.4 35.7 L649.6 22.7 L687.2 3.2 L746.8 -20.6 L755.9 -24.9 L785.7 -37.9 L811.7 -48.8 L862.2 -63.9 L914.1 -76.9 L941.3 -85.6 L1016.5 -105.1 L1081.3 -115.9 L1129.2 -124.6 L1133.1 -124.6 L1162.9 -131.1 L1195.3 -137.6 L1200.5 -139.8 L1208.3 -142.0 L1284.8 -157.1 L1353.5 -183.1 L1397.5 -207.0" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M530.4 94.3 L557.6 74.8" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M807.8 334.8 L811.7 339.1 L844.1 380.3 L863.5 408.5 L877.8 434.5 L890.7 469.2 L907.6 514.7 L924.4 586.2 L942.6 651.2 L956.8 701.0 L978.9 776.9 L981.5 789.9 L982.8 800.7 L982.8 815.9 L982.8 828.9 L978.9 841.9 L975.0 850.6 L969.8 867.9 L968.5 880.9 L969.8 887.4" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M1047.6 1023.9 L1048.9 1034.8 L1045.0 1043.4 L1042.4 1049.9 L1011.3 1082.4 L980.2 1115.0 L964.6 1130.1 L941.3 1182.1 L934.8 1199.5 L903.7 1288.3 L901.1 1297.0 L895.9 1320.8" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M-3.7 772.6 L30.0 742.2 L36.5 733.5 L43.0 729.2 L48.2 722.7 L63.7 698.9 L70.2 690.2 L80.6 655.5 L81.9 653.4 L114.3 545.0 L127.3 501.7 L129.8 493.0 L135.0 482.2 L141.5 462.7" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M434.5 -46.6 L435.8 -37.9 L439.6 -31.4 L444.8 -22.8 L504.4 59.6 L509.6 66.1 L527.8 89.9 L530.4 94.3" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M391.7 1134.5 L363.2 1134.5 L316.5 1134.5 L233.5 1136.6 L223.2 1134.5 L180.4 1128.0 L171.3 1123.6 L145.4 1106.3" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M969.8 887.4 L977.6 904.7 L993.1 930.8 L1010.0 958.9 L1047.6 1023.9" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M141.5 462.7 L162.2 421.5 L162.2 419.3 L194.7 373.8 L199.8 367.3 L223.2 339.1 L258.2 304.5 L334.6 237.3 L358.0 217.8 L428.0 165.8 L498.0 115.9 L504.4 111.6 L509.6 107.3 L530.4 94.3" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M529.1 1177.8 L470.7 1154.0 L429.3 1141.0 L412.4 1136.6 L391.7 1134.5" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M-6.3 987.1 L-60.7 943.8 L-64.6 939.4" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M145.4 1106.3 L103.9 1071.6 L13.2 1004.4 L-6.3 987.1" stroke="#dcdfd8" stroke-width="15"/>
+<path d="M807.8 334.8 L952.9 250.3 L1019.0 215.6 L1113.7 180.9 L1204.4 146.3 L1213.5 141.9 L1217.4 137.6 L1220.0 135.4 L1229.0 124.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M358.0 217.8 L367.1 226.5 L448.7 311.0 L478.5 341.3 L509.6 386.8 L512.2 391.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M612.0 1210.3 L603.0 1229.8 L526.5 1381.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1277.0 293.6 L1240.7 302.3 L1227.7 306.6 L1203.1 308.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M976.3 484.3 L1050.2 753.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1083.9 441.0 L1161.6 711.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1452.0 330.5 L1441.6 330.5 L1301.6 371.6 L1218.7 395.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1203.1 308.8 L1186.3 248.1 L1186.3 241.6 L1187.6 237.3 L1192.7 233.0 L1247.2 209.1 L1255.0 206.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M993.1 930.8 L1006.1 924.3 L1037.2 906.9 L1041.1 906.9 L1240.7 807.2 L1255.0 802.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M180.4 1128.0 L183.0 1119.3 L184.3 1110.6 L184.3 1108.5 L186.9 1028.3 L189.5 971.9 L189.5 941.6 L119.5 906.9 L9.3 857.1 L-17.9 844.1 L-42.6 833.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M141.5 462.7 L126.0 458.3 L109.1 454.0 L101.3 451.8 L92.3 449.7 L71.5 449.7 L18.4 454.0 L1.5 454.0 L-7.6 449.7 L-12.7 443.2 L-63.3 324.0 L-69.8 311.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M391.7 1134.5 L376.1 1253.6 L361.9 1344.7" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-235.7 204.8 L-220.1 235.1 L-191.6 285.0 L-186.4 293.6 L-165.7 352.1 L-139.8 423.7 L-117.7 490.8 L-78.8 607.9 L-69.8 631.7 L-64.6 646.9 L-55.5 672.9 L-38.7 731.4 L-33.5 748.7 L-29.6 755.2 L-24.4 759.6 L-19.2 766.1 L-11.4 770.4 L-3.7 772.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1337.9 486.5 L1249.8 514.7" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M675.6 285.0 L512.2 391.1 L508.3 393.3 L334.6 512.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M627.6 241.6 L486.3 337.0 L478.5 341.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M623.7 144.1 L593.9 170.1 L579.6 185.3 L579.6 193.9 L600.4 222.1 L627.6 241.6 L675.6 285.0 L695.0 308.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M907.6 514.7 L893.3 510.3 L879.1 497.3 L838.9 430.2 L793.5 352.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1362.5 568.9 L1347.0 573.2 L1336.6 575.4 L1223.8 599.2 L1208.3 603.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1162.9 415.0 L1159.0 415.0 L1153.9 417.2 L1083.9 441.0 L1034.6 460.5 L976.3 484.3 L907.6 514.7" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M223.2 339.1 L206.3 321.8 L183.0 302.3 L176.5 291.5 L177.8 278.5 L183.0 267.6 L197.2 265.5 L208.9 265.5 L228.4 285.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M952.9 250.3 L990.5 326.1 L993.1 337.0 L994.4 345.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M877.8 434.5 L991.8 384.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M478.5 341.3 L275.0 477.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M914.1 -76.9 L1019.0 215.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1278.3 906.9 L1261.4 917.7 L1107.2 995.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M964.6 1130.1 L955.5 1128.0 L910.2 1110.6 L903.7 1108.5 L895.9 1104.1 L885.5 1099.8 L806.5 1067.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-3.7 772.6 L17.1 781.2 L148.0 833.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1162.9 415.0 L1164.2 410.7 L1166.8 404.2 L1169.4 397.7 L1168.1 384.6 L1164.2 365.1 L1165.5 356.5 L1169.4 345.6 L1173.3 339.1 L1183.7 328.3 L1203.1 308.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M114.3 545.0 L133.7 551.5 L137.6 553.7 L145.4 555.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M124.7 653.4 L177.8 668.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M189.5 941.6 L201.1 930.8 L212.8 872.2 L218.0 846.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M790.9 1056.4 L743.0 1036.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M934.8 1199.5 L1032.0 1234.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M964.6 1130.1 L973.7 1132.3 L993.1 1136.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M399.5 124.6 L428.0 165.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M378.7 96.4 L399.5 124.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M408.5 72.6 L378.7 96.4 L347.6 111.6 L326.9 126.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M39.1 -1.1 L75.4 29.2 L105.2 53.1 L115.6 63.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M32.6 148.4 L115.6 63.9 L122.1 55.3 L168.7 7.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-76.3 165.8 L-76.3 167.9 L-77.5 172.3 L-76.3 174.4 L-69.8 180.9 L-24.4 204.8 L15.8 224.3 L37.8 237.3 L56.0 246.0 L67.6 250.3 L75.4 250.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1229.0 692.4 L1227.7 685.9 L1208.3 603.5 L1164.2 436.7 L1162.9 415.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1249.8 779.1 L1278.3 772.6 L1336.6 755.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M162.2 421.5 L179.1 430.2 L189.5 436.7 L224.5 451.8 L234.8 454.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1113.7 180.9 L1120.2 198.3 L1131.8 230.8 L1121.4 252.5 L1137.0 300.1 L1087.7 315.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1322.4 172.3 L1266.6 141.9 L1238.1 128.9 L1229.0 124.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M265.9 70.4 L250.4 72.6 L234.8 81.3 L198.5 122.4 L96.1 237.3 L83.2 248.1 L75.4 250.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1188.9 29.2 L1207.0 72.6 L1218.7 102.9 L1223.8 113.8 L1229.0 124.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M403.3 597.0 L426.7 584.0 L479.8 677.2 L446.1 672.9 L396.9 668.5 L391.7 677.2 L386.5 672.9 L346.3 662.0 L364.5 594.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-63.3 1158.3 L-30.9 1158.3 L-21.8 1158.3 L9.3 1156.1 L33.9 1154.0 L59.8 1151.8 L79.3 1151.8 L142.8 1147.5 L164.8 1145.3 L173.9 1136.6 L180.4 1128.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M193.4 1255.8 L186.9 1167.0 L184.3 1149.6 L180.4 1128.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M164.8 1145.3 L167.4 1158.3 L170.0 1227.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M9.3 857.1 L-2.4 887.4 L-1.1 896.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1278.3 906.9 L1279.6 904.7 L1280.9 900.4 L1278.3 889.6 L1255.0 802.9 L1249.8 779.1 L1240.7 740.0 L1230.3 698.9 L1229.0 692.4" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1076.1 1010.9 L1089.0 1030.4 L1096.8 1041.3 L1102.0 1045.6 L1129.2 1073.8 L1155.1 1099.8 L1148.7 1110.6 L1117.6 1143.1 L1126.6 1154.0 L1092.9 1190.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M743.0 1036.9 L767.6 969.8 L797.4 898.2 L812.9 861.4 L685.9 813.7 L675.6 824.6 L618.5 980.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M977.6 904.7 L959.4 909.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M520.0 261.1 L513.5 250.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M63.7 698.9 L87.1 711.9 L107.8 716.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M470.7 1154.0 L479.8 1134.5 L488.9 1121.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M448.7 311.0 L466.9 298.0 L520.0 261.1 L561.5 233.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M282.8 376.0 L256.9 410.7 L216.7 380.3 L212.8 378.1 L199.8 367.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M811.7 698.9 L832.4 735.7 L956.8 701.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1121.4 252.5 L1104.6 256.8 L1080.0 259.0 L1072.2 250.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M80.6 655.5 L31.3 640.4" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M316.5 1134.5 L316.5 1099.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M145.4 555.8 L142.8 566.7 L136.3 592.7 L133.7 601.4 L133.7 605.7 L135.0 610.0 L142.8 618.7 L137.6 623.0 L128.5 642.5 L124.7 653.4 L114.3 688.0 L107.8 716.2 L106.5 720.5 L98.7 748.7 L93.6 766.1 L137.6 781.2 L159.7 789.9 L163.5 789.9 L246.5 807.2 L264.7 807.2 L275.0 753.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M785.7 24.9 L812.9 72.6 L824.6 96.4 L872.6 187.4 L885.5 222.1 L886.8 243.8 L881.6 259.0 L859.6 269.8 L837.6 280.6 L822.0 278.5 L810.4 263.3 L776.7 230.8 L735.2 198.3 L710.5 167.9 L705.4 159.3 L674.3 98.6 L673.0 89.9 L682.0 79.1 L785.7 24.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M705.4 159.3 L824.6 96.4" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M135.0 727.0 L106.5 720.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M159.7 789.9 L168.7 753.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M144.1 694.5 L114.3 688.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M126.0 757.4 L98.7 748.7" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M175.2 724.9 L193.4 657.7 L186.9 646.9 L177.8 638.2 L157.1 633.9 L148.0 625.2 L142.8 618.7" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M175.2 532.0 L198.5 538.5 L234.8 547.2 L240.0 549.3 L232.2 573.2 L220.6 571.0 L205.0 566.7 L193.4 562.3 L157.1 551.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M477.2 1242.8 L472.0 1255.8 L501.9 1266.6 L507.0 1255.8 L538.2 1180.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1050.2 753.1 L1074.8 824.6 L1240.7 740.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-60.7 943.8 L-64.6 963.3 L-65.9 971.9 L-8.9 1015.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1107.2 995.8 L1095.5 1000.1 L1090.3 1004.4 L1076.1 1010.9 L1055.3 1021.8 L1047.6 1023.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-49.0 820.2 L-65.9 807.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M552.4 1186.5 L561.5 1162.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M743.0 1036.9 L679.4 1206.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M679.4 1206.0 L669.1 1232.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M561.5 1162.6 L593.9 1069.4 L593.9 1058.6 L618.5 980.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-21.8 1158.3 L-28.3 1182.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M9.3 1156.1 L0.2 1186.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M33.9 1154.0 L26.1 1190.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M59.8 1151.8 L62.4 1188.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-77.5 1071.6 L-38.7 1086.8 L-36.1 1108.5 L-30.9 1158.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M189.5 867.9 L207.6 872.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M207.6 872.2 L212.8 872.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M835.0 74.8 L788.3 -16.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M346.3 662.0 L315.2 653.4 L298.4 657.7 L290.6 655.5 L262.1 649.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M198.5 538.5 L193.4 562.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-1.1 896.1 L1.5 900.4 L33.9 917.7 L105.2 950.3 L140.2 965.4" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M488.9 1121.5 L503.2 1078.1 L561.5 1088.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M5.4 308.8 L-11.4 298.0 L-19.2 295.8 L-32.2 300.1 L-36.1 302.3 L-43.8 308.8 L-54.2 315.3 L-60.7 319.6 L-63.3 324.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-6.3 334.8 L-36.1 302.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M959.4 909.1 L903.7 937.3 L881.6 952.4 L854.4 939.4 L797.4 898.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M860.9 1188.6 L895.9 1104.1" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1190.1 1307.8 L1186.3 1303.5 L1177.2 1297.0 L1124.0 1266.6 L1107.2 1253.6 L1096.8 1242.8 L1111.1 1229.8 L1212.2 1123.6 L1230.3 1104.1 L1257.5 1058.6 L1257.5 1054.3 L1257.5 1047.8 L1258.8 1045.6 L1288.7 1004.4" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M750.7 1145.3 L860.9 1188.6 L894.6 1201.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1226.4 1088.9 L1200.5 1043.4 L1174.6 1021.8 L1148.7 1019.6 L1147.4 1015.3 L1144.8 1008.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1121.4 1030.4 L1102.0 1045.6 L1068.3 1075.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1151.3 1052.1 L1129.2 1073.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1172.0 1082.4 L1155.1 1099.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M991.8 1000.1 L946.5 1045.6 L924.4 1073.8 L910.2 1110.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M885.5 989.3 L946.5 1045.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M79.3 1151.8 L83.2 1210.3 L80.6 1229.8 L83.2 1232.0 L85.8 1264.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1238.1 1032.6 L1258.8 1045.6" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M508.3 393.3 L512.2 402.0 L561.5 473.5 L568.0 484.3 L570.6 488.7" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M446.1 564.5 L451.3 566.7 L456.5 566.7 L460.4 564.5 L570.6 488.7 L590.0 477.8 L788.3 343.5 L797.4 334.8 L803.9 330.5" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M863.5 408.5 L851.8 419.3 L838.9 430.2" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M186.9 1028.3 L179.1 1028.3 L153.2 1028.3 L145.4 1026.1 L141.5 1023.9 L141.5 1019.6 L145.4 1004.4 L141.5 995.8 L142.8 980.6 L142.8 971.9 L140.2 965.4" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M162.2 419.3 L141.5 408.5 L88.4 376.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M254.3 1.1 L262.1 40.1 L265.9 70.4 L284.1 120.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M145.4 555.8 L157.1 551.5 L166.1 545.0 L175.2 532.0 L186.9 495.2 L208.9 499.5 L220.6 499.5 L284.1 516.8 L312.6 525.5 L342.4 553.7 L350.2 573.2 L359.3 588.4 L364.5 594.9 L385.2 597.0 L403.3 597.0" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M403.3 597.0 L446.1 672.9" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M1305.5 956.8 L1295.1 965.4 L1269.2 978.4 L1144.8 1008.8 L1126.6 1013.1 L1117.6 1010.9 L1111.1 1002.3 L1107.2 995.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M11.9 230.8 L15.8 224.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M-78.8 256.8 L-64.6 272.0 L-56.8 274.1 L-49.0 274.1 L-28.3 263.3 L-5.0 252.5 L8.0 241.6 L11.9 230.8" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M15.8 265.5 L32.6 246.0 L37.8 237.3" stroke="#dcdfd8" stroke-width="8"/>
+<path d="M903.7 1108.5 L901.1 1117.1 L888.1 1147.5" stroke="#dcdfd8" stroke-width="8"/>
+</g>
+<path d="M428.0 488.7 L517.4 430.2 L503.2 408.5 L522.6 395.5 L536.9 417.2 L551.1 408.5 L689.8 313.1 L687.2 308.8 L717.0 280.6 L715.7 278.5 L728.7 265.5 L774.1 308.8 L849.2 406.3 L866.1 436.7 L889.4 497.3 L920.5 610.0 L859.6 625.2 L855.7 633.9 L838.9 636.0 L788.3 659.9 L781.8 657.7 L778.0 662.0 L623.7 722.7 L527.8 549.3 L452.6 592.7 L400.8 506.0 L428.0 488.7 Z" fill="#b5541b" fill-opacity=".08" stroke="#b5541b" stroke-width="2.5"/>
+<rect x="882" y="787" width="64" height="30" fill="#fff" stroke="#9a9a92"/>
+<text x="914" y="806" text-anchor="middle" font-size="12" fill="#5b6672">Church</text>
+<rect x="836" y="712" width="74" height="24" fill="#fff" stroke="#9a9a92"/>
+<text x="873" y="728" text-anchor="middle" font-size="12" fill="#5b6672">Presbytery</text>
+<path d="M1067.8 1201.5 L1038.5 1084.5 L997.5 991.9 L970.2 909.0 L980.0 821.2 L960.5 745.2 L943.0 684.8 L921.5 616.5 L882.5 538.5 L809.4 363.0" fill="none" stroke="#4b6b86" stroke-width="5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<path d="M809.4 363.0 L941.0 291.8 L1058.0 236.2" fill="none" stroke="#4b6b86" stroke-width="5" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#arg)"/>
+<path d="M892.2 904.1 L843.5 821.2 L789.9 753.0 L763.5 726.7" fill="none" stroke="#9b3b2a" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M763.5 726.7 L824.0 684.8 L867.9 567.8 L843.5 489.8 L802.5 372.8" fill="none" stroke="#9b3b2a" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M441.8 542.4 L414.5 514.1 L519.8 442.9 L541.2 431.2 L692.4 326.0 L755.8 304.5" fill="none" stroke="#9b3b2a" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M453.5 544.4 L365.8 567.8 L317.0 577.5" fill="none" stroke="#9b3b2a" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M652.4 579.5 L789.9 341.6" fill="none" stroke="#9b3b2a" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M365.8 567.8 L317.0 577.5" fill="none" stroke="#9b3b2a" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M760.8 724.2 L824.0 735.5 L960.5 745.2" fill="none" stroke="#2a7f9e" stroke-width="6" stroke-dasharray="9 6"/>
+<path d="M760.8 724.2 L729.1 692.5 L652.4 579.3 L620.6 568.6 L578.8 554.6 L418.5 542.7 L356.3 537.5 L285.1 499.8 L234.1 460.3 L165.1 427.6" fill="none" stroke="#0f2a44" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+<path d="M760.8 724.2 L729.1 692.5 L652.4 579.3 L620.6 568.6 L578.8 554.6 L418.5 542.7 L356.3 537.5 L285.1 499.8 L234.1 460.3 L165.1 427.6" fill="none" stroke="#2a7f9e" stroke-width="6" stroke-linecap="round"/>
+<path d="M-7 -6 L5 0 L-7 6" transform="translate(655.8 584.3) rotate(-142.3)" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M-7 -6 L5 0 L-7 6" transform="translate(448.3 544.9) rotate(-175.7)" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M165.1 427.6 L38.4 330.2" fill="none" stroke="#2a7f9e" stroke-width="4" stroke-dasharray="9 6" marker-end="url(#ar)"/>
+<rect x="158.1" y="420.6" width="14" height="14" fill="#fff" stroke="#1c2530" stroke-width="2.5"/>
+<rect x="753.8" y="717.2" width="14" height="14" fill="#fff" stroke="#1c2530" stroke-width="2.5"/>
+<rect x="953.5" y="738.2" width="14" height="14" fill="#fff" stroke="#1c2530" stroke-width="2.5"/>
+<path d="M227.4 453.3 l16 16 m0 -16 l-16 16" stroke="#9b3b2a" stroke-width="4"/>
+<rect x="646.4" y="573.5" width="12" height="12" fill="#9b3b2a" transform="rotate(45 652.4 579.5)"/>
+<rect x="767.2" y="355.0" width="22" height="16" fill="#fff" stroke="#9b3b2a" stroke-width="2.5"/>
+<text transform="translate(337.6 234.8) rotate(-39.9)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">CORK STREET</text>
+<text transform="translate(928.5 600.8) rotate(74.4)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">DONORE AVENUE</text>
+<text transform="translate(993.0 229.3) rotate(-27.7)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">BROWN STREET SOUTH</text>
+<text transform="translate(626.7 453.0) rotate(-34.1)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">MARGARET KENNEDY ROAD</text>
+<text transform="translate(520.9 385.5) rotate(-33.0)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">EUGENE STREET</text>
+<text transform="translate(376.8 409.6) rotate(-33.9)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">FINGAL STREET</text>
+<text transform="translate(406.9 267.6) rotate(46.0)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">CAMERON STREET</text>
+<text transform="translate(1033.8 460.8) rotate(-22.2)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">EBENEZER TERRACE</text>
+<text transform="translate(940.5 407.1) rotate(-23.6)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">HARMAN STREET</text>
+<text transform="translate(89.0 629.6) rotate(-73.3)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">DOLPHIN’S BARN STREET</text>
+<text transform="translate(1104.0 734.3) rotate(-19.2)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">RUTLEDGE TERRACE</text>
+<text transform="translate(712.4 1249.5) rotate(22.0)" y="4" text-anchor="middle" font-size="12.5" fill="#6b7480" letter-spacing=".06em" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">SOUTH CIRCULAR ROAD</text>
+<text x="351" y="690" text-anchor="start" font-size="14" font-weight="600" fill="#b5541b" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">ST TERESA’S GARDENS</text>
+<text x="351" y="707" text-anchor="start" font-size="14" font-weight="600" fill="#b5541b" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">site of the 2018 scheme (2475/18)</text>
+<text x="229" y="568" text-anchor="start" font-size="13" font-weight="400" fill="#5b6672" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">Coombe hospital</text>
+<text x="1082" y="1128" text-anchor="start" font-size="13" font-weight="400" fill="#5b6672" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">White Swan</text>
+<text x="1058" y="228" text-anchor="start" font-size="13" font-weight="400" fill="#4b6b86" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">to the Poddle at</text>
+<text x="1058" y="244" text-anchor="start" font-size="13" font-weight="400" fill="#4b6b86" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">Blackpitts, 0.65 km</text>
+<text x="42" y="316" text-anchor="start" font-size="13" font-weight="400" fill="#2a7f9e" stroke="#fbfbf8" stroke-width="4" paint-order="stroke">on to Thomas Court</text>
+<line x1="1050.2" y1="1157.6" x2="1000.2" y2="1145.6" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="1000.2" cy="1145.6" r="12" fill="#1c2530"/><text x="1000.2" y="1150.6" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">2</text>
+<line x1="960.5" y1="745.2" x2="994.5" y2="743.2" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="994.5" cy="743.2" r="12" fill="#1c2530"/><text x="994.5" y="748.2" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">3</text>
+<line x1="760.8" y1="724.2" x2="758.8" y2="758.2" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="758.8" cy="758.2" r="12" fill="#1c2530"/><text x="758.8" y="763.2" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">4</text>
+<line x1="235.4" y1="461.3" x2="235.4" y2="429.3" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="235.4" cy="429.3" r="12" fill="#1c2530"/><text x="235.4" y="434.3" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">5</text>
+<line x1="165.1" y1="427.6" x2="135.1" y2="405.6" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="135.1" cy="405.6" r="12" fill="#1c2530"/><text x="135.1" y="410.6" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">6</text>
+<line x1="652.4" y1="579.5" x2="622.4" y2="589.5" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="622.4" cy="589.5" r="12" fill="#1c2530"/><text x="622.4" y="594.5" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">7</text>
+<line x1="778.2" y1="363.0" x2="748.2" y2="345.0" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="748.2" cy="345.0" r="12" fill="#1c2530"/><text x="748.2" y="350.0" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">8</text>
+<line x1="843.5" y1="821.2" x2="873.5" y2="835.2" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="873.5" cy="835.2" r="12" fill="#1c2530"/><text x="873.5" y="840.2" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">9</text>
+<line x1="541.2" y1="431.2" x2="523.2" y2="401.2" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="523.2" cy="401.2" r="12" fill="#1c2530"/><text x="523.2" y="406.2" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">10</text>
+<line x1="317.0" y1="577.5" x2="313.0" y2="605.5" stroke="#1c2530" stroke-width="1.2"/>
+<circle cx="313.0" cy="605.5" r="12" fill="#1c2530"/><text x="313.0" y="610.5" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">11</text>
+<circle cx="1065.8" cy="1144.0" r="12" fill="#1c2530"/><text x="1065.8" y="1149.0" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">1</text>
+</g>
+<rect x="0.5" y="108.5" width="1199" height="1059" fill="none" stroke="#c9ccc4"/>
+<g transform="translate(1140 168)"><path d="M0 -30 L11 10 L0 2 L-11 10 Z" fill="#1c2530"/><text y="30" text-anchor="middle" font-size="14" font-weight="600">N</text></g>
+<rect x="30" y="1108" width="265.0" height="46" fill="#fbfbf8" fill-opacity=".9"/>
+<path d="M40 1138 h195 M40 1131 v14 M138 1133 v10 M235 1131 v14" stroke="#1c2530" stroke-width="2"/>
+<text x="40" y="1126" font-size="13">0</text><text x="138" y="1126" font-size="13" text-anchor="middle">50</text><text x="235" y="1126" font-size="13" text-anchor="middle">100 m</text>
+<text x="40" y="1202" font-size="13" font-weight="600" letter-spacing=".08em">KEY</text>
+<g transform="translate(40 1232)"><path d="M0 0 h44" stroke="#0f2a44" stroke-width="10" opacity=".85"/><path d="M0 0 h44" stroke="#2a7f9e" stroke-width="6"/></g><text x="96" y="1237" font-size="14">Abbey Stream culvert, as mapped</text>
+<g transform="translate(420 1232)"><path d="M0 0 h44" stroke="#2a7f9e" stroke-width="5" stroke-dasharray="9 6"/></g><text x="476" y="1237" font-size="14">Abbey Stream, approximate</text>
+<g transform="translate(800 1232)"><path d="M0 0 h44" stroke="#4b6b86" stroke-width="5" stroke-dasharray="2 5" stroke-linecap="round"/></g><text x="856" y="1237" font-size="14">Culvert under Donore Avenue (approximate)</text>
+<g transform="translate(40 1260)"><path d="M0 0 h44" stroke="#9b3b2a" stroke-width="3" stroke-dasharray="7 5"/></g><text x="96" y="1265" font-size="14">Older channels (approximate)</text>
+<g transform="translate(420 1260)"><rect x="15" y="-7" width="14" height="14" fill="#fff" stroke="#1c2530" stroke-width="2.5"/></g><text x="476" y="1265" font-size="14">Manhole</text>
+<g transform="translate(800 1260)"><rect x="4" y="-9" width="36" height="18" fill="#b5541b" fill-opacity=".08" stroke="#b5541b" stroke-width="2.5"/></g><text x="856" y="1265" font-size="14">Site boundary, 2475/18</text>
+<circle cx="52" cy="1307" r="12" fill="#1c2530"/><text x="52" y="1312" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">1</text>
+<text x="74" y="1312" font-size="14">The Abbey Stream comes from the Poddle near Mount Jerome, under</text>
+<text x="74" y="1330" font-size="14">the canal and Dufferin Road. A</text>
+<circle cx="52" cy="1353" r="12" fill="#1c2530"/><text x="52" y="1358" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">2</text>
+<text x="74" y="1358" font-size="14">At the White Swan it runs open for about 35 m. A</text>
+<circle cx="52" cy="1399" r="12" fill="#1c2530"/><text x="52" y="1404" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">3</text>
+<text x="74" y="1404" font-size="14">Overflow manhole on Donore Avenue: the main flow carries on; the</text>
+<text x="74" y="1422" font-size="14">overflow sits about 0.7 m higher. A, B</text>
+<circle cx="52" cy="1445" r="12" fill="#1c2530"/><text x="52" y="1450" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">4</text>
+<text x="74" y="1450" font-size="14">Church grounds: this stretch stays full and holds water, draining</text>
+<text x="74" y="1468" font-size="14">out through a 225 mm pipe. B</text>
+<circle cx="52" cy="1491" r="12" fill="#1c2530"/><text x="52" y="1496" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">5</text>
+<text x="74" y="1496" font-size="14">Probable partial collapse, about 40 m from the Emerald Terrace</text>
+<text x="74" y="1514" font-size="14">manhole (2014 survey). A</text>
+<circle cx="52" cy="1537" r="12" fill="#1c2530"/><text x="52" y="1542" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">6</text>
+<text x="74" y="1542" font-size="14">Emerald Terrace manhole, Cork Street; the stream goes on by</text>
+<text x="74" y="1560" font-size="14">Thomas Court back to the Poddle. A</text>
+<circle cx="622" cy="1307" r="12" fill="#1c2530"/><text x="622" y="1312" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">7</text>
+<text x="644" y="1312" font-size="14">Roaring Meg sluice, on a mill channel to Donore Avenue opposite</text>
+<text x="644" y="1330" font-size="14">Brown Street. A, B</text>
+<circle cx="622" cy="1353" r="12" fill="#1c2530"/><text x="622" y="1358" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">8</text>
+<text x="644" y="1358" font-size="14">Mill on Wilson’s map of 1798; dug in 2019: later a house with a</text>
+<text x="644" y="1376" font-size="14">hydraulic ram. A, B</text>
+<circle cx="622" cy="1399" r="12" fill="#1c2530"/><text x="622" y="1404" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">9</text>
+<text x="644" y="1404" font-size="14">Hangman’s Stream joins; north of the Abbey Stream it carries on</text>
+<text x="644" y="1422" font-size="14">as the Tenter Water. A, B</text>
+<circle cx="622" cy="1445" r="12" fill="#1c2530"/><text x="622" y="1450" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">10</text>
+<text x="644" y="1450" font-size="14">Channel along the north-west edge, feeding the Tenter Water. A</text>
+<circle cx="622" cy="1491" r="12" fill="#1c2530"/><text x="622" y="1496" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">11</text>
+<text x="644" y="1496" font-size="14">Channel to the Mirror Laundry, early 1900s. A, B</text>
+<text x="40" y="1600" font-size="13" fill="#5b6672">Not placed on the map (B): a 2014 test pit found the Abbey Stream’s silted bed, filled in by the 18th century; 2021 trenches found timber stakes, planks</text>
+<text x="40" y="1620" font-size="13" fill="#5b6672">and posts in one old channel. The 2021 trenches on the Land Development Agency site did not meet the Abbey Stream inside that site’s boundary.</text>
+<text x="40" y="1640" font-size="13" fill="#5b6672">Culvert size: 1.4 m by 1.4 m in the 2014 survey (A); 1,030 mm on the council records cited in B. Rain from the new homes goes to the sewer under Donore Avenue (B).</text>
+<text x="40" y="1660" font-size="13" fill="#5b6672">A: Dublin City Council Part 8 file 2475/18 (2013 to 2018).   B: Land Development Agency application, An Coimisiún Pleanála case 315306 (2022 to 2023).</text>
+<text x="40" y="1680" font-size="13" fill="#5b6672">Streets and the culvert line © OpenStreetMap contributors. Site boundary from Dublin City Council planning records.</text>
 </svg>
