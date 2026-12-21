@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1180" width="1200" height="1180" font-family="'IBM Plex Sans Condensed','Arial Narrow',Arial,sans-serif" font-size="15" fill="#1c2530">
+  <title>Waters under St Teresa's Gardens, Donore Avenue: a schematic</title>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2a7f9e"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2c6b9a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b3b2a"/></marker>
+    <g id="n"><circle r="13" fill="#1c2530"/></g>
+  </defs>
+  <rect width="1200" height="1180" fill="#f2f3ee"/>
+
+  <text x="40" y="48" font-family="'Young Serif',Georgia,serif" font-size="28">Waters under St Teresa’s Gardens</text>
+  <text x="40" y="74" font-size="15" fill="#5b6672">A schematic, not to scale. North is up. Lines are placed from the planning files and old maps, so positions are approximate.</text>
+
+  <!-- roads -->
+  <g stroke="#d5d9d3" stroke-width="22" stroke-linecap="round" fill="none">
+    <path d="M70 140 L760 140"/>
+    <path d="M800 800 L830 470 L880 150"/>
+    <path d="M848 330 L1010 330"/>
+  </g>
+  <g font-size="13" fill="#5b6672" letter-spacing=".08em">
+    <text x="420" y="128">CORK STREET</text>
+    <text x="823" y="640" transform="rotate(-85 823 640)">DONORE AVENUE</text>
+    <text x="890" y="320">BROWN STREET SOUTH</text>
+  </g>
+
+  <!-- site -->
+  <path d="M215 190 L770 190 L800 480 L770 760 L330 760 L215 560 Z" fill="#b5541b" fill-opacity=".06" stroke="#b5541b" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <text x="300" y="222" fill="#b5541b" font-weight="600">ST TERESA’S GARDENS</text>
+  <text x="300" y="240" fill="#b5541b" font-size="13">site of the 2018 scheme (2475/18)</text>
+  <rect x="650" y="680" width="70" height="40" fill="#fbfbf8" stroke="#8a8a8a"/>
+  <text x="685" y="705" text-anchor="middle" font-size="12" fill="#5b6672">Church</text>
+
+  <!-- Poddle -->
+  <path d="M1140 820 C1135 600 1120 400 1110 100" stroke="#0f2a44" stroke-width="12" fill="none" opacity=".9"/>
+  <path d="M1140 820 C1135 600 1120 400 1112 110" stroke="#2f86d0" stroke-width="7" fill="none" marker-end="url(#arb)"/>
+  <text x="1090" y="112" text-anchor="end" font-weight="600" fill="#2c6b9a">River Poddle</text>
+  <text x="1090" y="130" text-anchor="end" font-size="13" fill="#5b6672">to Blackpitts</text>
+
+  <!-- Abbey Stream outside the site -->
+  <path d="M1136 740 C1040 740 960 720 930 660 C905 610 905 560 870 545 C830 530 790 560 760 640 L735 680" stroke="#2a7f9e" stroke-width="5" stroke-dasharray="10 6" fill="none"/>
+  <text x="1110" y="770" text-anchor="end" font-size="14" fill="#2a7f9e" font-weight="600">Abbey Stream</text>
+  <!-- culvert through the site -->
+  <path d="M735 680 C640 620 560 560 470 470 C390 390 320 300 262 175" stroke="#2a7f9e" stroke-width="6" fill="none"/>
+  <path d="M262 175 C250 140 230 105 130 100" stroke="#2a7f9e" stroke-width="4" stroke-dasharray="3 7" fill="none" marker-end="url(#ar)"/>
+
+  <!-- Donore Avenue culvert and overflow -->
+  <path d="M812 800 L838 520 L884 170" stroke="#2c6b9a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" fill="none" marker-end="url(#arb)"/>
+  <path d="M818 700 L745 686" stroke="#2c6b9a" stroke-width="3" stroke-dasharray="2 6" fill="none"/>
+
+  <!-- manholes -->
+  <g fill="#fbfbf8" stroke="#1c2530" stroke-width="2">
+    <circle cx="820" cy="700" r="9"/><circle cx="735" cy="680" r="9"/><circle cx="560" cy="560" r="9"/><circle cx="262" cy="175" r="9"/>
+  </g>
+
+  <!-- Hangman's Stream / Tenter Water -->
+  <path d="M770 800 C760 760 750 720 742 694" stroke="#9b3b2a" stroke-width="3.5" stroke-dasharray="3 6" fill="none" marker-end="url(#arr)"/>
+  <text x="700" y="820" font-size="13" fill="#9b3b2a" text-anchor="end">Hangman’s Stream</text>
+  <path d="M600 600 C640 500 690 420 740 340 L782 262" stroke="#9b3b2a" stroke-width="3.5" stroke-dasharray="3 6" fill="none" marker-end="url(#arr)"/>
+  <text x="742" y="252" font-size="13" fill="#9b3b2a" text-anchor="end">Tenter Water</text>
+
+  <!-- Roaring Meg channel and the mill -->
+  <path d="M500 500 C560 450 700 400 818 345" stroke="#9b3b2a" stroke-width="3.5" stroke-dasharray="8 5" fill="none" marker-end="url(#arr)"/>
+  <rect x="489" y="489" width="20" height="20" fill="#9b3b2a" transform="rotate(45 499 499)"/>
+  <rect x="823" y="320" width="24" height="20" fill="#9b3b2a"/>
+
+  <!-- north-west channel, laundry channel -->
+  <path d="M330 300 C300 330 260 400 236 462" stroke="#9b3b2a" stroke-width="3" stroke-dasharray="8 5" fill="none" marker-end="url(#arr)"/>
+  <path d="M420 420 C340 440 220 460 96 470" stroke="#2a7f9e" stroke-width="3" stroke-dasharray="3 6" fill="none" marker-end="url(#ar)"/>
+
+  <circle cx="648" cy="614" r="6" fill="#9b3b2a"/><path d="M652 608 L670 586" stroke="#1c2530" stroke-width="1.2"/>
+  <!-- numbered callouts -->
+  <g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
+    <g transform="translate(1040 715)"><use href="#n"/><text y="5">1</text></g>
+    <g transform="translate(950 590)"><use href="#n"/><text y="5">2</text></g>
+    <g transform="translate(850 730)"><use href="#n"/><text y="5">3</text></g>
+    <g transform="translate(640 650)"><use href="#n"/><text y="5">4</text></g>
+    <g transform="translate(590 545)"><use href="#n"/><text y="5">5</text></g>
+    <g transform="translate(232 172)"><use href="#n"/><text y="5">6</text></g>
+    <g transform="translate(470 520)"><use href="#n"/><text y="5">7</text></g>
+    <g transform="translate(870 360)"><use href="#n"/><text y="5">8</text></g>
+    <g transform="translate(770 790)"><use href="#n"/><text y="5">9</text></g>
+    <g transform="translate(305 360)"><use href="#n"/><text y="5">10</text></g>
+    <g transform="translate(150 490)"><use href="#n"/><text y="5">11</text></g>
+    <g transform="translate(678 575)"><use href="#n"/><text y="5">12</text></g>
+    <g transform="translate(400 640)"><use href="#n"/><text y="5">13</text></g>
+  </g>
+
+  <!-- key -->
+  <g transform="translate(40 830)">
+    <rect width="330" height="200" fill="#fbfbf8" stroke="#d5d9d3"/>
+    <text x="16" y="26" font-size="13" font-weight="600" fill="#9b3b2a" letter-spacing=".1em">KEY</text>
+    <path d="M16 46h40" stroke="#2f86d0" stroke-width="6"/><text x="68" y="51">River Poddle</text>
+    <path d="M16 72h40" stroke="#2a7f9e" stroke-width="6"/><text x="68" y="77">Abbey Stream culvert (2014 survey)</text>
+    <path d="M16 98h40" stroke="#2a7f9e" stroke-width="5" stroke-dasharray="10 6"/><text x="68" y="103">Abbey Stream beyond the site</text>
+    <path d="M16 124h40" stroke="#9b3b2a" stroke-width="3.5" stroke-dasharray="8 5"/><text x="68" y="129">Older channels (approximate)</text>
+    <path d="M16 150h40" stroke="#2c6b9a" stroke-width="3" stroke-dasharray="2 6"/><text x="68" y="155">Culvert under Donore Avenue</text>
+    <circle cx="36" cy="176" r="8" fill="#fbfbf8" stroke="#1c2530" stroke-width="2"/><text x="68" y="181">Manhole</text>
+  </g>
+
+  <!-- notes: A = Part 8 file 2475/18 (2013-18); B = LDA application, ABP-315306 (2022-23) -->
+  <g font-size="14" transform="translate(395 850)">
+    <text y="0"><tspan font-weight="700">1</tspan>  The Abbey Stream leaves the Poddle near Mount Jerome</text>
+    <text y="19" fill="#5b6672">     and passes under the canal and Dufferin Road. A</text>
+    <text y="42"><tspan font-weight="700">2</tspan>  At the White Swan it runs open for about 35 m. A</text>
+    <text y="65"><tspan font-weight="700">3</tspan>  Overflow manhole on Donore Avenue: the main flow</text>
+    <text y="84" fill="#5b6672">     carries on; the overflow sits about 0.7 m higher. A, B</text>
+    <text y="107"><tspan font-weight="700">4</tspan>  Church grounds: this stretch stays full and holds water,</text>
+    <text y="126" fill="#5b6672">     draining out through a 225 mm pipe. B</text>
+    <text y="149"><tspan font-weight="700">5</tspan>  Probable partial collapse, found in the 2014 survey. A</text>
+    <text y="172"><tspan font-weight="700">6</tspan>  Emerald Terrace manhole, Cork Street; the stream</text>
+    <text y="191" fill="#5b6672">     goes on by Thomas Court back to the Poddle. A</text>
+    <text y="214"><tspan font-weight="700">7</tspan>  Roaring Meg sluice, on a mill channel to Donore Avenue. A, B</text>
+  </g>
+  <g font-size="14" transform="translate(830 850)">
+    <text y="0"><tspan font-weight="700">8</tspan>  Mill on Wilson’s map of 1798; dug in 2019:</text>
+    <text y="19" fill="#5b6672">     later a house with a hydraulic ram, and signs</text>
+    <text y="38" fill="#5b6672">     of tanning and glue-making. A, B</text>
+    <text y="61"><tspan font-weight="700">9</tspan>  Hangman’s Stream joins; north of the Abbey</text>
+    <text y="80" fill="#5b6672">     Stream it carries on as the Tenter Water. A, B</text>
+    <text y="103"><tspan font-weight="700">10</tspan> Channel along the north-west edge. A</text>
+    <text y="126"><tspan font-weight="700">11</tspan> Channel to the Mirror Laundry, early 1900s. A, B</text>
+    <text y="149"><tspan font-weight="700">12</tspan> 2014 test pit: the Abbey Stream’s silted bed,</text>
+    <text y="168" fill="#5b6672">     filled in by the 18th century. B</text>
+    <text y="191"><tspan font-weight="700">13</tspan> 2021 trenches: timber stakes, planks and</text>
+    <text y="210" fill="#5b6672">     posts in one old channel. B</text>
+  </g>
+  <g font-size="12" fill="#5b6672">
+    <text x="40" y="1100">A: Dublin City Council Part 8 file 2475/18 (2013 to 2018).   B: Land Development Agency application, An Coimisiún Pleanála case 315306 (2022 to 2023).</text>
+    <text x="40" y="1120">Culvert size: 1.4 m by 1.4 m in the 2014 survey (A); 1,030 mm on the council records cited in B.</text>
+    <text x="40" y="1140">Rain from the new homes now goes to the sewer under Donore Avenue, which reaches the Poddle about 0.65 km to the north-east (B).</text>
+  </g>
+</svg>
