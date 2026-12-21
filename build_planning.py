@@ -33,6 +33,23 @@ KIMMAGE_SECTIONS = [
    "The Board’s conditions provide for a project ecologist, bat checks before any tree is felled, no clearing of vegetation between 1 March and 31 August, and a plan for invasive species."]),
 ]
 
+STT_SECTIONS = [
+ ("The scheme", [
+   "St Teresa’s Gardens, off Donore Avenue, was a Dublin City Council flat complex from the 1940s. In 2018 the council’s housing department brought forward a Part 8 scheme (2475/18) as part of the area’s regeneration: 54 new homes in place of the 50 permitted earlier (2033/14), changes to 12 more, the demolition of two flat blocks with 56 flats, a temporary grass pitch, and later a new park with a full-size pitch. The city council approved it on 11 June 2018. The regeneration lands cover about six hectares.",
+   "The file is a useful one for the Poddle, because the Abbey Stream, the branch that leaves the river near Mount Jerome and loops through Donore before rejoining it at Blackpitts, runs right under the site."]),
+ ("The Abbey Stream under the site", [
+   "A drainage survey for the scheme by USA Ltd, in January 2014, found the stream running in a concrete culvert 1.4 m wide and 1.4 m high, with straight walls and a curved roof. It crosses the site from a manhole beside the priest’s house in the grounds of St Teresa’s Church to one beside Emerald Terrace on Cork Street. Upstream, an overflow manhole on Donore Avenue is where the flow coming down the avenue divides.",
+   "The surveyors went into the culvert. They found it silted, with what looked like a partial collapse about 40 m upstream of the Emerald Terrace manhole, and removed three to four tonnes of silt, stones and timber from the first 20 m. The council was to clean the remaining 200 m or so, and the plan was to survey it on foot, trace its line with a locator and add a new manhole at the collapse. The council’s drainage conditions for the 2018 scheme asked for the status of the Abbey Stream and its connections to be confirmed and the camera surveys reviewed.",
+   "The flood risk assessment, by J.J. Campbell & Associates, explains that the watercourse under the site is the Abbey Stream rather than the main Poddle, and quotes Clair Sweeney’s Rivers of Dublin on its course: under the canal and Dufferin Road to the White Swan Laundry, open for about 35 m, then under St Teresa’s Gardens and the east side of the Coombe."]),
+ ("Flooding", [
+   "The flood risk assessment used the draft Eastern CFRAM flood map of 2013, which showed that in a 1-in-100-year flood on the Poddle, water could come onto the site from Donore Avenue. The ground falls about half a metre from the south boundary towards the avenue, so the design adds a detention pond at the Donore Avenue end of the park, 35 m by 25 m and 0.4 m deep, holding about 350 cubic metres, which can be enlarged if needed. The 2018 scheme was to update the assessment and use sustainable drainage, with run-off limited to 2 litres a second per hectare.",
+   "There was no recorded river flooding on the site itself. The Office of Public Works listed 30 flood events within 2.5 km between 1931 and 2011; the nearest in October 2011 was at Parnell Road, Harold’s Cross, about 700 m away. In 1982 heavy rain and blocked drains flooded part of the flats for weeks."]),
+ ("Streams, mills and maps", [
+   "The archaeological report, by Archaeology Plan (Siobhán Duffy and Antoine Giacometti, August 2013), traces the old waters across the site. The Abbey Stream curves through the middle, from south-east to north-west, before going under Cork Street at Emerald Square. Channels taken off it fed the Tenter Water: one, by a sluice known as the Roaring Meg, crossed the site to meet a channel on Donore Avenue opposite Brown Street, and another ran along the north-west boundary. The Hangman’s Stream followed the east boundary and joined the Abbey Stream where it entered the site, and the old parish boundary of St Catherine’s follows these lines.",
+   "The maps show the change. The Down Survey of 1656 shows the Poddle dividing at the Tongue and the Abbey Stream circling “Ropers Rest”. Wilson’s map of 1798 shows a mill straddling the channel on Donore Avenue, inside the site. The 1876 Ordnance Survey labels the Abbey Stream “Poddle River”. In 1911 it is still open, with a small bridge, a channel to the Mirror Laundry, a fireworks factory and the Brook Lawn house nearby; by 1943 only the short stretch at the White Swan is open.",
+   "The site lies just outside the zone of archaeological interest, with Recorded Monument DU018-043004 on its north-eastern edge. The report rates its potential as moderate, higher along the old watercourse lines, and recommends that an archaeologist monitor all groundworks and all work on the underground water systems, with test trenches in the open southern areas. The city archaeologist agreed. A conservation study by Kelly & Cogan Architects suggested the new design take account of the routes of the Abbey Stream and the Tenter Water, and bring them into the scheme “to give a sense of place”."]),
+]
+
 # One page per application, in order from source to sea. pid: the entry's id in PLANNING (build_extra.py).
 PLAN_PAGES = [
  dict(slug="planning-flood-scheme", pid="plan-abp-306725-20", ref="ABP-306725-20", name="The River Poddle Flood Alleviation Scheme", when="Lodged 2020, approved 2023",
@@ -49,6 +66,9 @@ PLAN_PAGES = [
  dict(slug="planning-dolphins-barn-street", pid="plan-3853-17", ref="3853/17", name="43–50 Dolphin’s Barn Street", when="Granted 2018",
       teaser="A shop and apartments beside the City Watercourse, where the archaeologists’ report gathers what is known of the Pipes and the branch at Spring Bridge.",
       secs=["Dolphin’s Barn Street: the Pipes behind the shop"], links=[("Dolphin’s Barn and the City Watercourse", "meander-dolphins-barn.html")]),
+ dict(slug="planning-st-teresas-gardens", pid="plan-2475-18", ref="2475/18", name="St Teresa’s Gardens", when="Approved 2018",
+      teaser="A council regeneration scheme on Donore Avenue, above the Abbey Stream: a survey inside its 1.4 m culvert, the flood design, and the old streams and mills on the maps.",
+      sections=STT_SECTIONS, links=[("The Abbey Stream meander", "meander-abbey-stream.html")]),
  dict(slug="planning-donore-avenue", pid="plan-4156-06", ref="4156/06", name="Donore Avenue", when="Lodged 2006",
       teaser="A mixed-use scheme on an old printing works, designed around the culverted Poddle with a 6 m strip kept clear.",
       secs=["Donore Avenue: keeping clear of the culvert"], links=[]),
