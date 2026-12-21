@@ -663,6 +663,8 @@ a.zoom:hover img, a.zoom:focus-visible img { outline: 2px solid var(--river); ou
 .oc-years { display: flex; gap: 4px; }
 .oc-years button { font: inherit; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper, #fff); color: var(--ink); cursor: pointer; min-height: 32px; }
 .oc-years button[aria-pressed="true"] { background: var(--river); border-color: var(--river); color: #fff; }
+.oc-more { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .78rem; }
+.oc-more select { font: inherit; flex: 1; min-width: 0; max-width: 220px; padding: 3px 4px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper, #fff); color: var(--ink); }
 .oc-fade { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
 .oc-fade[hidden], .oc-src[hidden] { display: none; }
 .oc-fade input { flex: 1; min-width: 0; }
