@@ -33,10 +33,15 @@ KIMMAGE_SECTIONS = [
    "The Board’s conditions provide for a project ecologist, bat checks before any tree is felled, no clearing of vegetation between 1 March and 31 August, and a plan for invasive species."]),
 ]
 
+STT_CR = "Dublin City Council City Architects Division, St Teresa’s Gardens Regeneration, Part 8 planning ref 2475/18."
 STT_SECTIONS = [
  ("The scheme", [
    "St Teresa’s Gardens, off Donore Avenue, was a Dublin City Council flat complex from the 1940s. In 2018 the council’s housing department brought forward a Part 8 scheme (2475/18) as part of the area’s regeneration: 54 new homes in place of the 50 permitted earlier (2033/14), changes to 12 more, the demolition of two flat blocks with 56 flats, a temporary grass pitch, and later a new park with a full-size pitch. The city council approved it on 11 June 2018. The regeneration lands cover about six hectares.",
-   "The file is a useful one for the Poddle, because the Abbey Stream, the branch that leaves the river near Mount Jerome and loops through Donore before rejoining it at Blackpitts, runs right under the site."]),
+   "The file is a useful one for the Poddle, because the Abbey Stream, the branch that leaves the river near Mount Jerome and loops through Donore before rejoining it at Blackpitts, runs right under the site.",
+   "The layout keeps the street pattern of the earlier permission: new two- and three-storey houses and apartments along a new street on the north side, facing a new public park with a playground, while the two flat blocks along Donore Avenue come down to make way for the park and a temporary multi-sport pitch.",
+   gal(("stteresas-site-layout", "Site layout plan: the new homes along the north side, the park and playground, the temporary pitch, and the two flat blocks on Donore Avenue to be demolished. Drawing CA1122/02, January 2018. " + STT_CR),
+       ("stteresas-elevations", "Contextual elevations: the new terraces and apartments seen from Donore Avenue, the park and the surrounding streets. Drawing CA1122/04, January 2018. " + STT_CR),
+       ("stteresas-block-plan", "Ground and typical floor plans of the rear flat block, recorded before demolition. Drawing CA1122/24, January 2018. " + STT_CR))]),
  ("The Abbey Stream under the site", [
    "A drainage survey for the scheme by USA Ltd, in January 2014, found the stream running in a concrete culvert 1.4 m wide and 1.4 m high, with straight walls and a curved roof. It crosses the site from a manhole beside the priest’s house in the grounds of St Teresa’s Church to one beside Emerald Terrace on Cork Street. Upstream, an overflow manhole on Donore Avenue is where the flow coming down the avenue divides.",
    "The surveyors went into the culvert. They found it silted, with what looked like a partial collapse about 40 m upstream of the Emerald Terrace manhole, and removed three to four tonnes of silt, stones and timber from the first 20 m. The council was to clean the remaining 200 m or so, and the plan was to survey it on foot, trace its line with a locator and add a new manhole at the collapse. The council’s drainage conditions for the 2018 scheme asked for the status of the Abbey Stream and its connections to be confirmed and the camera surveys reviewed.",
