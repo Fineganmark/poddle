@@ -28,10 +28,10 @@ WORKS = [
  ("Mount Argus Close wall", 53.3202, -6.2899, "A 25m flood wall on the right bank."),
 ]
 DIGS = [
- ("Tenters Blackpitts, Mill Street", 53.3367, -6.2756, "Digs in 2005, 2007 and 2016 found a possible river channel, a red-brick culvert, tannery remains and two de-hairing barrels. The 2009 planning drawings show the culvert about two metres below the street.", "planning-record", "Archaeological dig"),
- ("Reuben Street watercourse", 53.3344, -6.2906, "A watercourse recorded by the National Monuments Service, and the medieval City Watercourse found in two investigations nearby. Position from the record’s grid reference.", "planning-record", "Recorded watercourse"),
- ("Site of Donore Castle", 53.3372, -6.2812, "A medieval castle in a borough mentioned in 1228, shown on the 1837 map. No trace is visible; the site is now a business park. The 2006 plans for the neighbouring Donore Avenue site show the Poddle culvert running diagonally across it, with a 6 m keep-clear strip.", "planning-record", "Recorded monument"),
- ("Site of Tymon Castle", 53.2883, -6.3606, "A 15th-century tower house in Tymon Park, drawn by Beranger in 1763 and demolished in 1960.", "planning-record", "Recorded monument"),
+ ("Tenters Blackpitts, Mill Street", 53.3367, -6.2756, "Digs in 2005, 2007 and 2016 found a possible river channel, a red-brick culvert, tannery remains and two de-hairing barrels. The 2009 planning drawings show the culvert about two metres below the street.", "planning-tenters-blackpitts", "Archaeological dig"),
+ ("Reuben Street watercourse", 53.3344, -6.2906, "A watercourse recorded by the National Monuments Service, and the medieval City Watercourse found in two investigations nearby. Position from the record’s grid reference.", "planning-dolphins-barn-street", "Recorded watercourse"),
+ ("Site of Donore Castle", 53.3372, -6.2812, "A medieval castle in a borough mentioned in 1228, shown on the 1837 map. No trace is visible; the site is now a business park. The 2006 plans for the neighbouring Donore Avenue site show the Poddle culvert running diagonally across it, with a 6 m keep-clear strip.", "planning-donore-avenue", "Recorded monument"),
+ ("Site of Tymon Castle", 53.2883, -6.3606, "A 15th-century tower house in Tymon Park, drawn by Beranger in 1763 and demolished in 1960.", "planning-flood-scheme", "Recorded monument"),
 ]
 # Where the river and the City Watercourse get past the Grand Canal. Pins sit on the canal: its line taken between the NIAH grid
 # references for Parnell Bridge (314374, 232507) and Camac/Dolphin's Barn Bridge (313754, 232659), Irish Grid converted to WGS84.
@@ -96,6 +96,11 @@ PLANNING = [
       what="The flood scheme by South Dublin County Council and Dublin City Council, with the OPW: storage at Tymon Lake, walls and channel works down to Mount Argus.",
       why="The whole river: its planning report is the source for much of this site, from flood history to culverts, mills and archaeology. The pin is at the Tymon Lake storage; the works are on the map as Flood scheme works.",
       short="", anchor="where-this-comes-from", outline=None, approx=True, acp="306725"),
+ dict(id="plan-abp-317660-23", ref="ABP-317660-23", council="ABP", name="BusConnects Kimmage to City Centre: Stone Boat boardwalk", addr="Sundrive Road car park to Mount Argus Way, Kimmage", lat=53.32015, lon=-6.28987, date="Lodged July 2023; approved May 2025",
+      what="The National Transport Authority’s bus and cycle scheme from Kimmage to the city, with a quiet-street cycle route along the Poddle.",
+      why="Boardwalk: a 4 m wide steel boardwalk about 42 m long along the west bank beside the Stone Boat, with a perforated deck to see the Stone Boat through, and information panels at both ends. The pin is at the Stone Boat; the scheme runs on along Kimmage Road Lower to the city.",
+      short="Approved 2025: a cycle route along the river and a boardwalk beside the Stone Boat, with information panels.",
+      anchor="the-boardwalk-at-the-stone-boat", outline=None, approx=True, acp="317660"),
  dict(id="plan-2768-09", ref="2768/09", council="DCC", name="Tenters, Blackpitts", addr="Tenters, Blackpitts, Dublin 8", lat=53.3367, lon=-6.2756, date="Lodged 9 April 2009",
       what="Tenters development for BAM Property: housing on the old tannery ground at Blackpitts and Mill Street.",
       why="Culvert: the engineers’ drawings show long sections through two existing Poddle culverts about 2 m below the street, and a new 1.8 m wide concrete box to reroute it. Archaeology: digs on the site found a brick culvert, river channel deposits and tannery remains.",
@@ -147,8 +152,9 @@ PLANNING = [
       what="68 apartments and two shops (2023); an earlier scheme in 2017.", why="Culvert: “a culverted section of the River Poddle crosses the site” for about 20 m; the Abbey Stream setback was about 5 m in 2017.", anchor=None, outline=None, approx=True, acp='318518'),
  dict(id="plan-4261-03", ref="4261/03", council="DCC", name="White Swan Business Park", addr="Donore Avenue / South Circular Road, Dublin 8", lat=53.3376, lon=-6.2798, date="Granted 2003",
       what="Business park works.", why="Included a “new guardrail to the River Poddle”.", anchor=None, outline=None, approx=True, acp=None),
- dict(id="plan-2475-18", ref="2475/18", council="DCC", name="St Teresa’s Gardens", addr="Donore Avenue, Dublin 8", lat=53.3346, lon=-6.2864, date="Part 8, 2018; LDA scheme ABP-315306",
-      what="Demolition, then 543 homes.", why="The flood scheme has works here; the part of the report we read does not mention the Poddle.", anchor=None, outline=None, approx=True, acp='315306'),
+ dict(id="plan-2475-18", ref="2475/18", council="DCC", name="St Teresa’s Gardens", addr="Donore Avenue, Dublin 8", lat=53.3346, lon=-6.2864, date="Part 8, approved 11 June 2018; later LDA scheme ABP-315306",
+      what="Council regeneration: 54 new homes, two flat blocks demolished, and a new park with a pitch (later, an LDA scheme of 543 homes).", why="Culvert: the Abbey Stream runs under the site in a 1.4 m concrete culvert, surveyed from inside in 2014. Flooding: a detention pond at the Donore Avenue end of the park. Archaeology: monitoring of all groundworks along the old watercourse lines.",
+      short="2018 scheme over the Abbey Stream: a survey inside its 1.4 m culvert, a flood pond, and the old streams on the maps.", anchor="the-abbey-stream-under-the-site", outline=None, approx=True, acp='315306'),
  dict(id="plan-3826-22", ref="3826/22", council="DCC", name="Sweeney’s Terrace", addr="Sweeney’s Terrace, Dublin 8", lat=53.336, lon=-6.2772, date="DCC granted 7 October 2022; appeal ABP-314978-22",
       what="25 apartments.", why="Culvert: “the River Poddle which is largely culverted”; plans to culvert an exposed 2 m length, with 360 sq m of open space along the river.", anchor=None, outline=None, approx=True, acp='314978'),
  dict(id="plan-abp-303436-19", ref="ABP-303436-19", council="DCC", name="Sweeney’s Corner", addr="Mill Street and Clarence Mangan Road, Dublin 8", lat=53.3363, lon=-6.276, date="Granted April 2019 (not checked)",
@@ -169,6 +175,9 @@ for f in PLANNING:
         f["outline"], f["approx"] = ring, False
         f["lat"] = round(sum(p[0] for p in ring[:-1]) / (len(ring) - 1), 5)
         f["lon"] = round(sum(p[1] for p in ring[:-1]) / (len(ring) - 1), 5)
+for f in PLANNING:
+    f["page"] = PLAN_PAGE_BY_ID.get(f["id"])
+assert all(f["page"] for f in PLANNING if f.get("short"))
 # Read files last, so their outlines sit on top where sites overlap.
 PLANNING.sort(key=lambda f: bool(f.get("short")))
 # Old Ordnance Survey maps as switchable layers (13 Dec 2026). Each image is a north-up mosaic made from the sheet
@@ -230,7 +239,7 @@ for i, m in enumerate(DHMAPS):
     m["tiles"] = [t for t in m["tiles"] if os.path.isdir(t["url"].split("/{z}")[0])]
 for m in DHMAPS:
     m["short"] = m["name"] + ": " + DHM_LINK + (", courtesy " + m["courtesy"] if m["courtesy"] else "")
-MAPDATA = json.dumps(dict(oldmaps=OLDMAPS, dhmaps=[dict(name=m["name"], short=m["short"], tiles=[{k: v for k, v in t.items() if k != "src"} for t in m["tiles"]]) for m in DHMAPS], pint=PINT_SVG.replace('width="24" height="32"', 'width="14" height="19"'), pintStop=WALK_N["meander-st-jamess-gate"], river=river, stops=stops_js, mills=MILLS, works=WORKS, digs=DIGS, gauges=GAUGES, channels=CHANNELS, crossings=CROSSINGS, meanders=MEANDERS_JS, photos=[p[:5] + (small('img/' + p[5] + '.jpg'),) + p[6:] for p in PHOTOS], planning=[{k: f[k] for k in ('id', 'ref', 'council', 'name', 'addr', 'lat', 'lon', 'date', 'what', 'why', 'anchor', 'outline', 'approx', 'acp')} for f in PLANNING], portals=dict(DCC=DCC_PORTAL, SDCC=SDCC_PORTAL, ACP=ACP_CASE)), ensure_ascii=False)
+MAPDATA = json.dumps(dict(oldmaps=OLDMAPS, dhmaps=[dict(name=m["name"], short=m["short"], tiles=[{k: v for k, v in t.items() if k != "src"} for t in m["tiles"]]) for m in DHMAPS], pint=PINT_SVG.replace('width="24" height="32"', 'width="14" height="19"'), pintStop=WALK_N["meander-st-jamess-gate"], river=river, stops=stops_js, mills=MILLS, works=WORKS, digs=DIGS, gauges=GAUGES, channels=CHANNELS, crossings=CROSSINGS, meanders=MEANDERS_JS, photos=[p[:5] + (small('img/' + p[5] + '.jpg'),) + p[6:] for p in PHOTOS], planning=[{k: f[k] for k in ('id', 'ref', 'council', 'name', 'addr', 'lat', 'lon', 'date', 'what', 'why', 'page', 'outline', 'approx', 'acp')} for f in PLANNING], portals=dict(DCC=DCC_PORTAL, SDCC=SDCC_PORTAL, ACP=ACP_CASE)), ensure_ascii=False)
 
 map_body = (
  '<div class="wrap page"><header class="page-head"><p class="kicker">Map</p><h1>The Poddle on today’s map</h1>'
@@ -334,14 +343,15 @@ mills_body = (
  'Sites marked approximate are placed from old maps and local histories. If you have a photograph or a memory of any of them, <a href="about.html">get in touch</a>.</p></div>')
 write("mill-sites.html", shell("mill-sites", f"Mill sites · {SITE}", "The mills on the River Poddle, one by one, with historic maps and photographs of the sites today.", mills_body, "history.html"))
 
-# ---- planning-record page: clickable map of the files
-PLAN = [(f["ref"], f["name"], f["lat"], f["lon"], f["short"], f["anchor"], f["outline"], f["approx"]) for f in PLANNING if f.get("short")]
-PLANDATA = json.dumps(dict(river=river, channels=CHANNELS, works=WORKS, files=PLAN), ensure_ascii=False)
-_pm = ('<div class="plan-map"><div id="planmap" role="region" aria-label="Map of the planning files"></div>'
-       '<p class="note">River line © OpenStreetMap contributors. Site outlines and markers: see each popup for whether the outline is the council’s boundary or our approximation. The same outlines are on the <a href="map.html">main map</a> as the Planning applications layer.</p></div>'
+# ---- planning-record page: the main map, opened on the Planning files layer (map.js with MAPOPTS.planning)
+_pm = ('<div class="map-shell plan-shell"><div id="map" role="region" aria-label="Map of the planning files along the Poddle"></div>'
+       '<div id="layers" class="map-panel" aria-label="Choose what to show on the map"></div></div>'
+       '<p class="note">River line © OpenStreetMap contributors. Site outlines are the councils’ site boundaries where we have them; a square pin means the position is taken from the address, so approximate. The same layer is on the <a href="map.html">main map</a>.</p>'
+       '<noscript><p>The map needs JavaScript. The planning files are listed below.</p></noscript>'
        '<link rel="stylesheet" href="vendor/leaflet.css"><script src="vendor/leaflet.js"></script>'
-       '<script>const PLAN = ' + PLANDATA + ';</script><script src="mapsafe.js?v=' + ASSET_V + '"></script><script src="flow.js?v=' + ASSET_V + '"></script><script src="planmap.js?v=' + ASSET_V + '"></script>')
+       '<script>const DATA = ' + MAPDATA + '; const MAPOPTS = {planning: true};</script><script src="mapsafe.js?v=' + ASSET_V + '"></script><script src="flow.js?v=' + ASSET_V + '"></script><script src="map.js?v=' + ASSET_V + '"></script>')
 _p = os.path.join(OUT, "planning-record.html")
 _t = open(_p, encoding="utf-8").read()
-assert "<!--PLANMAP-->" in _t
-open(_p, "w", encoding="utf-8").write(_t.replace("<!--PLANMAP-->", _pm))
+assert _t.count("</header>") >= 2
+_h = _t.index("</header>", _t.index('<article'))
+open(_p, "w", encoding="utf-8").write(_t[:_h] + "</header>" + _pm + _t[_h + len("</header>"):])

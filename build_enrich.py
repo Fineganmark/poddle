@@ -24,7 +24,7 @@ BRIEF = {
  "1719-act": "In 1719 Parliament ordered the watercourse cleaned, because mills, dyers and tanners were fouling and draining it.",
  "mills": "For about seven centuries the river turned the wheels of mills for flour, paper, cotton and linen.",
  "floods": "The Poddle has flooded for six centuries; a scheme now stores water upstream to protect over 800 properties.",
- "planning-record": "Facts from the flood scheme’s planning application and five local planning files, placed on a map.",
+ "planning-record": "The planning applications along the river, from the flood scheme to the Stone Boat boardwalk, on a map with a page for each.",
 }
 P_ = "planning-record.html#"
 PLAN = {
@@ -36,7 +36,7 @@ PLAN = {
  "dodder-overflow": [("the-scheme-place-by-place", "The scheme, place by place: Whitehall Park and the overflow"), ("the-official-record-of-the-watercourses", "The official record of the watercourses")],
  "kimmage-manor": [("the-mills-in-the-report", "The mills in the report")],
  "ravensdale": [("the-scheme-place-by-place", "The scheme, place by place: the Ravensdale storage"), ("the-mills-in-the-report", "The mills in the report")],
- "stone-boat": [("the-river-s-history-from-the-heritage-chapter", "The river’s history, from the heritage chapter"), ("the-official-record-of-the-watercourses", "The official record of the watercourses"), ("dolphin-s-barn-street-the-pipes-behind-the-shop", "Dolphin’s Barn Street: the City Watercourse dug up")],
+ "stone-boat": [("the-boardwalk-at-the-stone-boat", "BusConnects: the approved boardwalk beside the Stone Boat"), ("the-river-s-history-from-the-heritage-chapter", "The river’s history, from the heritage chapter"), ("the-official-record-of-the-watercourses", "The official record of the watercourses"), ("dolphin-s-barn-street-the-pipes-behind-the-shop", "Dolphin’s Barn Street: the City Watercourse dug up")],
  "mount-argus": [("the-scheme-place-by-place", "The scheme, place by place: Mount Argus Close"), ("the-mills-in-the-report", "The mills in the report")],
  "mount-jerome": [("flood-history-in-the-report", "Flood history in the report"), ("the-mills-in-the-report", "The mills in the report")],
  "st-patricks": [("floods-back-to-1905", "Floods back to 1905"), ("blackpitts-the-culvert-on-the-drawings", "Blackpitts: the culvert on the drawings"), ("new-row-south-the-culvert-and-the-mill-race", "New Row South: the culvert and the mill race"), ("donore-avenue-keeping-clear-of-the-culvert", "Donore Avenue: keeping clear of the culvert")],

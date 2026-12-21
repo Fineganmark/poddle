@@ -1,5 +1,7 @@
 (function () {
   if (!window.L || !document.getElementById("map")) return;
+  // MAPOPTS.planning: the planning-files page uses this same map, opened on the planning layer.
+  var OPTS = (typeof MAPOPTS !== "undefined" && MAPOPTS) || {};
   var css = getComputedStyle(document.documentElement);
   var river = css.getPropertyValue("--river").trim() || "#2c6b9a";
   var red = css.getPropertyValue("--antiquity").trim() || "#9b3b2a";
@@ -98,7 +100,7 @@
         "</h3><p>" + esc(m.teaser) + "</p><a href=\"" + m.slug + ".html\">" + (m.n ? "Read the history →" : "Take the meander →") + "</a></div>", { maxWidth: 260 })
       .addTo(stops);
   });
-  stops.addTo(map);
+  if (!OPTS.planning) stops.addTo(map);
 
   var byId = {};
   function simple(list, cls, kicker) {
@@ -116,7 +118,7 @@
   var works = simple(DATA.works, "pin-works", "Flood scheme works");
   var digs = simple(DATA.digs || [], "pin-dig", "Archaeological dig");
   (DATA.digs || []).forEach(function (d, i) { digs.getLayers()[i].bindPopup("<div class=\"pop\"><p class=\"pk\">" + esc(d[5] || "Archaeological site") + "</p><h3>" + esc(d[0]) + "</h3><p>" + esc(d[3]) + "</p><a href=\"" + d[4] + ".html\">What the planning file says →</a></div>", { maxWidth: 240 }); });
-  mills.addTo(map);
+  if (!OPTS.planning) mills.addTo(map);
 
   // Where the river and the City Watercourse pass the Grand Canal
   var crossings = L.layerGroup();
@@ -128,7 +130,7 @@
         "</p><a href=\"" + c[4] + "\">How it works →</a></div>", { maxWidth: 280 })
       .addTo(crossings);
   });
-  crossings.addTo(map);
+  if (!OPTS.planning) crossings.addTo(map);
 
   // Photos taken on the river, pinned where they were taken
   var photos = L.layerGroup();
@@ -140,27 +142,29 @@
       .addTo(photos);
     byId[p[4]] = mk;
   });
-  photos.addTo(map);
+  if (!OPTS.planning) photos.addTo(map);
 
   // Planning applications along the river: the site outline where we have it, otherwise a pin.
-  // Files written up on the planning-record page are in colour and link there; the rest are grey until we read them.
-  var planning = L.layerGroup();
+  // Files with a page of their own are in colour and link to it; the rest are grey until we read them.
+  var planning = L.layerGroup(), readPlans = [];
   var P = DATA.portals || {};
   (DATA.planning || []).forEach(function (f) {
-    var col = f.anchor ? "#b5541b" : "#8a8a8a";
+    var col = f.page ? "#b5541b" : "#8a8a8a";
     var src = [];
     if (f.acp) src.push("<a href=\"" + P.ACP + f.acp + "\" rel=\"noopener\">Appeal file, An Coimisiún Pleanála →</a>");
     if (P[f.council]) src.push("<a href=\"" + P[f.council] + "\" rel=\"noopener\">" + (f.council === "SDCC" ? "South Dublin" : "Dublin City") + " Council planning search (" + esc(f.ref) + ") →</a>");
     var html = "<div class=\"pop\"><p class=\"pk\">Planning application " + esc(f.ref) + "</p><h3>" + esc(f.name) + "</h3><p class=\"muted\">" + esc(f.addr) + ". " + esc(f.date) + ".</p><p>" + esc(f.what) + "</p><p>" + esc(f.why) + "</p>" +
-      "<p class=\"muted\">" + (f.outline ? (f.approx ? "Outline approximate, drawn by us." : "Outline from the council’s site boundary.") : "Pin placed from the site address, so approximate.") + (f.anchor ? "" : " Not yet written up on this site.") + "</p>" +
-      (f.anchor ? "<a href=\"planning-record.html#" + f.anchor + "\">What the planning file says →</a><br>" : "") + src.join("<br>") + "</div>";
+      "<p class=\"muted\">" + (f.outline ? (f.approx ? "Outline approximate, drawn by us." : "Outline from the council’s site boundary.") : "Pin placed from the site address, so approximate.") + (f.page ? "" : " Not yet written up on this site.") + "</p>" +
+      (f.page ? "<a href=\"" + f.page + ".html\">Read about this application →</a><br>" : "") + src.join("<br>") + "</div>";
     var shape;
     if (f.outline) {
       shape = L.polygon(f.outline, { color: col, weight: 2, fillColor: col, fillOpacity: 0.18, dashArray: f.approx ? "5 4" : null });
     } else {
-      shape = L.marker([f.lat, f.lon], { icon: L.divIcon({ className: f.anchor ? "pin-plan" : "pin-plan pin-plan-grey", iconSize: [14, 14], iconAnchor: [7, 7] }), title: f.ref + " " + f.name });
+      shape = L.marker([f.lat, f.lon], { icon: L.divIcon({ className: f.page ? "pin-plan" : "pin-plan pin-plan-grey", iconSize: [14, 14], iconAnchor: [7, 7] }), title: f.ref + " " + f.name });
     }
+    shape.bindTooltip(f.ref + " · " + f.name, { sticky: !!f.outline });
     shape.bindPopup(html, { maxWidth: 290 }).addTo(planning);
+    if (f.page) readPlans.push(f.outline || [[f.lat, f.lon]]);
     byId[f.id] = shape;
   });
 
@@ -190,6 +194,7 @@
     return { name: m.name, layer: g };
   });
   var allOld = oldMaps.concat(moreMaps);
+  if (OPTS.planning) planning.addTo(map);
 
   // One panel beside the map that is both the key and the switches, in three groups, plus the old-map chooser.
   var FLOW = "<svg viewBox=\"0 0 26 14\" width=\"26\" height=\"14\"><path d=\"M1 7h24\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M10 2.5l5.5 4.5-5.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
@@ -265,7 +270,9 @@
   }
 
   var all = L.featureGroup(stops.getLayers().filter(function (l) { return !/Meander/.test(l.options.title || ""); }));
-  function home() { map.fitBounds(all.getBounds(), { padding: map.getSize().x < 500 ? [10, 10] : [28, 28] }); }
+  if (OPTS.planning) all = L.latLngBounds([].concat.apply([], readPlans));
+  function home() { if (OPTS.planning) return map.fitBounds(all, { paddingTopLeft: [30, 90], paddingBottomRight: [30, 30] });
+    map.fitBounds(all.getBounds(), { padding: map.getSize().x < 500 ? [10, 10] : [28, 28] }); }
   home();
   if (window.poddleMapSafe) poddleMapSafe(map, home);
   var q = /[?&]mill=([\w-]+)/.exec(location.search);
