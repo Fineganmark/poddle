@@ -68,6 +68,22 @@ STT_SECTIONS = [
    "The site lies just outside the zone of archaeological interest, with Recorded Monument DU018-043004 on its north-eastern edge. The report rates its potential as moderate, higher along the old watercourse lines, and recommends that an archaeologist monitor all groundworks and all work on the underground water systems, with test trenches in the open southern areas. The city archaeologist agreed. A conservation study by Kelly & Cogan Architects suggested the new design take account of the routes of the Abbey Stream and the Tenter Water, and bring them into the scheme “to give a sense of place”."]),
 ]
 
+DONORE_SECTIONS = [
+ ("The scheme", [
+   "The Donore Project is the Land Development Agency’s scheme for the rest of the former St Teresa’s Gardens lands, off Donore Avenue: 543 apartments in buildings of up to 15 storeys, with a café, a mobility hub, community and artist workspace and a crèche, around new streets and a park. It lies between the Coombe hospital, the old Player Wills factory and Margaret Kennedy Road. It was lodged with An Bord Pleanála in December 2022, with an environmental impact report, and approved with conditions on 27 June 2023 (ABP-315306-22).",
+   "Its reports add to what the council’s 2018 scheme for the same lands told us about the Abbey Stream, the drains under Donore Avenue and the floods."]),
+ ("Looking for the Abbey Stream", [
+   "The Record of Monuments marks the Abbey Stream (DU018-043004) across these lands. The Abbey Stream was dug in the late 12th or early 13th century to carry Poddle water through the lands of St Thomas’s Abbey, later the Liberty of Donore. In 2014, when engineers dug test pits on the old flats site, the archaeologist found its silted-up channel. A single sherd of 17th-century mottled ware in the layer that sealed it shows the channel here had filled in by the 1700s. A second test pit found what is thought to be the Tenter Water, the straightened continuation of the Hangman’s Water.",
+   "In 2019, on the new homes next door, there was no sign of the stream, which is thought to have been moved to the edges of the site in the mid-20th century. That dig did uncover an unusual 18th-century building, marked as a mill on Wilson’s map of 1798. By the 1800s it was a house with its own water supply, worked by a hydraulic ram, and there were signs of tanning and glue-making on the site.",
+   "In August 2021 the Irish Archaeological Consultancy dug 14 trenches across this site, two of them aimed at the north-east corner where the stream was expected. The Abbey Stream turned out to lie just outside the site boundary. Instead they found about ten old channels in the north of the site, up to 1.25 m wide, and in one of them wooden stakes, planks and posts still in place. Another channel, filled with clinker and rubble, may be the early 20th-century channel that took water from the Abbey Stream to a laundry to the west. An archaeologist is to monitor all digging on the site."]),
+ ("The culvert that stays full", [
+   "Council drainage records show a 1,030 mm concrete culvert running north-west from Donore Avenue, across the lands and into the grounds of the Coombe hospital. Where the flats once stood it has been taken out of use, but beyond them it is still part of the system. The stretch under the grounds of St Teresa’s Church is always full of water and now works as a storage tank. It is fed by an overflow from the Donore Avenue culvert, set 700 mm above the bottom of that culvert, and it empties slowly through a 225 mm pipe. The council reports no flooding there. The scheme leaves this culvert as it is.",
+   "The rain from the new homes will pass through green roofs, permeable paving and an underground storage tank, and then into the large surface-water sewer in Donore Avenue. That sewer reaches the Poddle about 650 m to the north-east. The Poddle itself runs in a culvert from the Grand Canal to the Liffey, about 600 m east of the site."]),
+ ("Flood levels", [
+   "The OPW’s Eastern CFRAM flood model has a point on the Poddle near the site (SO14324909). There it predicts water levels of 18.27 m in a 1-in-10-year flood, 18.37 m in a 1-in-100-year flood and 18.49 m in a 1-in-1,000-year flood. The 2016 flood maps showed a small part of the old flats site at risk, with the water coming from Donore Avenue.",
+   "Since the flats were taken down the ground has been raised to about 19 m, so in a big flood the water would run along Donore Avenue and Brown Street instead. The new ground floors are set at 19.1 m, above the 1-in-1,000-year level. The city’s 2022 flood assessment notes that the Poddle Flood Alleviation Scheme will adapt parts of the drainage network to reduce flood risk in this area."]),
+]
+
 # One page per application, in order from source to sea. pid: the entry's id in PLANNING (build_extra.py).
 PLAN_PAGES = [
  dict(slug="planning-flood-scheme", pid="plan-abp-306725-20", ref="ABP-306725-20", name="The River Poddle Flood Alleviation Scheme", when="Lodged 2020, approved 2023",
@@ -86,7 +102,13 @@ PLAN_PAGES = [
       secs=["Dolphin’s Barn Street: the Pipes behind the shop"], links=[("Dolphin’s Barn and the City Watercourse", "meander-dolphins-barn.html")]),
  dict(slug="planning-st-teresas-gardens", pid="plan-2475-18", ref="2475/18", name="St Teresa’s Gardens", when="Approved 2018",
       teaser="A council regeneration scheme on Donore Avenue, above the Abbey Stream: a survey inside its 1.4 m culvert, the flood design, and the old streams and mills on the maps.",
-      sections=STT_SECTIONS, links=[("The Abbey Stream meander", "meander-abbey-stream.html"), ("An Coimisiún Pleanála case 315306: the Donore Project", "https://www.pleanala.ie/en-ie/case/315306"), ("Archaeology Plan: St Teresa’s Gardens monitoring report, 2019 (PDF)", "https://static1.squarespace.com/static/61b0b814414fb8020e89e9d1/t/61d6cef46e503578589c34ed/1641467667525/Teresas+Gardens+Monitoring.pdf")]),
+      sections=STT_SECTIONS, links=[("The Abbey Stream meander", "meander-abbey-stream.html"), ("The Donore Project: the Land Development Agency’s later scheme (ABP-315306-22)", "planning-donore-project.html"), ("Archaeology Plan: St Teresa’s Gardens monitoring report, 2019 (PDF)", "https://static1.squarespace.com/static/61b0b814414fb8020e89e9d1/t/61d6cef46e503578589c34ed/1641467667525/Teresas+Gardens+Monitoring.pdf")]),
+ dict(slug="planning-donore-project", pid="plan-abp-315306-22", ref="ABP-315306-22", name="The Donore Project, St Teresa’s Gardens", when="Approved 2023",
+      teaser="The Land Development Agency’s 543 homes on the old flats site: the search for the Abbey Stream in 2014, 2019 and 2021, a culvert that stays full of water, and the flood levels on Donore Avenue.",
+      sections=DONORE_SECTIONS,
+      links=[("An Bord Pleanála case ABP-315306-22", "https://www.pleanala.ie/en-ie/case/315306"),
+             ("St Teresa’s Gardens, the council’s 2018 scheme", "planning-st-teresas-gardens.html"),
+             ("The Abbey Stream meander", "meander-abbey-stream.html")]),
  dict(slug="planning-donore-avenue", pid="plan-4156-06", ref="4156/06", name="Donore Avenue", when="Lodged 2006",
       teaser="A mixed-use scheme on an old printing works, designed around the culverted Poddle with a 6 m strip kept clear.",
       secs=["Donore Avenue: keeping clear of the culvert"], links=[]),
@@ -130,7 +152,7 @@ _PR["sections"] = [
    "Planning applications are public records, and the drawings, surveys and reports behind them say a great deal about a river that is mostly out of sight. The map shows the sites of the applications along the Poddle, using the same lines as the main map. Applications with a page of their own are in orange: select one to open it, or choose from the list below. Those in grey are on our list to read.",
    _redirect]),
  ("The applications", [_cards,
-   "The River Poddle Flood Alleviation Scheme was a joint application by South Dublin County Council and Dublin City Council, with the Office of Public Works, to An Bord Pleanála, and its reports are the source for much of this site. The BusConnects Kimmage scheme brings a cycle route and a boardwalk to the Stone Boat. The others are Dublin City Council applications whose files describe the culverted river and the old watercourses under their sites."]),
+   "The River Poddle Flood Alleviation Scheme was a joint application by South Dublin County Council and Dublin City Council, with the Office of Public Works, to An Bord Pleanála, and its reports are the source for much of this site. The BusConnects Kimmage scheme brings a cycle route and a boardwalk to the Stone Boat, and the Land Development Agency’s Donore Project builds homes on the old St Teresa’s Gardens lands, over the line of the Abbey Stream. The others are Dublin City Council applications whose files describe the culverted river and the old watercourses under their sites."]),
 ]
 _PR["links"] = []
 
