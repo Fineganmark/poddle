@@ -160,6 +160,24 @@ PINT_SVG = ('<svg viewBox="0 0 24 32" width="24" height="32" aria-hidden="true" 
     '<path d="M4.9 4.3h14.2l-.5 5.6H5.4z" fill="#f2e6c9"/>'
     '<path d="M4.2 3.5c1.2-1.9 3-1.4 4.2-.9 1.3-1.4 3.4-1.4 4.5-.2 1.3-1 3.4-.9 4.4.2 1.2-.4 2.2.2 2.5.9" fill="#f2e6c9" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>')
 
+# ---- the page of Henry S. Guinness's notes (Dec 2026). The Guinness Archive gave permission on
+# 22 Dec 2026 for use on poddle.ie ONLY, credited "Guinness Archive, Diageo Ireland": never use it
+# as a share image, in a map popup, on social media, in print or anywhere else.
+HSG_NOTES = "img/guinness-archive-hs-guinness-notes.jpg"
+HSG_CREDIT = "Guinness Archive, Diageo Ireland"
+def _hsg_fig():
+    alt = ("A typed page from notes compiled in the 1930s by Henry S. Guinness, describing the 1775 dispute "
+           "between Arthur Guinness and Dublin Corporation over the water of the City Watercourse.")
+    cap = (f"The 1775 dispute as told in notes compiled in the 1930s by Henry S. Guinness. "
+           f"GDB/CO04.09/0002.04/0009. Courtesy of the {HSG_CREDIT}.")
+    return (f'<figure class="fig"><a class="zoom" href="{HSG_NOTES}"><img src="{small(HSG_NOTES)}" alt="{esc(alt)}" loading="lazy"></a>'
+            f'<figcaption>{esc(cap)} <a href="{HSG_NOTES}">Open full size</a></figcaption></figure>')
+if os.path.exists(os.path.join(OUT, HSG_NOTES)):
+    for p in PLACES:
+        for h, ps in p["secs"]:
+            if p["slug"] == "st-jamess-gate-brewery" and h == "The pickaxe, 1775":
+                ps.insert(2, _hsg_fig())
+
 # ---- put each place on its page
 for p in PLACES:
     kind, _, target = p["home"].partition(":")
