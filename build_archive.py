@@ -77,7 +77,11 @@ NEW_STOPS = [
  dict(slug="blackpitts", name="Blackpitts", place="Clanbrassil Street and Warrenmount",
       teaser="Tanners’ pits, mill streams and a river that marked a boundary.",
       brief="North of the canal the river runs underground past Warrenmount to Blackpitts, a district of tanners and mills named after the pits along the stream.",
-      sections=_move + [("The millstone and the mill stream today", [
+      sections=_move + [("Warrenmount and the Double Mills", [
+       "South of Mill Street the Poddle runs in a culvert along the northern boundary of Presentation Secondary School, Warrenmount. Just north of the school was the millpond of the Double Mills, built by St Thomas’s Abbey in the Middle Ages, which went on driving a mill into the 20th century. The Tenter Water, the side channel from Donore, ran here to feed it.",
+       gal(("warrenmount-monuments-map", "The recorded monuments around Warrenmount: the Double Mills (DU018-020398) and a water mill (DU018-020092) just north of the school. Figure 15.1, sheet 16 of 27, BusConnects Tallaght/Clondalkin to City Centre scheme, An Bord Pleanála case ABP-316828-23. Base map © Ordnance Survey Ireland, licence 2023/CYAL50298388, National Transport Authority. Extract.")),
+       '<p class="xlink"><a href="planning-warrenmount-school.html">What the school’s planning file says →</a></p>']),
+      ("The millstone and the mill stream today", [
        "The Blackpitts student accommodation, built in 2018 between Blackpitts and the wall of Warrenmount Convent, keeps two reminders of the river. By the courtyard steps stands an old millstone, split in two, recovered during the excavation of the site. Its plaque says it was a central part of a flour and oil mill that stood here from the 16th century to the 19th, powered by the old mill stream from the Poddle, and that the stream’s route is marked by the different paving to the south of the courtyard. That is the double mill for oil and flour that gave Mill Street its name.",
        "Along the site’s western edge, under the old stone wall, the Poddle itself runs in the open for a short stretch, between gabion walls and overgrown with shrubs.",
        '<p class="xlink"><a href="mill-sites.html#mill-street">The Mill Street mill →</a> · <a href="map.html?mill=photo-blackpitts-millstone">Where the photos were taken →</a></p>'])],
