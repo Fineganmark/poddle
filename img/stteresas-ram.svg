@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="t">How a hydraulic ram would have raised water for the house at St Teresa’s Gardens</title>
+<desc id="d">Cross-section, not to scale. Water from the Abbey Stream runs along a ditch and down a pipe to a pair of sunken barrels, where a waste valve sits at the bottom of the pipe. Step 1: the water runs down the pipe and speeds up. Step 2: the waste valve slams shut. Step 3: the jolt pushes a little of the water up a delivery pipe to a tank in the yard beside the house. Step 4: the valve reopens and the cycle repeats; the rest of the water runs back to the stream.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2530"/></marker>
+</defs>
+<rect width="720" height="510" fill="#fbfbf8"/>
+<text x="16" y="30" font-size="12" font-weight="600" fill="#9b3b2a" letter-spacing="1">NORTH-WEST</text>
+<text x="704" y="30" text-anchor="end" font-size="12" font-weight="600" fill="#9b3b2a" letter-spacing="1">SOUTH-EAST</text>
+<rect x="0" y="150" width="720" height="190" fill="#e3ddcf"/>
+<path d="M0,150 L556,150 M700,150 L720,150" stroke="#8a7f6a" stroke-width="2"/>
+<rect x="14" y="94" width="96" height="56" fill="#c9c2b2" stroke="#1c2530" stroke-width="2"/>
+<text x="62" y="126" text-anchor="middle" font-size="14" font-weight="600" fill="#1c2530">The house</text>
+<rect x="130" y="112" width="84" height="38" fill="#78b4e2" stroke="#1c2530" stroke-width="2.5"/>
+<text x="172" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="#1c2530">yard tank</text>
+<path d="M556,150 L556,236 L700,236 L700,150" fill="#9cc6e6" stroke="#b49a6c" stroke-width="5" stroke-linejoin="round"/>
+<text x="628" y="198" text-anchor="middle" font-size="14" font-weight="600" fill="#1c2530">Abbey Stream</text>
+<rect x="430" y="196" width="126" height="14" fill="#9cc6e6"/>
+<path d="M430,196 L556,196 M430,210 L556,210" stroke="#b49a6c" stroke-width="3"/>
+<path d="M552,186 L552,220" stroke="#1c2530" stroke-width="6"/>
+<text x="544" y="236" text-anchor="end" font-size="11" fill="#5b6672">sluice gate</text>
+<path d="M436,203 L338,268" stroke="#1c2530" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M436,203 L338,268" stroke="#78b4e2" stroke-width="8" fill="none" stroke-linecap="round"/>
+<text x="404" y="252" font-size="12" fill="#1c2530" transform="rotate(-33 404 252)">timber pipe</text>
+<rect x="246" y="238" width="36" height="66" rx="6" fill="#d9b77a" stroke="#1c2530" stroke-width="3"/>
+<rect x="290" y="238" width="36" height="66" rx="6" fill="#d9b77a" stroke="#1c2530" stroke-width="3"/>
+<path d="M250,252 L278,252 M294,252 L322,252" stroke="#2c6b9a" stroke-width="2"/>
+<text x="12" y="326" font-size="13" font-weight="600" fill="#1c2530">sunken barrels = the ram (probably)</text>
+<rect x="324" y="262" width="12" height="30" fill="#9b3b2a" stroke="#1c2530" stroke-width="2"/>
+<path d="M330,296 L330,312 M338,300 L338,316" stroke="#2c6b9a" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M394,300 L340,282" stroke="#9b3b2a" stroke-width="2"/>
+<text x="398" y="304" font-size="14" font-weight="700" fill="#9b3b2a">WASTE VALVE</text>
+<path d="M264,240 L264,130 L214,130" stroke="#1c2530" stroke-width="12" fill="none"/>
+<path d="M264,240 L264,130 L214,130" stroke="#78b4e2" stroke-width="6" fill="none"/>
+<g stroke="#1c2530" stroke-width="2.5" marker-end="url(#ar)"><path d="M520,203 L470,203"/><path d="M264,200 L264,168"/></g>
+<text x="278" y="196" font-size="12" fill="#1c2530">delivery pipe</text>
+<circle cx="486" cy="174" r="12" fill="#9b3b2a"/><text x="486" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text><circle cx="372" cy="276" r="12" fill="#9b3b2a"/><text x="372" y="281" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text><circle cx="236" cy="176" r="12" fill="#9b3b2a"/><text x="236" y="181" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text><circle cx="372" cy="326" r="12" fill="#9b3b2a"/><text x="372" y="331" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>
+<line x1="16" y1="352" x2="704" y2="352" stroke="#c9c2b2" stroke-width="1"/>
+<circle cx="28" cy="380" r="12" fill="#9b3b2a"/><text x="28" y="385" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text><text x="50" y="385" font-size="15" fill="#1c2530">Stream water runs down the pipe and picks up speed.</text>
+<circle cx="28" cy="414" r="12" fill="#9b3b2a"/><text x="28" y="419" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text><text x="50" y="419" font-size="15" fill="#1c2530">The waste valve at the bottom of the pipe suddenly slams shut.</text>
+<circle cx="28" cy="448" r="12" fill="#9b3b2a"/><text x="28" y="453" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text><text x="50" y="453" font-size="15" fill="#1c2530">The jolt pushes a little of the water up the delivery pipe to the yard.</text>
+<circle cx="28" cy="482" r="12" fill="#9b3b2a"/><text x="28" y="487" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text><text x="50" y="487" font-size="15" fill="#1c2530">The valve drops open again and it repeats, day and night.</text>
+<text x="704" y="504" text-anchor="end" font-size="11" fill="#5b6672">Simplified, not to scale. Most of the water runs back to the stream.</text>
+</svg>
