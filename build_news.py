@@ -6,6 +6,18 @@ def _story(slug, when, text):
     return f'<li><a href="news-{slug}.html"><strong>{when}</strong></a> {text}</li>'
 
 NEWS_POSTS = [
+ dict(slug="henry-guinness-notes", date="22 December 2026",
+      title="The pickaxe story, in the brewery’s own notes",
+      summary="The Guinness Archive has let us show a page from Henry S. Guinness’s 1930s notes on Arthur Guinness’s 1775 stand-off with the city over the water of the City Watercourse.",
+      image=None,
+      body=[
+   '<p>Last week we wrote about <a href="guinness-water-lease.html">Arthur Guinness, a pickaxe and a lease for 8,975 years</a>: how, in May 1775, Arthur Guinness faced down a Corporation committee sent to cut off the water the City Watercourse brought from the Poddle and the Dodder to his brewery at St James’s Gate. Part of that story comes from notes compiled in the 1930s by Henry S. Guinness, which are kept in the Guinness Archive.</p>',
+   '<p>The Archive has now kindly given us permission to show the page itself. It is a typed page, and it tells the story in the words of the Corporation committee’s own report: Arthur “violently rushed upon them, wrenching a pick-axe from one”, and “with much improper language” stood in their way until they gave up. It goes on to the bill he filed against the Corporation, the injunction served on the Lord Mayor, and the lease of September 1784 that settled the matter.</p>',
+   (_hsg_fig() if os.path.exists(os.path.join(OUT, HSG_NOTES)) else ''),
+   '<p>It is a rare thing to read about the Poddle’s water in a document from the brewery itself. You can see the page, with the full story of the lease and the pickaxe, on our <a href="meander-st-jamess-gate.html#the-pickaxe-1775">Guinness and St James’s Gate</a> page.</p>',
+   '<h2>Thank you</h2>',
+   '<p>Many thanks again to Sarah and the Guinness Archive, Diageo Ireland, for their help and for letting us share this page. If you know more about the Poddle and the brewery, we would love to hear from you at <a href="mailto:hello@poddle.ie">hello@poddle.ie</a>.</p>',
+ ]),
  dict(slug="guinness-water-lease", date="18 December 2026",
       title="Arthur Guinness, a pickaxe and a lease for 8,975 years",
       summary="The Guinness Archive has confirmed the date of the 1784 water lease that ended Arthur Guinness’s fight with the city over the City Watercourse.",
