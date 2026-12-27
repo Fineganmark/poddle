@@ -3,22 +3,24 @@
 # the top level: "index.html" is this river's home, "shop.html" the shared shop.
 
 # Planned walk stops, source to Liffey (plan: Camac, Swan and Dodder sections, 27 Dec 2026). Not yet researched.
+# (name, short note, lat, lon). Pins sit on the river line nearest the place (OpenStreetMap, 27 Dec 2026);
+# Kilmateed is approximate (no named feature in OSM), pinned where the river passes under the N7.
 PLANNED_STOPS = [
- ("Mount Seskin and the Slade of Saggart", "The source, and a glacial meltwater channel."),
- ("Saggart and Kingswood", "Paper mills, and the N7 crossing."),
- ("Kilmateed", "Mill ponds."),
- ("Corkagh Park", "Gunpowder mills, now a park."),
- ("Clondalkin village", "The round tower, and the Clondalkin and Leinster paper mills."),
- ("Bluebell, Robinhood and Lansdowne Valley", ""),
- ("Drimnagh", ""),
- ("Inchicore", "The tunnel under the Grand Canal, the railway works, Goldenbridge."),
- ("Richmond Park and Grattan Crescent", ""),
- ("Kilmainham Mill", "A flour mill of about 1800, later a fulling mill; bought by Dublin City Council in 2018."),
- ("Kilmainham", "The Gaol, the Royal Hospital and Bow Bridge."),
- ("Heuston", "Culverted under the station (1846) into the Liffey."),
+ ("Mount Seskin and the Slade of Saggart", "The source, and a glacial meltwater channel.", 53.2492, -6.42439),
+ ("Saggart and Kingswood", "Paper mills, and the N7 crossing.", 53.27851, -6.45197),
+ ("Kilmateed", "Mill ponds. Position approximate.", 53.30527, -6.42275),
+ ("Corkagh Park", "Gunpowder mills, now a park.", 53.3115, -6.41955),
+ ("Clondalkin village", "The round tower, and the Clondalkin and Leinster paper mills.", 53.32343, -6.39484),
+ ("Bluebell, Robinhood and Lansdowne Valley", "", 53.32937, -6.34593),
+ ("Drimnagh", "", 53.33147, -6.32879),
+ ("Inchicore", "The tunnel under the Grand Canal, the railway works, Goldenbridge.", 53.33657, -6.32467),
+ ("Richmond Park and Grattan Crescent", "", 53.34132, -6.31733),
+ ("Kilmainham Mill", "A flour mill of about 1800, later a fulling mill; bought by Dublin City Council in 2018.", 53.34136, -6.30658),
+ ("Kilmainham", "The Gaol, the Royal Hospital and Bow Bridge.", 53.34226, -6.29676),
+ ("Heuston", "Culverted under the station (1846) into the Liffey.", 53.347, -6.29261),
 ]
 
-_stops = "".join(f"<li><strong>{esc(n)}</strong>{(' ' + esc(t)) if t else ''}</li>" for n, t in PLANNED_STOPS)
+_stops = "".join(f"<li><strong>{esc(n)}</strong>{(' ' + esc(t)) if t else ''}</li>" for n, t, _, _ in PLANNED_STOPS)
 HOME = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>The River Camac</h1>
 <p class="dek">The Camac rises on Mount Seskin near Brittas and flows through Saggart, Clondalkin, Inchicore and Kilmainham to the Liffey beside Heuston Station.</p></header>
 <p><a href="map.html">See the river on the map</a>.</p>
@@ -33,9 +35,11 @@ HOME = f'''<div class="wrap page narrow"><header class="page-head"><p class="kic
 # river.json: OpenStreetMap ways named "Camac" (fetched 27 Dec 2026), plus the unnamed stream that links the
 # Mount Seskin headwater to them near Brittas, joined source to mouth and simplified to about 4 m; t=1 where OSM marks it as a tunnel or culvert of 60 m or more.
 RIVER_LINE = json.load(open(os.path.join(RIVER_DIR, "river.json"), encoding="utf-8"))
-MAPDATA = json.dumps(dict(river=RIVER_LINE, riverName="The Camac", trimPanel=True, stops=[], mills=[], works=[], gauges=[]), ensure_ascii=False)
+STOPS_JS = [dict(n=i + 1, slug=None, name=n, place="Planned stop", teaser=t or "Not yet written.", lat=la, lon=lo)
+            for i, (n, t, la, lo) in enumerate(PLANNED_STOPS)]
+MAPDATA = json.dumps(dict(river=RIVER_LINE, riverName="The Camac", trimPanel=True, fitRiver=True, stops=STOPS_JS, mills=[], works=[], gauges=[]), ensure_ascii=False)
 MAP = ('<div class="wrap page"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>The Camac on today’s map</h1>'
- '<p class="dek">The river from the hills above Saggart to the Liffey at Heuston. Solid where it runs open, dotted where it goes underground.</p></header>'
+ '<p class="dek">The river from Mount Seskin to the Liffey at Heuston, with the planned walk stops. Solid where it runs open, dotted where it goes underground.</p></header>'
  '<div class="map-shell"><div id="map" role="region" aria-label="Map of the River Camac"></div>'
  '<div id="layers" class="map-panel" aria-label="Choose what to show on the map"></div></div>'
  '<details class="map-notes note" id="map-notes"><summary>How the line was drawn</summary>'
