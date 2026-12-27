@@ -204,19 +204,19 @@ PLANNING.sort(key=lambda f: bool(f.get("short")))
 _UCD = 'Ordnance Survey Ireland, published by <a href="https://digital.ucd.ie/c0055/timeline.html">UCD Library</a>, CC BY-NC-SA 4.0'
 _DCLA = 'Ordnance Survey sheets annotated by the Dublin Corporation Waterworks Department, {ref}. Courtesy of Dublin City Library &amp; Archive'
 OLDMAPS = [
- dict(name="1847", img=[["img/oldmaps/1847.webp", [[53.3288598634567, -6.2843732201714255], [53.3461298957959, -6.255056524420573]]]],
+ dict(name="1847", title="1847 OS five-foot town plan", img=[["img/oldmaps/1847.webp", [[53.3288598634567, -6.2843732201714255], [53.3461298957959, -6.255056524420573]]]],
       short="1847 map: UCD Library, CC BY-NC-SA",
       credit="1847 five-foot town plan of Dublin, sheets 20, 21, 26 and 31: " + _UCD),
- dict(name="1876", img=[["img/oldmaps/1876-rathmines.webp", [[53.32000700682716, -6.3000318555109], [53.3315323392023, -6.270722680718425]]],
+ dict(name="1876", title="1876 OS city and Rathmines sheets", img=[["img/oldmaps/1876-rathmines.webp", [[53.32000700682716, -6.3000318555109], [53.3315323392023, -6.270722680718425]]],
                        ["img/oldmaps/1876.webp", [[53.325326549321595, -6.301346910437399], [53.349, -6.255105299699143]]],
                        ["img/oldmaps/1876-kimmage.webp", [[53.30851, -6.300037], [53.320031, -6.285356]]]],
       short="1876 maps: UCD Library, CC BY-NC-SA; Dublin City Library &amp; Archive",
       credit="1876 Rathmines and Rathgar township plan, sheets XVIII.85, .95, .96, XXII.5 and XXII.15: " + _UCD + ". 1876-77 city sheets (Greenmount, Rutland, Wellington Quay): " + _DCLA.format(ref="WW/12/17–18")),
- dict(name="c.1890", img=[["img/oldmaps/c1890.webp", [[53.33062724605794, -6.301873408933117], [53.34340282361569, -6.255]]],
+ dict(name="c.1890", title="c.1890 OS city sheets", img=[["img/oldmaps/c1890.webp", [[53.33062724605794, -6.301873408933117], [53.34340282361569, -6.255]]],
                          ["img/oldmaps/1888-dolphins-barn.webp", [[53.331514, -6.300023], [53.337286, -6.285342]]]],
       short="c.1890 maps: Courtesy of Dublin City Library &amp; Archive; UCD Library, CC BY-NC-SA",
       credit="City sheets reprinted c.1886–94: " + _DCLA.format(ref="WW/12/17–18") + ". 1888 city sheet XVIII.75, 2nd edition (Dolphin’s Barn): " + _UCD),
- dict(name="1907–11", img=[["img/oldmaps/1907-11.webp", [[53.30424954162083, -6.32], [53.34574770810414, -6.255255727840778]]],
+ dict(name="1907–11", title="1907–11 OS city and county sheets", img=[["img/oldmaps/1907-11.webp", [[53.30424954162083, -6.32], [53.34574770810414, -6.255255727840778]]],
                           ["img/oldmaps/1909-wellington-quay.webp", [[53.34419857312723, -6.267626353790614], [53.345787395957196, -6.264059115523466]]]],
       short="1907–11 maps: Courtesy of Dublin City Library &amp; Archive",
       credit="City sheets revised 1907–09 and county sheets XVIII.15 and XXII.2, published 1911: " + _DCLA.format(ref="WW/12/17–19")),
@@ -266,8 +266,8 @@ map_body = (
  '<div class="map-shell"><div id="map" role="region" aria-label="Map of the River Poddle"></div>'
  '<div id="layers" class="map-panel" aria-label="Choose what to show on the map"></div></div>'
  '<details class="map-notes note" id="map-notes"><summary>How the lines were drawn, and where the old maps come from</summary>'
- '<p>Old maps: pick a year at the top right of the map to lay an old Ordnance Survey map under the river lines, and use the slider to fade it. Each one is pieced together from photographs of the sheets and stretched to fit today’s streets, so expect errors of 10 to 30 metres, more where a sheet crossed the spine of the book. ' + ' '.join(m['credit'] + '.' for m in OLDMAPS) + '</p>'
- '<p>More old maps: the “More old maps” list under the year buttons shows copies of maps from ' + DHM_LINK + ', compiled by Brian Hollinshead, who scanned and fitted them to today’s streets with other collectors and libraries. We keep copies only for the area around the river. Shown with thanks: ' + '; '.join(m['name'] + (' (courtesy ' + m['courtesy'] + ')' if m['courtesy'] else '') for m in DHMAPS) + '. Some cover only part of the river, and the older surveys are less accurate than the Ordnance Survey sheets.</p>'
+ '<p>Old maps: choose a map from the list at the top right of the map to lay it under the river lines, use the slider to fade it, and press Today to take it away. Four of them are Ordnance Survey sheets fitted for this site. Each one is pieced together from photographs of the sheets and stretched to fit today’s streets, so expect errors of 10 to 30 metres, more where a sheet crossed the spine of the book. ' + ' '.join(m['credit'] + '.' for m in OLDMAPS) + '</p>'
+ '<p>The other maps in the list are copies of maps from ' + DHM_LINK + ', compiled by Brian Hollinshead, who scanned and fitted them to today’s streets with other collectors and libraries. We keep copies only for the area around the river. Shown with thanks: ' + '; '.join(m['name'] + (' (courtesy ' + m['courtesy'] + ')' if m['courtesy'] else '') for m in DHMAPS) + '. Some cover only part of the river, and the older surveys are less accurate than the Ordnance Survey sheets.</p>'
  '<p>River line © OpenStreetMap contributors. The City Watercourse, Tenter Water and Dodder Overflow are approximate routes, not surveyed lines. The City Watercourse as far as the Grand Canal follows the OpenStreetMap line, which was drawn from old Ordnance Survey and Taylor maps, except between Clogher Road and Rutland House, where it is redrawn from the 1876 and 1909 Ordnance Survey sheets; from the canal at Dolphin’s Barn up the Back of the Pipes it is traced from the 1909 Ordnance Survey sheets. The drain off the City Watercourse at Rutland Avenue is traced from the 1909 Ordnance Survey sheet. Around St Teresa’s Gardens the Abbey Stream, the Tenter Water and the Hangman’s Stream follow the 2013 watercourse map in Archaeology Plan’s 2019 report on the site; the Tenter Water then follows the OpenStreetMap line to Warrenmount. The rest of the City Watercourse, the Commons Water and the lower Abbey Stream follow the hand-drawn map of the <a href=\"sources.html#poddle-research\">Crumlin and Walkinstown History Group’s Poddle project</a>, which gives no source for its lines. The underground Poddle from Patrick Street to Wellington Quay, including the City Hall branch, is redrawn along today’s streets from written descriptions and a plan in McEntee and Corcoran, Ronan (1927) and Fitzgerald (1973); the route is theirs, but the exact line under each street is our best fit. Some mill sites are approximate too, and say so.</p>'
  '</details>'
  '<noscript><p>The map needs JavaScript. The river walk is also listed on the <a href="walk.html">river walk page</a>.</p></noscript></div>'
