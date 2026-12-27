@@ -80,11 +80,11 @@ def shell(slug, title, desc, body, active, image=None, article=False, noindex=Fa
             f'<link rel="icon" href="favicon.ico" sizes="32x32">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
             f'<link rel="apple-touch-icon" href="apple-touch-icon.png">\n')
     page = (f'<a class="skip" href="#main">Skip to content</a>\n'
-            f'<header class="top"><div class="wrap top-in"><a class="brand" href="index.html">The <span>Poddle</span></a>'
+            f'<header class="top"><div class="wrap top-in"><a class="brand" href="index.html">{BRAND}</a>'
             f'<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></button><nav id="site-nav" aria-label="Main">{nav}</nav>'
             f'<a class="search-link" href="search.html"{" aria-current=\"page\"" if active == "search.html" else ""}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span></a></div></header>\n'
             f'<main id="main">{body}</main>\n'
-            f'<footer class="foot"><div class="wrap foot-in"><p>The Poddle: a history of Dublin’s hidden river, from Tallaght to the Liffey.</p>'
+            f'<footer class="foot"><div class="wrap foot-in"><p>{TAGLINE}</p>'
             f'<p>Photographs and maps are credited where known. Third-party images are used for local-history purposes.</p>'
             f'<p class="social">Follow the river on ' + " and ".join(f'<a href="{u}" rel="noopener me">{n}</a>' for n, u in SOCIAL) + '.</p>'
             f'<p><a href="schools.html">For teachers</a> · <a href="privacy.html">Privacy</a></p></div></footer>\n'
@@ -704,6 +704,8 @@ write("shop.html", shell("shop", f"Workbooks and t-shirts · {SITE}", "Workbooks
 
 exec(open(os.path.join(OUT, "build_extra.py"), encoding="utf-8").read())
 exec(open(os.path.join(OUT, "build_walks.py"), encoding="utf-8").read())
+# Sister sections for other rivers (rivers/<river>/, built into /<river>/), Dec 2026.
+exec(open(os.path.join(OUT, "build_rivers.py"), encoding="utf-8").read())
 
 # 404 page, sitemap and robots.txt (after build_extra so its pages are listed)
 write("404.html", shell("404", f"Page not found · {SITE}", "This page could not be found.",
