@@ -50,7 +50,7 @@
                 var p2 = L.point(tip.x + bx * c35 + by * s35, tip.y - bx * s35 + by * c35);
                 var head = L.polyline([map.layerPointToLatLng(p1), ll, map.layerPointToLatLng(p2)], {
                   color: s.color, weight: s.stroke || 2.5, opacity: 1, lineCap: "round", lineJoin: "round",
-                  interactive: false, className: "flow-arrow"
+                  interactive: false, className: "flow-arrow", pane: s.pane || "overlayPane"
                 });
                 s.group.addLayer(head);
                 s.drawn.push(head);

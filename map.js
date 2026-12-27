@@ -16,17 +16,19 @@
   function wline(c, o, group) {
     var w = (o.weight || 3) * S.w;
     var band = (o.opacity || 1) < 0.7;
-    if (S.casing && !band) L.polyline(c, { color: S.casing, weight: w + S.cw, opacity: 0.95, lineCap: "round", lineJoin: "round", interactive: false }).addTo(group);
+    if (S.casing && !band) L.polyline(c, { pane: "water", color: S.casing, weight: w + S.cw, opacity: 0.95, lineCap: "round", lineJoin: "round", interactive: false }).addTo(group);
     if (false && !band) {
       L.polyline(c, { color: o.color, weight: w + 10, opacity: 0.16, lineCap: "round", lineJoin: "round", interactive: false }).addTo(group);
       L.polyline(c, { color: o.color, weight: w + 4, opacity: 0.3, lineCap: "round", lineJoin: "round", interactive: false }).addTo(group);
     }
-    return L.polyline(c, L.extend({}, o, { weight: w, lineJoin: "round" }));
+    return L.polyline(c, L.extend({ pane: "water" }, o, { weight: w, lineJoin: "round" }));
   }
 
   // zoomSnap lets the opening view fit the river closely instead of jumping out a whole zoom level.
   var map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([53.318, -6.31], 13);
   if (S.cls) map.getContainer().classList.add(S.cls);
+  // All the water lines (and their flow arrows) sit in one pane, so a slider can fade them over an old map.
+  map.createPane("water"); map.getPane("water").style.zIndex = 405;
   L.tileLayer(OSM, { maxZoom: 19, attribution: OSMATT }).addTo(map);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
@@ -57,7 +59,7 @@
     var lines = Array.isArray(ch.c[0][0]) ? ch.c : [ch.c];
     lines.forEach(function (c) {
       wline(c, L.extend({ lineCap: "round" }, style[ch.k], ch.k === "commons" ? { opacity: 0.6 } : {}), g).bindPopup("<div class=\"pop\"><p class=\"pk\">" +
-        (ch.k === "historic" ? "Historic course, no flow today" : (ch.approx ? "Approximate route" : "Channel")) + "</p><h3>" + esc(ch.n) + "</h3><p>" + esc(ch.note) +
+        (ch.k === "historic" ? "Historic course, no record of flows today" : (ch.approx ? "Approximate route" : "Channel")) + "</p><h3>" + esc(ch.n) + "</h3><p>" + esc(ch.note) +
         "</p><a href=\"" + ch.slug + ".html\">Read the history →</a></div>", { maxWidth: 260 }).addTo(g);
     });
   });
@@ -65,12 +67,12 @@
 
   // Arrowheads along every water line, pointing downstream.
   if (window.poddleFlow) {
-    var flow = [{ group: riverLayer, color: river, weight: 4 * S.w, lines: riverLines },
-                { group: riverLayer, color: red, weight: 3 * S.w, lines: riverWc }];
+    var flow = [{ group: riverLayer, pane: "water", color: river, weight: 4 * S.w, lines: riverLines },
+                { group: riverLayer, pane: "water", color: red, weight: 3 * S.w, lines: riverWc }];
     var tint = { abbey: "#2a7f9e", citywc: red, tenter: red, commons: "#9a6512", overflow: "#3b8f6a" };
     (DATA.channels || []).forEach(function (ch) {
       if (ch.k === "historic") return;
-      flow.push({ group: chGroup(ch.k),
+      flow.push({ group: chGroup(ch.k), pane: "water",
                   color: tint[ch.k], weight: style[ch.k].weight * S.w, lines: Array.isArray(ch.c[0][0]) ? ch.c : [ch.c] });
     });
     poddleFlow(map, flow);
@@ -208,7 +210,7 @@
       [groups.abbey, "Abbey Stream", k("k-abbey")],
       [groups.watercourse, "City Watercourse, Hangman’s Stream and Commons Water", k("k-water"), "Thick amber band: Commons Water.", k("k-commons")],
       [groups.overflow, "Dodder Overflow", k("k-overflow")],
-      [groups.historic, "Historic courses, no flow today", k("k-historic")]]],
+      [groups.historic, "Historic courses, no record of flows today", k("k-historic")]]],
     ["Places", [
       [stops, "River walk stops", k("k-stop", "1"), "Dashed " + k("k-meander") + " a side trip off the walk. " + k("k-pint", DATA.pint || "") + " stop " + (DATA.pintStop || 15) + ", Guinness."],
       [mills, "Mill sites", k("k-mill")],
@@ -247,7 +249,8 @@
         "<button type=\"button\" class=\"oc-today\" aria-pressed=\"true\">Today</button>" +
         "<select aria-label=\"Choose an old map\"><option value=\"\">Choose a map…</option>" +
         allOld.map(function (m, i) { return "<option value=\"" + i + "\">" + esc(m.name) + "</option>"; }).join("") + "</select></div>" +
-        "<label class=\"oc-fade\" hidden>Fade <input type=\"range\" min=\"10\" max=\"100\" value=\"85\" aria-label=\"Fade the old map\"></label>" +
+        "<label class=\"oc-fade\" hidden>Fade map <input type=\"range\" min=\"10\" max=\"100\" value=\"85\" aria-label=\"Fade the old map\"></label>" +
+        "<label class=\"oc-fade oc-lines\">Fade lines <input type=\"range\" min=\"0\" max=\"100\" value=\"100\" aria-label=\"Fade the river and drainage lines\"></label>" +
         "<a class=\"oc-src\" href=\"#map-notes\" hidden>About the old maps</a>";
       L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
       var fade = d.querySelector(".oc-fade"), src = d.querySelector(".oc-src"), sel = d.querySelector("select"), today = d.querySelector(".oc-today");
@@ -263,6 +266,9 @@
       fade.querySelector("input").addEventListener("input", function (e) {
         oldOpacity = e.target.value / 100;
         allOld.forEach(function (m) { m.layer.eachLayer(function (l) { l.setOpacity(oldOpacity); }); });
+      });
+      d.querySelector(".oc-lines input").addEventListener("input", function (e) {
+        map.getPane("water").style.opacity = e.target.value / 100;
       });
       src.addEventListener("click", function () { var n = document.getElementById("map-notes"); if (n) n.open = true; });
       return d;
