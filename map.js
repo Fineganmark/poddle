@@ -206,7 +206,7 @@
   function k(cls, inner) { return "<span class=\"k " + cls + "\">" + (inner || "") + "</span>"; }
   var PANEL = [
     ["Waterways", [
-      [riverLayer, "The Poddle", k("k-open"), "Solid where it runs open, dotted where it is underground. Arrows show the way it flows.", k("k-under")],
+      [riverLayer, DATA.riverName || "The Poddle", k("k-open"), "Solid where it runs open, dotted where it is underground. Arrows show the way it flows.", k("k-under")],
       [groups.abbey, "Abbey Stream", k("k-abbey")],
       [groups.watercourse, "City Watercourse, Hangman’s Stream and Commons Water", k("k-water"), "Thick amber band: Commons Water.", k("k-commons")],
       [groups.overflow, "Dodder Overflow", k("k-overflow")],
@@ -222,6 +222,9 @@
       [planning, "Planning files", k("k-plan"), "Grey: a file we have not read yet.", k("k-plan k-plan-grey")],
       [gauges, "River gauges (Dodder)", k("k-gauge")]]]
   ];
+  // A river section with fewer layers (the Camac draft) leaves out rows with nothing in them.
+  if (DATA.trimPanel) PANEL = PANEL.map(function (grp) { return [grp[0], grp[1].filter(function (row) { return row[0] === riverLayer || (row[0].getLayers && row[0].getLayers().length); })]; })
+                                   .filter(function (grp) { return grp[1].length; });
   var panel = document.getElementById("layers"), boxes = [];
   if (panel) {
     var h = "";

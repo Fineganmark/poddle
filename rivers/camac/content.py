@@ -30,16 +30,16 @@ HOME = f'''<div class="wrap page narrow"><header class="page-head"><p class="kic
 </div>'''
 
 # Map: the same map code as the Poddle map (map.js), with only the river line for now.
-# river.json: OpenStreetMap ways named "Camac" (fetched 27 Dec 2026), joined source to mouth and
-# simplified to about 4 m; t=1 where OSM marks it as a tunnel or culvert of 60 m or more.
+# river.json: OpenStreetMap ways named "Camac" (fetched 27 Dec 2026), plus the unnamed stream that links the
+# Mount Seskin headwater to them near Brittas, joined source to mouth and simplified to about 4 m; t=1 where OSM marks it as a tunnel or culvert of 60 m or more.
 RIVER_LINE = json.load(open(os.path.join(RIVER_DIR, "river.json"), encoding="utf-8"))
-MAPDATA = json.dumps(dict(river=RIVER_LINE, stops=[], mills=[], works=[], gauges=[]), ensure_ascii=False)
+MAPDATA = json.dumps(dict(river=RIVER_LINE, riverName="The Camac", trimPanel=True, stops=[], mills=[], works=[], gauges=[]), ensure_ascii=False)
 MAP = ('<div class="wrap page"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>The Camac on today’s map</h1>'
  '<p class="dek">The river from the hills above Saggart to the Liffey at Heuston. Solid where it runs open, dotted where it goes underground.</p></header>'
  '<div class="map-shell"><div id="map" role="region" aria-label="Map of the River Camac"></div>'
  '<div id="layers" class="map-panel" aria-label="Choose what to show on the map"></div></div>'
  '<details class="map-notes note" id="map-notes"><summary>How the line was drawn</summary>'
- '<p>River line © OpenStreetMap contributors. In OpenStreetMap the named river starts near Brittas; the stream above it towards Mount Seskin is not yet joined on, so the source end is incomplete. Short culverts under roads are drawn as open river.</p>'
+ '<p>River line © OpenStreetMap contributors. From its source on Mount Seskin the line follows the stream that OpenStreetMap names Camac, then an unnamed stretch past the ponds near Brittas where the named river begins. Short culverts under roads are drawn as open river.</p>'
  '</details>'
  '<noscript><p>The map needs JavaScript.</p></noscript></div>'
  '<link rel="stylesheet" href="vendor/leaflet.css">'
