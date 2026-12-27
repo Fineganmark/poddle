@@ -177,14 +177,13 @@
       .addTo(gauges);
   });
 
-  // Old Ordnance Survey maps: one year at a time, under the river lines.
+  // Old maps: our Ordnance Survey maps (image overlays) and Dublin Historic Maps (tiles), in one list by year.
   map.createPane("oldmap"); map.getPane("oldmap").style.zIndex = 350;
   var oldOpacity = 0.85, oldMaps = (DATA.oldmaps || []).map(function (m) {
     var g = L.layerGroup();
     m.img.forEach(function (im) { L.imageOverlay(im[0], im[1], { pane: "oldmap", opacity: oldOpacity, attribution: m.short, interactive: false }).addTo(g); });
-    return { name: m.name, layer: g };
+    return { name: m.title || m.name, layer: g };
   });
-  // More old maps, as tiles from Dublin Historic Maps: chosen from a list under the year buttons.
   var moreMaps = (DATA.dhmaps || []).map(function (m) {
     var g = L.layerGroup();
     m.tiles.forEach(function (t) {
@@ -193,7 +192,8 @@
     });
     return { name: m.name, layer: g };
   });
-  var allOld = oldMaps.concat(moreMaps);
+  function yr(m) { var y = /\d{4}/.exec(m.name); return y ? +y[0] : 9999; }
+  var allOld = oldMaps.concat(moreMaps).sort(function (a, b) { return yr(a) - yr(b); });
   if (OPTS.planning) planning.addTo(map);
 
   // One panel beside the map that is both the key and the switches, in three groups, plus the old-map chooser.
@@ -235,30 +235,27 @@
     }); });
     map.on("layeradd layerremove", function () { boxes.forEach(function (b) { b[0].checked = map.hasLayer(b[1]); }); });
   }
-  // Old maps: year buttons on the map itself, with a fade slider once a year is chosen.
+  // Old maps: one "Choose a map" list on the map itself, a Today button to clear it, and a fade slider once a map is chosen.
   if (allOld.length) {
     var OldCtl = L.Control.extend({ options: { position: "topright" }, onAdd: function () {
       var d = L.DomUtil.create("div", "oldmap-ctl");
-      d.innerHTML = "<p class=\"oc-h\">Old maps</p><div class=\"oc-years\" role=\"group\" aria-label=\"Show an old map\">" +
-        "<button type=\"button\" data-i=\"\" aria-pressed=\"true\">Today</button>" +
-        oldMaps.map(function (m, i) { return "<button type=\"button\" data-i=\"" + i + "\" aria-pressed=\"false\">" + m.name + "</button>"; }).join("") +
-        "</div>" + (moreMaps.length ? "<label class=\"oc-more\"><span>More old maps</span><select aria-label=\"Show another old map\"><option value=\"\">Choose a map…</option>" +
-        moreMaps.map(function (m, i) { return "<option value=\"" + (oldMaps.length + i) + "\">" + esc(m.name) + "</option>"; }).join("") + "</select></label>" : "") +
+      d.innerHTML = "<p class=\"oc-h\">Old maps</p><div class=\"oc-row\">" +
+        "<button type=\"button\" class=\"oc-today\" aria-pressed=\"true\">Today</button>" +
+        "<select aria-label=\"Choose an old map\"><option value=\"\">Choose a map…</option>" +
+        allOld.map(function (m, i) { return "<option value=\"" + i + "\">" + esc(m.name) + "</option>"; }).join("") + "</select></div>" +
         "<label class=\"oc-fade\" hidden>Fade <input type=\"range\" min=\"10\" max=\"100\" value=\"85\" aria-label=\"Fade the old map\"></label>" +
         "<a class=\"oc-src\" href=\"#map-notes\" hidden>About the old maps</a>";
       L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-      var fade = d.querySelector(".oc-fade"), src = d.querySelector(".oc-src"), sel = d.querySelector(".oc-more select");
-      function show(i, bt) {
+      var fade = d.querySelector(".oc-fade"), src = d.querySelector(".oc-src"), sel = d.querySelector("select"), today = d.querySelector(".oc-today");
+      function show(i) {
         allOld.forEach(function (m) { if (map.hasLayer(m.layer)) map.removeLayer(m.layer); });
         if (i !== "") allOld[+i].layer.addTo(map);
-        Array.prototype.forEach.call(d.querySelectorAll("button"), function (o) { o.setAttribute("aria-pressed", o === bt ? "true" : "false"); });
-        if (sel && bt) sel.value = "";
+        sel.value = i;
+        today.setAttribute("aria-pressed", i === "" ? "true" : "false");
         fade.hidden = src.hidden = i === "";
       }
-      Array.prototype.forEach.call(d.querySelectorAll("button"), function (bt) {
-        bt.addEventListener("click", function () { show(bt.dataset.i, bt); });
-      });
-      if (sel) sel.addEventListener("change", function () { show(sel.value, sel.value === "" ? d.querySelector("button[data-i='']") : null); });
+      today.addEventListener("click", function () { show(""); });
+      sel.addEventListener("change", function () { show(sel.value); });
       fade.querySelector("input").addEventListener("input", function (e) {
         oldOpacity = e.target.value / 100;
         allOld.forEach(function (m) { m.layer.eachLayer(function (l) { l.setOpacity(oldOpacity); }); });
