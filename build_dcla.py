@@ -84,8 +84,8 @@ DCLA_IMAGES = {
     f"Ordnance Survey large-scale city plan, 1909, {_RED}.",
     f"{_SOUTH} Wellington Quay, mouth of the Poddle")),
   ("dcla-1876-wellington-quay", _dcla(
-    "The Liffey from Wellington Quay to Temple Bar in 1876, with lines drawn in by hand by the Waterworks Department.",
-    f"Ordnance Survey city sheet, surveyed 1876, annotated by the Dublin Corporation Waterworks Department.",
+    "The Liffey from Wellington Quay to Temple Bar about 1887, with lines drawn in by hand by the Waterworks Department.",
+    f"Ordnance Survey city sheet, revised 1886–87, annotated by the Dublin Corporation Waterworks Department.",
     f"{_SOUTH} Wellington Quay and the Liffey"))],
 }
 
