@@ -200,6 +200,7 @@ html { scroll-behavior: smooth; }
 .k-open { width: 26px; height: 0; border-top: 4px solid var(--river); }
 .k-under { width: 26px; height: 0; border-top: 4px dotted var(--river); }
 .k-abbey { width: 26px; height: 0; border-top: 3px dashed #2a7f9e; }
+.k-historic { width: 26px; height: 0; border-top: 3px dotted #7a7a7a; }
 .k-overflow { width: 26px; height: 0; border-top: 4px dashed #3b8f6a; }
 .k-water { width: 26px; height: 0; border-top: 3px dashed var(--antiquity); }
 .k-commons { width: 26px; height: 0; border-top: 8px solid rgba(201,138,27,.5); }

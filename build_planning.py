@@ -145,6 +145,48 @@ WM_SECTIONS = [
    "A dig in 2007 for the new convent building, in the south-west corner of the grounds (licence 06E1129), found old fields or gardens, and noted that the land had once sloped naturally down to the banks of the Poddle."]),
 ]
 
+SW_CR = "Dublin City Council planning ref 3826/22, Sweeney’s Terrace (An Bord Pleanála case ABP-314978-22)"
+SWEENEY_SECTIONS = [
+ ("Sweeney’s Terrace: the river at the back of the lane", [
+   "Sweeney’s Terrace is a short lane off Clarence Mangan Road, just west of the Mill Street student homes. In 2022 an application was made for 25 apartments on the old yards at the end of the lane, keeping and extending No. 4, with a new public open space of 360 square metres along the River Poddle and a path from Sweeney’s Terrace to the river and the new homes to the east. Dublin City Council granted permission in October 2022, and An Bord Pleanála granted it on appeal (case ABP-314978-22) in January 2024. Building work was under way in December 2026.",
+   "The first plans would have culverted an exposed 2 m length of the river. The council’s Drainage Division asked the applicants to look again, in line with the development plan’s policy of opening up culverted rivers where safe, and to show how the scheme would make a green strip along the river. The revised plans of September 2022 do the opposite of the first idea: they open up a longer stretch of the culverted river, repair its walls and add gabion walls, and the public space runs beside it."]),
+ ("The culvert from Clarence Mangan Road", [
+   "The revised flood risk assessment reproduces the Irish Water drainage records for the area. They show the Poddle culvert coming from the west-south-west to a manhole on Clarence Mangan Road, then running east as a 1,200 mm concrete culvert along the southern edge of the site, on the Warrenmount school side, to the open stretch at the end of the lane. This is the line that the old Tenter Water took to the Double Mills, and it is the route the river follows to Mill Street today.",
+   "The drainage drawing shows the river works: the stretch to be opened, the walls to be repaired, and the new gabions, with the site’s own drains kept apart from the river.",
+   gal(("sweeneys-iw-records", "Irish Water drainage records around Sweeney’s Terrace, with the Poddle culvert coming along Clarence Mangan Road and east along the south of the site. Figure 9 of the revised flood risk assessment, September 2022, " + SW_CR + "."),
+       ("sweeneys-c0012-river-works", "Drainage and River Poddle remedial works, revised plan: the stretch of the river to be opened up, wall repairs and gabions. Drawing C0012, CS Consulting Group, September 2022, " + SW_CR + "."))]),
+]
+
+MS_CR = "Barrett Mahony Consulting Engineers, Dublin City Council planning ref 3475/14 (An Bord Pleanála case PL29S.244805)"
+MILL_SECTIONS = [
+ ("New Mill: student homes on the Double Mills", [
+   "The student homes on Mill Street, now called New Mill, stand on the lands between Mill Street, Sweeney’s Terrace and Clarence Mangan Road, Warrenmount Lane and the Warrenmount convent, with the old house at 10 Mill Street kept for a restaurant. The application by the Creedon Group and Global Student Accommodation (Dublin City Council planning ref 3475/14) was granted by the council in April 2015 and by An Bord Pleanála on appeal (PL29S.244805) in September 2015.",
+   "This is the site of the Double Mills of St Thomas’s Abbey, with the mill pond (DU018-020398) on the west side and the mill (DU018-020092) to the east. The engineers, Barrett Mahony, drew the river and its culverts in more detail than almost any other file on the Poddle."]),
+ ("The river and the overflow", [
+   "The Poddle arrives at the south-west corner of the site in an open channel, about 20 m of it between the convent wall and an embankment, and then goes into a 1.5 m concrete pipe that runs east along the convent side.",
+   "The inspector’s report tells the story of the overflow: the river flooded onto the site in 1998 because of a blockage in its culvert, and “since then an overflow culvert through the site was constructed and no further flooding has occurred”. That overflow is a 1,200 mm pipe from a manhole beside the river, running north and then east, and at its far end it drops into the old mill race: a brick culvert 2.27 m wide and 1.5 m high, a red-brick arch on limestone walls, running east-north-east under the courtyard to Warrenmount Lane. This is the tail race of the Double Mills, put to work again as a flood relief channel.",
+   "The 2014 scheme replaced the first part of the overflow with a new box culvert, 1.5 m wide by 0.9 m deep, which starts at a new head wall in the open channel, curves round one of the new blocks and joins the old pipe and then the mill race, which is kept. A water rill and paving mark its line on the surface. The council asked for camera surveys of the culverts before and after the work.",
+   gal(("millst-dwg115-overflow-culverts", "Existing and proposed overflow culverts: the Poddle in its 1.5 m pipe, the 1,200 mm overflow, the new box culvert and the old mill race brick culvert, with levels. Drawing 115, " + MS_CR + "."),
+       ("millst-dwg109-culvert-sections", "Sections through the Poddle culvert, the open channel and the new head wall. Drawing 109, " + MS_CR + "."),
+       ("millst-dwg116-long-sections", "Long sections through the existing and proposed overflow culverts. Drawing 116, " + MS_CR + "."))]),
+ ("What the archaeologists found", [
+   "Claire Walsh of Archaeological Projects wrote the archaeology report in September 2014, after test digging between 2003 and 2005. The maps trace the Double Mills from the Down Survey of 1655, with two wheels, through de Gomme’s “Red Mills” of 1673, Brooking, Rocque and the Ordnance Survey. The mill pond stayed open until about 1973, when it was filled with rubble.",
+   "Under about a metre of fill the trenches found 19th-century mill floors, the mill race wall, a wheel pit with an iron bevel gear, and the 18th-century culvert walls of limestone with a hand-made red-brick arch. A large worked oak beam in the culvert was dated by its tree rings to the late 12th or early 13th century, the time of the abbey’s first mills. A horizontal mill stone dug up during the building work was reported to the National Monuments Service and now stands in the landscaping.",
+   gal(("millst-fig12-1866-overlay", "The new buildings drawn over the 1866 Ordnance Survey map, with the new overflow joining the old mill race brick culvert. Figure 12, archaeological assessment by Claire Walsh, Archaeological Projects, September 2014, Dublin City Council planning ref 3475/14."))]),
+]
+
+BP_CR = "Dublin City Council planning ref 2182/16, Mill Street and Blackpitts"
+BLACKPITTS16_SECTIONS = [
+ ("Mill Street and Blackpitts: where the mill race meets the river", [
+   "The block at the corner of Mill Street and Blackpitts, east of Warrenmount Lane, was given permission in June 2016 for 303 student bedspaces (Dublin City Council planning ref 2182/16, for BAM Property), beside the hotel already permitted on the northern part of the site. The engineers were Donnachadh O’Brien & Associates, and JBA Consulting wrote the flood risk assessment.",
+   "The drawings answer a question the Mill Street file leaves open: where the old mill race goes after Warrenmount Lane. The surveyed culvert comes in from the west under the lane and runs about 85 m east to a manhole at the Mill Street and Blackpitts corner. About 35 m in, a second culvert comes up from the south, from the convent side, and joins it. So the mill race and overflow from the Mill Street site meet the Poddle’s own culvert inside this block, and the combined river leaves at the corner, heading for New Row South and the open channel at Blackpitts.",
+   "The scheme moved the river into a new reinforced concrete box culvert, 1.6 m wide and 1 m high, under a new street between the hotel and the student block, with a two-storey passage over the river. The old archway to the Craftworks building was kept and the new culvert passes under it.",
+   gal(("blackpitts-jba-route", "The existing route of the Poddle through both the Mill Street and the Blackpitts sites. Figure 2-4, flood risk assessment by JBA Consulting, 2016, " + BP_CR + "."),
+       ("blackpitts-c004-drainage", "Surface water drainage layout, with the incoming culvert from Warrenmount Lane, the new box culvert and the manhole at the Mill Street and Blackpitts corner. Drawing C-004, Donnachadh O’Brien & Associates, 2016, " + BP_CR + "."))]),
+ ("Floods in a hollow", [
+   "JBA’s report explains why this corner matters for floods. The block sits in a local hollow: Mill Street dips to about 11.3 m, Blackpitts to 10.7 m, while New Row South rises to 12.25 m. In a 1 in 100 year flood the culvert outside St Teresa’s Church on Donore Avenue can overflow, and the water would run down towards Blackpitts. The design adds a catchpit at the north-west corner of the site to catch it. The report also shows the areas flooded on 11 June 1963."]),
+]
+
 # One page per application, in order from source to sea. pid: the entry's id in PLANNING (build_extra.py).
 PLAN_PAGES = [
  dict(slug="planning-flood-scheme", pid="plan-abp-306725-20", ref="ABP-306725-20", name="The River Poddle Flood Alleviation Scheme", when="Lodged 2020, approved 2023",
@@ -184,12 +226,21 @@ PLAN_PAGES = [
       teaser="A new classroom at Warrenmount, where the council’s archaeologist traces the Poddle along the school’s northern boundary, beside the millpond of the Double Mills.",
       sections=WM_SECTIONS,
       links=[("Blackpitts on the river walk", "blackpitts.html"), ("Excavations.ie: Presentation School, Warrenmount (2023)", "https://excavations.ie/report/2023/Dublin/0033511/"), ("Excavations.ie: Warrenmount Convent (2007)", "https://excavations.ie/?p=27530")]),
+ dict(slug="planning-sweeneys-terrace", pid="plan-3826-22", ref="3826/22", name="Sweeney’s Terrace", when="Granted on appeal 2024",
+      teaser="Apartments at the end of Sweeney’s Terrace, with the Irish Water records of the culvert from Clarence Mangan Road and a plan to open up more of the river.",
+      sections=SWEENEY_SECTIONS, links=[("An Bord Pleanála case ABP-314978-22", "https://www.pleanala.ie/en-ie/case/314978"), ("New Mill, Mill Street (3475/14)", "planning-mill-street.html")]),
+ dict(slug="planning-mill-street", pid="plan-3475-14", ref="3475/14", name="New Mill, Mill Street", when="Granted on appeal 2015",
+      teaser="Student homes on the Double Mills: the open river in the corner, the overflow built after the 1998 flood, the old mill race brick culvert, and a 12th-century oak beam.",
+      sections=MILL_SECTIONS, links=[("Mill Street and Blackpitts (2182/16)", "planning-mill-street-blackpitts.html"), ("Warrenmount school (4802/22)", "planning-warrenmount-school.html"), ("Blackpitts on the river walk", "blackpitts.html")]),
+ dict(slug="planning-mill-street-blackpitts", pid="plan-2182-16", ref="2182/16", name="Mill Street and Blackpitts", when="Granted 2016",
+      teaser="Student homes at the Blackpitts corner, where the drawings show the old mill race from Mill Street meeting the Poddle’s culvert, and a new box culvert under a new street.",
+      sections=BLACKPITTS16_SECTIONS, links=[("New Mill, Mill Street (3475/14)", "planning-mill-street.html"), ("Tenters, Blackpitts (2768/09)", "planning-tenters-blackpitts.html"), ("Blackpitts on the river walk", "blackpitts.html")]),
  dict(slug="planning-tenters-blackpitts", pid="plan-2768-09", ref="2768/09", name="Tenters, Blackpitts", when="Lodged 2009",
       teaser="Engineering drawings of the culverts about two metres below the street at Blackpitts, and the box that would reroute them.",
-      secs=["Blackpitts: the culvert on the drawings"], links=[("Blackpitts on the river walk", "blackpitts.html")]),
+      secs=["Blackpitts: the culvert on the drawings"], links=[("Mill Street and Blackpitts (2182/16): the same culvert survey, lodged again in 2016", "planning-mill-street-blackpitts.html"), ("Blackpitts on the river walk", "blackpitts.html")]),
  dict(slug="planning-new-row-south", pid="plan-4423-19", ref="4423/19", name="27–29 New Row South", when="Lodged 2019",
       teaser="A hotel and shared-living scheme above the culvert and a culverted mill race, with Dutch Billy houses found below the slab.",
-      secs=["New Row South: the culvert and the mill race"], links=[]),
+      secs=["New Row South: the culvert and the mill race"], links=[("Mill Street and Blackpitts (2182/16)", "planning-mill-street-blackpitts.html")]),
  dict(slug="planning-ship-street", pid="plan-4223-18", ref="4223/18", name="Ship Street Great", when="Lodged 2018",
       teaser="The Poddle’s line through the city past the Castle, a council drainage record map, and a list of floods back to 1905.",
       secs=["Ship Street and the Castle: the line through the city", "Floods back to 1905"], links=[("Ship Street Little on the river walk", "ship-street-little.html")]),
