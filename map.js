@@ -43,23 +43,25 @@
   });
   riverLayer.addTo(map);
 
-  // Channels: Abbey Stream, City Watercourse, Tenter Water, Commons Water, Dodder Overflow
+  // Channels: Abbey Stream, City Watercourse, Commons Water, Dodder Overflow, historic courses
   var style = { abbey: { color: "#2a7f9e", weight: 3, dashArray: "6 5", opacity: 0.95 },
                 citywc: { color: red, weight: 3, dashArray: "8 6", opacity: 0.95 },
                 tenter: { color: red, weight: 3, dashArray: "3 6", opacity: 0.95 },
                 commons: { color: "#c98a1b", weight: 9, opacity: 0.45 },
-                overflow: { color: "#3b8f6a", weight: 4, dashArray: "10 5", opacity: 0.95 } };
-  var groups = { abbey: L.layerGroup(), watercourse: L.layerGroup(), overflow: L.layerGroup() };
+                overflow: { color: "#3b8f6a", weight: 4, dashArray: "10 5", opacity: 0.95 },
+                historic: { color: "#7a7a7a", weight: 3, dashArray: "1 6", opacity: 0.85 } };
+  var groups = { abbey: L.layerGroup(), watercourse: L.layerGroup(), overflow: L.layerGroup(), historic: L.layerGroup() };
+  function chGroup(k) { return k === "abbey" ? groups.abbey : (k === "overflow" ? groups.overflow : (k === "historic" ? groups.historic : groups.watercourse)); }
   (DATA.channels || []).forEach(function (ch) {
-    var g = ch.k === "abbey" ? groups.abbey : (ch.k === "overflow" ? groups.overflow : groups.watercourse);
+    var g = chGroup(ch.k);
     var lines = Array.isArray(ch.c[0][0]) ? ch.c : [ch.c];
     lines.forEach(function (c) {
       wline(c, L.extend({ lineCap: "round" }, style[ch.k], ch.k === "commons" ? { opacity: 0.6 } : {}), g).bindPopup("<div class=\"pop\"><p class=\"pk\">" +
-        (ch.approx ? "Approximate route" : "Channel") + "</p><h3>" + esc(ch.n) + "</h3><p>" + esc(ch.note) +
+        (ch.k === "historic" ? "Historic course, no flow today" : (ch.approx ? "Approximate route" : "Channel")) + "</p><h3>" + esc(ch.n) + "</h3><p>" + esc(ch.note) +
         "</p><a href=\"" + ch.slug + ".html\">Read the history →</a></div>", { maxWidth: 260 }).addTo(g);
     });
   });
-  groups.abbey.addTo(map); groups.watercourse.addTo(map); groups.overflow.addTo(map);
+  groups.abbey.addTo(map); groups.watercourse.addTo(map); groups.overflow.addTo(map); groups.historic.addTo(map);
 
   // Arrowheads along every water line, pointing downstream.
   if (window.poddleFlow) {
@@ -67,7 +69,8 @@
                 { group: riverLayer, color: red, weight: 3 * S.w, lines: riverWc }];
     var tint = { abbey: "#2a7f9e", citywc: red, tenter: red, commons: "#9a6512", overflow: "#3b8f6a" };
     (DATA.channels || []).forEach(function (ch) {
-      flow.push({ group: ch.k === "abbey" ? groups.abbey : (ch.k === "overflow" ? groups.overflow : groups.watercourse),
+      if (ch.k === "historic") return;
+      flow.push({ group: chGroup(ch.k),
                   color: tint[ch.k], weight: style[ch.k].weight * S.w, lines: Array.isArray(ch.c[0][0]) ? ch.c : [ch.c] });
     });
     poddleFlow(map, flow);
@@ -203,8 +206,9 @@
     ["Waterways", [
       [riverLayer, "The Poddle", k("k-open"), "Solid where it runs open, dotted where it is underground. Arrows show the way it flows.", k("k-under")],
       [groups.abbey, "Abbey Stream", k("k-abbey")],
-      [groups.watercourse, "City Watercourse, Tenter and Commons Waters", k("k-water"), "Thick amber band: Commons Water.", k("k-commons")],
-      [groups.overflow, "Dodder Overflow", k("k-overflow")]]],
+      [groups.watercourse, "City Watercourse, Hangman’s Stream and Commons Water", k("k-water"), "Thick amber band: Commons Water.", k("k-commons")],
+      [groups.overflow, "Dodder Overflow", k("k-overflow")],
+      [groups.historic, "Historic courses, no flow today", k("k-historic")]]],
     ["Places", [
       [stops, "River walk stops", k("k-stop", "1"), "Dashed " + k("k-meander") + " a side trip off the walk. " + k("k-pint", DATA.pint || "") + " stop " + (DATA.pintStop || 15) + ", Guinness."],
       [mills, "Mill sites", k("k-mill")],
