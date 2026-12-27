@@ -25,6 +25,10 @@ jobs:
           python-version: "3.12"
       - name: Build pages
         run: STATIC=1 python build.py
+      - name: Watermark pictures (repository copies stay clean)
+        run: |
+          pip install --quiet Pillow
+          python scripts/watermark.py
       - name: Fetch latest river levels
         run: python scripts/fetch_levels.py data/levels.json || true
       - uses: actions/configure-pages@v5
