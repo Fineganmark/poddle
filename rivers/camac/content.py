@@ -21,6 +21,7 @@ PLANNED_STOPS = [
 _stops = "".join(f"<li><strong>{esc(n)}</strong>{(' ' + esc(t)) if t else ''}</li>" for n, t in PLANNED_STOPS)
 HOME = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>The River Camac</h1>
 <p class="dek">The Camac rises on Mount Seskin near Brittas and flows through Saggart, Clondalkin, Inchicore and Kilmainham to the Liffey beside Heuston Station.</p></header>
+<p><a href="map.html">See the river on the map</a>.</p>
 <p>This section is being built. It is hidden from search engines and not linked from the rest of the site.</p>
 <h2>Planned river walk</h2>
 <ol>{_stops}</ol>
@@ -28,6 +29,25 @@ HOME = f'''<div class="wrap page narrow"><header class="page-head"><p class="kic
 <p><a href="../index.html">Back to the River Poddle</a></p>
 </div>'''
 
+# Map: the same map code as the Poddle map (map.js), with only the river line for now.
+# river.json: OpenStreetMap ways named "Camac" (fetched 27 Dec 2026), joined source to mouth and
+# simplified to about 4 m; t=1 where OSM marks it as a tunnel or culvert of 60 m or more.
+RIVER_LINE = json.load(open(os.path.join(RIVER_DIR, "river.json"), encoding="utf-8"))
+MAPDATA = json.dumps(dict(river=RIVER_LINE, stops=[], mills=[], works=[], gauges=[]), ensure_ascii=False)
+MAP = ('<div class="wrap page"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>The Camac on today’s map</h1>'
+ '<p class="dek">The river from the hills above Saggart to the Liffey at Heuston. Solid where it runs open, dotted where it goes underground.</p></header>'
+ '<div class="map-shell"><div id="map" role="region" aria-label="Map of the River Camac"></div>'
+ '<div id="layers" class="map-panel" aria-label="Choose what to show on the map"></div></div>'
+ '<details class="map-notes note" id="map-notes"><summary>How the line was drawn</summary>'
+ '<p>River line © OpenStreetMap contributors. In OpenStreetMap the named river starts near Brittas; the stream above it towards Mount Seskin is not yet joined on, so the source end is incomplete. Short culverts under roads are drawn as open river.</p>'
+ '</details>'
+ '<noscript><p>The map needs JavaScript.</p></noscript></div>'
+ '<link rel="stylesheet" href="vendor/leaflet.css">'
+ '<script src="vendor/leaflet.js"></script>'
+ '<script>const DATA = ' + MAPDATA + ';</script>'
+ '<script src="mapsafe.js?v=' + ASSET_V + '"></script><script src="flow.js?v=' + ASSET_V + '"></script><script src="map.js?v=' + ASSET_V + '"></script>')
+
 PAGES = [
  ("index", "The River Camac, Dublin (draft)", "Draft of a poddle.ie section on the River Camac, from Mount Seskin to the Liffey at Heuston.", HOME),
+ ("map", "Map of the River Camac (draft)", "Draft map of the River Camac, from the hills above Saggart to the Liffey at Heuston.", MAP),
 ]

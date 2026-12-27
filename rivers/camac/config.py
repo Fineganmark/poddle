@@ -4,6 +4,6 @@ HIDDEN = True   # Mark, 27 Dec 2026: keep the Camac hidden until it is ready (no
 SITE = "The River Camac, Dublin"   # title suffix
 OG_DEFAULT = "img/og-poddle.jpg"   # TODO: a Camac social card
 # Main menu: the river's own pages, then the shared pages at the top level.
-NAV = [("index.html", "Camac home"), ("shop.html", "Shop"), ("about.html", "About &amp; News"), ("../index.html", "The Poddle")]
+NAV = [("index.html", "Camac home"), ("map.html", "Map"), ("shop.html", "Shop"), ("about.html", "About &amp; News"), ("../index.html", "The Poddle")]
 BRAND = 'The <span>Camac</span>'
 TAGLINE = 'The Camac: a history of a Dublin river, from Mount Seskin to the Liffey. A sister section of poddle.ie.'
