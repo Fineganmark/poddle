@@ -85,7 +85,7 @@
     var img = s.img ? "<img src=\"" + (s.src || "img/" + s.img + ".jpg") + "\" alt=\"\" loading=\"lazy\">" : "";
     L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true })
       .bindPopup("<div class=\"pop\">" + img + "<p class=\"pk\">Stop " + s.n + " · " + esc(s.place) + "</p><h3>" + esc(s.name) +
-        "</h3><p>" + esc(s.teaser) + "</p><a href=\"" + s.slug + ".html\">Read the history →</a></div>", { maxWidth: 260 })
+        "</h3><p>" + esc(s.teaser) + "</p>" + (s.slug ? "<a href=\"" + s.slug + ".html\">Read the history →</a>" : "") + "</div>", { maxWidth: 260 })
       .addTo(stops);
   });
   // Meanders: short detours off the main walk, shown in the same layer as the stops
@@ -212,7 +212,7 @@
       [groups.overflow, "Dodder Overflow", k("k-overflow")],
       [groups.historic, "Historic courses, no record of flows today", k("k-historic")]]],
     ["Places", [
-      [stops, "River walk stops", k("k-stop", "1"), "Dashed " + k("k-meander") + " a side trip off the walk. " + k("k-pint", DATA.pint || "") + " stop " + (DATA.pintStop || 15) + ", Guinness."],
+      [stops, "River walk stops", k("k-stop", "1"), DATA.pint ? "Dashed " + k("k-meander") + " a side trip off the walk. " + k("k-pint", DATA.pint) + " stop " + (DATA.pintStop || 15) + ", Guinness." : ""],
       [mills, "Mill sites", k("k-mill")],
       [crossings, "Canal crossings", k("k-cross")],
       [photos, "Photos taken here", k("k-photo")]]],
@@ -280,7 +280,7 @@
   }
 
   var all = L.featureGroup(stops.getLayers().filter(function (l) { return !/Meander/.test(l.options.title || ""); }));
-  if (!all.getLayers().length) all = L.featureGroup(riverLayer.getLayers());   // a river with no walk stops yet (Camac draft)
+  if (!all.getLayers().length || DATA.fitRiver) all = L.featureGroup(riverLayer.getLayers());   // frame the whole river line (Camac draft)
   if (OPTS.planning) all = L.latLngBounds((function flat(a) { return typeof a[0] === "number" ? [a] : [].concat.apply([], a.map(flat)); })(readPlans));
   function home() { if (OPTS.planning) return map.fitBounds(all, { paddingTopLeft: [30, 90], paddingBottomRight: [30, 30] });
     map.fitBounds(all.getBounds(), { padding: map.getSize().x < 500 ? [10, 10] : [28, 28] }); }
