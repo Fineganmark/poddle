@@ -87,7 +87,7 @@ def shell(slug, title, desc, body, active, image=None, article=False, noindex=Fa
             f'<footer class="foot"><div class="wrap foot-in"><p>{TAGLINE}</p>'
             f'<p>Photographs and maps are credited where known. Third-party images are used for local-history purposes.</p>'
             f'<p class="social">Follow the river on ' + " and ".join(f'<a href="{u}" rel="noopener me">{n}</a>' for n, u in SOCIAL) + '.</p>'
-            f'<p><a href="schools.html">For teachers</a> · <a href="privacy.html">Privacy</a></p></div></footer>\n'
+            f'<p><a href="privacy.html">Privacy</a></p></div></footer>\n'
             f'<script src="nav.js?v={ASSET_V}" defer></script>\n'
             f'<script src="lightbox.js?v={ASSET_V}" defer></script>\n'
             + (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if GOATCOUNTER else ''))
@@ -298,15 +298,11 @@ def stop_li(i, s):
     return li
 
 
-# Short school walks (pages written by build_walks.py); cards shown on the walk and teachers' pages.
+# Short school walks (pages written by build_walks.py); their workbooks are free on the Resources page (Dec 2026).
 SCHOOL_WALK_CARDS = [
  ("walk-tymon", "Tymon Park", "About 1.6 km · 1 to 1½ hours", "The lake, the flood gate and the wetland, on park paths away from traffic."),
  ("walk-kimmage-harolds-cross", "Kimmage to Harold’s Cross", "About 3 km · 2 to 2½ hours", "The old mill road, the Stone Boat and Mount Argus, to where the river dives under the Grand Canal."),
 ]
-def walk_cards():
-    return '<div class="walk-cards">' + "".join(
-        f'<a class="walk-card" href="{h}.html"><em>School walk</em><strong>{esc(t)}</strong><span>{esc(m)}</span><span>{esc(d)}</span></a>'
-        for h, t, m, d in SCHOOL_WALK_CARDS) + '</div>'
 walk = "\n".join(stop_li(i, s) for i, s in enumerate(STOPS))
 QUOTES_HTML = "\n".join(f'<figure class="q{" on" if i == 0 else ""}"><blockquote>“{esc(t)}”</blockquote><figcaption>{esc(a)}</figcaption></figure>' for i, (t, a) in enumerate(QUOTES))
 HERO = os.environ.get("HERO", "water")
@@ -326,7 +322,7 @@ home = f'''{PHOTO_BAND if HERO == "photo" else ""}
   <h1>The river that named Dublin</h1>'''}
   <p class="lede">The Poddle is the most important watercourse in Dublin city, it provided its water, its defensive moat and powered its mills. It gave the city its name.</p>
   <p class="lede">Poddle.ie traces the course of its history from source to sea, as it defined the Dublin we know today.</p>
-  <p class="cta home-cta"><a class="btn" href="walk.html">Walk the river</a><a class="btn" href="history.html">Read the history</a><a class="btn" href="map.html">Open the map</a><a class="btn" href="shop.html">Resources</a></p>
+  <p class="cta home-cta"><a class="btn" href="walk.html">Walk the river</a><a class="btn" href="history.html">Read the history</a><a class="btn" href="map.html">Open the map</a><a class="btn" href="resources.html">Resources</a></p>
  </div>
  <figure class="hero-fig"><img src="img/cover-painting.jpg" alt="Painting of a heart shape in river blue" loading="eager"></figure>
 </div></section>
@@ -339,9 +335,7 @@ home = f'''{PHOTO_BAND if HERO == "photo" else ""}
 walk_page = f'''<div class="wrap page"><header class="page-head"><p class="kicker">The river walk</p><h1>Source to sea, stop by stop</h1>
 <p class="dek">The Poddle begins as a natural spring, now underground, close to Fettercairn House near Cookstown in Tallaght. Its course has been created and recreated by nature and by people over the centuries. Here we plot it as a single line, above and below ground, as best we can, with a few meanders off the main line to the river’s branches and nearby places. The <a href="map.html">map</a> shows the same stops on today’s streets, and <a href="planning-record.html">what the planning files say</a> adds some of the most interesting facts.</p></header>
 <div class="walk-grid"><ol class="line">{walk}</ol>
-<div class="walk-maps">{figures([("1848-os-map-small", "Ordnance Survey map of Dublin, 1848"), ("poddle-catchment", "The Poddle catchment, from Tallaght north-east to the Liffey")])}</div></div>
-<section class="school-walks" id="school-walks"><h2>Shorter walks for schools</h2>
-<p>Two class-sized walks on stretches where the river is out in the open, each with things to look for, activities and safety notes for teachers.</p>{walk_cards()}</section></div>'''
+<div class="walk-maps">{figures([("1848-os-map-small", "Ordnance Survey map of Dublin, 1848"), ("poddle-catchment", "The Poddle catchment, from Tallaght north-east to the Liffey")])}</div></div></div>'''
 write("walk.html", shell("walk", f"The river walk · {SITE}", f"Walk the River Poddle in {NUMWORD[WALK_TOTAL]} stops, with meanders off the main line, from its source in Tallaght through Kimmage, Harold’s Cross and the Liberties to the Liffey at Wellington Quay.", walk_page, "walk.html"))
 write("index.html", shell("index", "The River Poddle: Dublin’s hidden river, from Tallaght to the Liffey", f"The River Poddle gave Dublin its name. Follow Dublin’s hidden river from Tallaght to the Liffey: its history, mills, floods, a {NUMWORD[WALK_TOTAL]}-stop river walk and an interactive map.", home, "index.html"))
 
@@ -554,7 +548,7 @@ exec(open(os.path.join(OUT, "build_news.py"), encoding="utf-8").read())
 about = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">About &amp; News</p><h1>About &amp; News</h1>
 <p class="dek">News from the river, and about this personal project tracing the Poddle from Tallaght to the Liffey.</p></header>
 <section id="news"><h2>News</h2>{NEWS_LIST}</section>
-<section id="about"><h2>About this site</h2><p>As an engineer with an interest in both history and how things work, the Poddle has long been a fascination of mine. I hope you have enjoyed these pages, and if you get a chance to <a href="shop.html">support the page</a> to keep it alive and free, that would be amazing.</p></section>
+<section id="about"><h2>About this site</h2><p>As an engineer with an interest in both history and how things work, the Poddle has long been a fascination of mine. I hope you have enjoyed these pages, and if you get a chance to <a href="resources.html">support the page</a> to keep it alive and free, that would be amazing.</p></section>
 <section id="contact"><h2>Get in touch</h2>
 <ul>
 <li>We would love to hear more interesting facts and stories about the Poddle, so please share them.</li>
@@ -567,32 +561,8 @@ write("about.html", shell("about", f"About & News · {SITE}", "News from the Riv
 write("thanks.html", shell("thanks", f"Thank you · {SITE}", "Message sent.", '<div class="wrap page narrow"><header class="page-head"><h1>Thank you</h1><p class="dek">Your message has been sent. We will be in touch if a reply is needed.</p></header><p><a href="index.html">Back to the home page</a></p></div>', "about.html", noindex=True))
 
 # ---------------------------------------------------------------- teachers and privacy
-# Free starter workbook (Dec 2026): The Secret River at all three levels, a plain
-# PDF download with no sign-up or email. The other workbooks stay on sale (Payhip).
-# The PDFs in workbooks/ carry a "Free edition" copyright line on the cover.
-FREE_WB = dict(slug="the-secret-river", title="The Secret River", files=[
-  ("J", "1st and 2nd class", "workbooks/the-secret-river-1st-2nd-class-free.pdf"),
-  ("M", "3rd and 4th class", "workbooks/the-secret-river-3rd-4th-class-free.pdf"),
-  ("U", "5th and 6th class", "workbooks/the-secret-river-5th-6th-class-free.pdf")])
-
-def free_link(lv, label, href, cls="buy"):
-    return (f'<a class="{cls}" href="{href}" download data-goatcounter-click="free-secret-river-{lv}" '
-            f'data-goatcounter-title="Free workbook: The Secret River ({label})">'
-            f'<span>{esc(label)}</span><b>Free</b></a>')
-
-def free_panel(where):
-    links = "".join(free_link(lv, lb, h) for lv, lb, h in FREE_WB["files"])
-    return (f'<section class="free-wb" id="free-workbook"><span class="cover"><img src="img/shop/{FREE_WB["slug"]}.jpg" alt="Cover of {FREE_WB["title"]}" loading="lazy" width="520" height="736"></span>'
-            f'<div><p class="kicker">Free workbook</p><h2>Start with {FREE_WB["title"]}</h2>'
-            f'<p>A first look at Dublin’s hidden river: where it rises, where it runs and why the city grew beside it. Fact pages, an old source to read, a flood-in-a-tray experiment and a quiz, with notes for the teacher and an answer key. 14 pages, A4.</p>'
-            f'<p>It is free at all three levels. Download the PDF, print as many copies as you need for your class or school, and share it with colleagues. No sign-up and no email needed.</p>'
-            f'<div class="buys free" role="group" aria-label="Download {FREE_WB["title"]} free">{links}</div>'
-            + (f'<p class="small">Liked it? There are six more <a href="shop.html">workbooks</a> on walks, mills, floods and a city-centre treasure hunt, from €4.</p>' if where == "schools" else
-               f'<p class="small">Try it in class or at home first. If it works for you, the other six workbooks below are €4 each.</p>')
-            + '</div></section>')
-
 # For teachers: free classroom use of the site, pages suggested by class level.
-# Linked from the footer, the shop and the schools email (poddle.ie/schools).
+# Linked from the Resources page and the schools emails (poddle.ie/schools).
 SCHOOL_LEVELS = [
  ("1st and 2nd class", "Where is the river?", [
    ("map.html", "The map", "find the school, then follow the blue line to the Liffey"),
@@ -617,7 +587,7 @@ SCHOOL_IDEAS = [
 schools = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">For teachers</p><h1>Teaching the Poddle</h1>
 <p class="dek">Dublin’s hidden river runs from Tallaght to the Liffey, past or under many of south Dublin’s schools. Everything on this site is free to use in class, with no sign-up.</p></header>
 <aside class="brief"><strong>In brief</strong><p>The Poddle makes a ready-made local study for SESE history and geography: local history, rivers and water, change over time and caring for the environment. It also suits the Green-Schools Water theme.</p></aside>
-''' + free_panel("schools") + f'''<section id="by-class"><h2>Pages for each class</h2>
+<section id="by-class"><h2>Pages for each class</h2>
 <div class="levels-grid">''' + "".join(
   f'<div class="level"><h3>{esc(cl)}</h3><p class="note">{esc(q)}</p><ul>'
   + "".join(f'<li><a href="{h}">{esc(t)}</a>: {esc(d)}</li>' for h, t, d in pages) + '</ul></div>'
@@ -629,12 +599,11 @@ schools = f'''<div class="wrap page narrow"><header class="page-head"><p class="
 <li><strong>Environmental awareness and care:</strong> pollution, wildlife and keeping homes safe from flooding.</li>
 <li><strong>Green-Schools:</strong> a local river study for the Water theme.</li>
 </ul></section>
-<section id="walks"><h2>Visiting the river</h2>
-<p>The river is open to the air through Tymon Park, Whitehall Park and Ravensdale Park, and these are the best places to see it with a class. From Kimmage down it runs mostly in walls and culverts, though you can still follow its route through the streets.</p>
-<p>Two ready-made school walks give a route, stops, things to look for and activities:</p>''' + walk_cards() + '''
-<p class="note">Please plan any visit under your school’s own outings policy. Keep children back from the water’s edge, and never go near culvert openings or grilles.</p></section>
+<section id="walks"><h2>Free walk workbooks</h2>
+<p>Two free workbooks take a class along stretches where the river is out in the open: Tymon Park, and Kimmage to Harold’s Cross. Each comes at three levels, from 1st to 6th class, with things to look for and activities at every stop. Download them from the Resources page, with no sign-up, and print as many as you need.</p>
+<p class="cta"><a class="btn" href="resources.html#free-workbooks">Get the free workbooks</a></p></section>
 <section id="workbooks"><h2>Workbooks, talks and walks</h2>
-<p>As well as the free <a href="#free-workbook">Secret River</a>, there are six more <a href="shop.html">activity workbooks</a> about the river, each at three levels: 1st and 2nd class, 3rd and 4th class, and 5th and 6th class. They cost €4 each, and sales help keep this site free.</p>
+<p>There are also five <a href="resources.html#workbooks">activity workbooks</a> about the river, each at three levels: 1st and 2nd class, 3rd and 4th class, and 5th and 6th class. Sales help keep this site free.</p>
 <p>There is also an <a href="poster.pdf" target="_blank" rel="noopener">A4 poster</a> (PDF) for a classroom or staffroom wall.</p>
 <p>The project also offers talks and guided walks for schools and groups. Please <a href="about.html#contact">get in touch</a> to arrange one, or to ask about anything on the site.</p></section>
 </div>'''
@@ -647,14 +616,14 @@ privacy = f'''<div class="wrap page narrow"><header class="page-head"><p class="
 <section><h2>Who runs this site</h2><p>poddle.ie is a personal, non-commercial local-history project based in Dublin. You can contact the project by emailing <a href="mailto:hello@poddle.ie">hello@poddle.ie</a>.</p></section>
 <section><h2>Visitor counts</h2><p>The site counts visits with <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>. It uses no cookies and does not track you across sites. It records which page was viewed, the site you came from, your browser and screen size and your country. Your IP address is not stored. There is no advertising on this site.</p></section>
 <section><h2>Messages you send</h2><p>If you email the project, your name, email address and message are used only to reply to you, and deleted when no longer needed, usually within a year.</p></section>
-<section><h2>Buying a workbook</h2><p>Workbooks are sold through <a href="https://payhip.com" rel="noopener">Payhip</a>, which handles payment and delivery under its own privacy policy. Payhip shares your name, email address and what you bought with the project, so it can help with any problem with your order. The project never sees your card details. The free workbook downloads straight from this site, with no sign-up, and nothing is asked or kept. The checkout opens on the shop page itself, so that page loads a small script from Payhip; other pages do not.</p></section>
+<section><h2>Buying a workbook</h2><p>Workbooks are sold through <a href="https://payhip.com" rel="noopener">Payhip</a>, which handles payment and delivery under its own privacy policy. Payhip shares your name, email address and what you bought with the project, so it can help with any problem with your order. The project never sees your card details. The checkout opens on the Resources page itself, so that page loads a small script from Payhip; other pages do not. The free walk workbooks download straight from this site, with no sign-up, and nothing is asked or kept.</p></section>
 <section><h2>Schools</h2><p>The project may email a school’s published office address to tell it about this free resource. It keeps the school’s name, its published email address and the principal’s name, because telling local schools about a free local-history resource is a legitimate interest, and the impact on them is small. Each email says how to opt out, and if a school asks not to be contacted again, the project keeps a note of that so it never is. The other details are deleted after a year if there is no reply.</p></section>
 <section><h2>Other sites</h2><p>The maps load street tiles from OpenStreetMap and the text uses Google Fonts, so your browser connects to those services to fetch them. Links to Facebook, Instagram, YouTube and other sites take you to services with their own privacy policies.</p></section>
 <section><h2>Your rights</h2><p>You can ask to see, correct or delete anything the project holds about you, or object to its use, by emailing <a href="mailto:hello@poddle.ie">hello@poddle.ie</a>. If you are unhappy with how your data has been handled, you can complain to the <a href="https://www.dataprotection.ie" rel="noopener">Data Protection Commission</a>.</p>
 <p class="note">Last updated November 2026.</p></section>
 </div>'''
 write("privacy.html", shell("privacy", f"Privacy · {SITE}", "How poddle.ie handles visitor counts, contact messages, workbook orders and emails to schools.", privacy, ""))
-# ---------------------------------------------------------------- shop / support
+# ---------------------------------------------------------------- resources (was "shop" until Dec 2026)
 # Hosted checkout links. The site is static, so everything is sold off-site:
 # workbooks through a digital-download shop, t-shirts through print on demand.
 # Empty string = not signed up yet; the page then shows "Coming soon".
@@ -708,40 +677,56 @@ def buy_btn(code, label, price, cls="buy"):
 
 def wb_card(n, img, d):
     codes = PAYHIP.get(img, {})
-    if img == FREE_WB["slug"]:
-        links = "".join(free_link(lv, SHORT_LV[lv] + " class", h) for lv, _, h in FREE_WB["files"])
-        return (f'<li class="is-free"><span class="cover"><img src="img/shop/{img}.jpg" alt="Cover of {esc(n)}" loading="lazy" width="520" height="736"></span>'
-                f'<span class="wb-t"><strong>{esc(n)} <em class="free-tag">Free</em></strong><span class="wb-d">{esc(d)}</span></span>'
-                f'<span class="buys" role="group" aria-label="Download {esc(n)} free">{links}</span></li>')
     btns = "".join(buy_btn(codes.get(k, ""), SHORT_LV[k] + " class", SHOP["price_single"]) for k, _, _ in LEVELS)
     pack = buy_btn(codes.get("pack", ""), "All three levels", SHOP["price_pack"], "buy pack")
     return (f'<li><span class="cover"><img src="img/shop/{img}.jpg" alt="Cover of {esc(n)}" loading="lazy" width="520" height="736"></span>'
             f'<span class="wb-t"><strong>{esc(n)}</strong><span class="wb-d">{esc(d)}</span></span>'
             f'<span class="buys" role="group" aria-label="Buy {esc(n)}">{btns}{pack}</span></li>')
 
-wb_cards = "".join(wb_card(n, img, d) for n, img, d in WORKBOOKS)
+# Free walk workbooks (Mark, 28 Dec 2026): the two school-walk workbooks are free PDFs on
+# this site, no sign-up. Files in workbooks/ carry a "Free edition" copyright line.
+FREE_WALKS = {"tymon-walk": ("walk-tymon", "tymon-park-walk"), "mill-road-walk": ("walk-kimmage-harolds-cross", "mill-road-walk")}
+FREE_FILES = {"J": "1st-2nd-class", "M": "3rd-4th-class", "U": "5th-6th-class"}
+_walk_meta = {h: m for h, _, m, _ in SCHOOL_WALK_CARDS}
+
+def free_card(n, img, d):
+    page, stem = FREE_WALKS[img]
+    links = "".join(
+        f'<a class="buy" href="workbooks/{stem}-{FREE_FILES[k]}-free.pdf" download data-goatcounter-click="free-{stem}-{k}" '
+        f'data-goatcounter-title="Free workbook: {esc(n)} ({lv})"><span>{SHORT_LV[k]} class</span><b>Free</b></a>'
+        for k, lv, _ in LEVELS)
+    return (f'<li class="free-wb"><span class="cover"><img src="img/shop/{img}.jpg" alt="Cover of {esc(n)}" loading="lazy" width="520" height="736"></span>'
+            f'<div><p class="kicker">Free <span>·</span> {esc(_walk_meta[page])}</p><h3>{esc(n)}</h3><p>{esc(d)}</p>'
+            f'<div class="buys" role="group" aria-label="Download {esc(n)} free">{links}</div>'
+            f'<p class="small"><a href="{page}.html">See the walk</a>: route map, stops and safety notes for teachers.</p></div></li>')
+
+free_cards = "".join(free_card(n, img, d) for n, img, d in WORKBOOKS if img in FREE_WALKS)
+wb_cards = "".join(wb_card(n, img, d) for n, img, d in WORKBOOKS if img not in FREE_WALKS)
 set_code = PAYHIP["complete-set"]
 set_btn = (f'<a class="btn payhip-buy-button" data-theme="none" data-product="{set_code}" href="https://payhip.com/b/{set_code}" target="_blank" rel="noopener noreferrer">Get the complete set · {SHOP["price_all"]}</a>'
            if set_code else shop_btn(SHOP["downloads"], f'Get the complete set · {SHOP["price_all"]}'))
 
 shop_page = f'''<section class="shop-hero"><div class="wrap shop-hero-in">
  <div class="shop-hero-text">
-  <p class="kicker">Support this site</p>
+  <p class="kicker">Resources</p>
   <h1>Workbooks for curious kids</h1>
   <p class="lede">Everything on this site is free, and it will stay that way, with no paywall and no adverts. If you would like to help with the hosting and the hours spent in the archives, buy a workbook. It is the whole business model.</p>
-  <ul class="facts"><li><strong>21</strong><span>workbooks, 1st to 6th class</span></li><li><strong>A4</strong><span>PDFs to print at home or school</span></li><li><strong>{SHOP["price_single"]}</strong><span>each, with packs and a full set</span></li></ul>
-  <p class="cta"><a class="btn" href="#free-workbook">Get the free workbook</a><a class="btn ghost" href="#workbooks">Browse the workbooks</a><a class="btn ghost" href="#complete-set">The complete set</a></p>
+  <ul class="facts"><li><strong>6</strong><span>free walk workbooks, 1st to 6th class</span></li><li><strong>15</strong><span>more workbooks, {SHOP["price_single"]} each</span></li><li><strong>A4</strong><span>PDFs to print at home or school</span></li></ul>
+  <p class="cta"><a class="btn" href="#free-workbooks">Free workbooks</a><a class="btn ghost" href="#workbooks">Browse the workbooks</a></p>
  </div>
  <figure class="shop-hero-fig"><img src="img/shop/complete-set.webp" alt="The five Poddle workbook covers fanned out" width="1200" height="600"></figure>
 </div></section>
 <div class="wrap page">
-{free_panel("shop")}
-<section class="shop-sec" id="workbooks"><div class="sec-head"><p class="kicker">The workbooks</p><h2>Seven stories of the river, three levels each</h2>
+<section class="shop-sec free-walks" id="free-workbooks"><div class="sec-head free-head"><div><p class="kicker">Start here</p><h2>Free walk workbooks</h2>
+<p class="dek">Two walks where the river is out in the open, each at three levels from 1st to 6th class, with things to look for and activities at every stop. Download the PDF, with no sign-up, and print as many copies as your family, class or school needs.</p></div>
+<p class="cta"><a class="btn" href="schools.html">For teachers</a></p></div>
+<ul class="free-list">{free_cards}</ul></section>
+<section class="shop-sec" id="workbooks"><div class="sec-head"><p class="kicker">The workbooks</p><h2>Five stories of the river, three levels each</h2>
 <p class="dek">Original writing and artwork about Dublin’s hidden river. Each comes in versions for 1st and 2nd class, 3rd and 4th class, and 5th and 6th class, with notes for the adult, curriculum links and an answer key. One copy covers your own family or one classroom.</p></div>
 <ul class="wb">{wb_cards}</ul>
-<p class="small buy-note">Pick a class level to buy one workbook, or “All three levels” for the pack. Checkout opens on this page, and your PDF arrives straight away by download and email. The Secret River is free: its buttons download the PDF directly.</p></section>
+<p class="small buy-note">Pick a class level to buy one workbook, or “All three levels” for the pack. Checkout opens on this page, and your PDF arrives straight away by download and email.</p></section>
 <section class="set-panel" id="complete-set"><figure><img src="img/shop/complete-set.webp" alt="The complete set of Poddle workbooks" loading="lazy" width="1200" height="600"></figure>
-<div><p class="kicker">Best value</p><h2>The complete set</h2><p>All twenty-one workbooks for {SHOP["price_all"]}. It’s a ready-made local-history programme for a whole school, a teacher with several classes, or a family who wants the lot.</p>
+<div><p class="kicker">Best value</p><h2>The complete set</h2><p>All fifteen workbooks for {SHOP["price_all"]}. It’s a ready-made local-history programme for a whole school, a teacher with several classes, or a family who wants the lot.</p>
 <p class="cta">{set_btn}</p><p class="small">Paid securely by card or PayPal through Payhip. Your download arrives straight away.</p></div></section>
 <section class="shop-sec tee" id="t-shirts"><div class="sec-head"><p class="kicker">T-shirts</p><h2>Poddle t-shirts</h2>
 <p class="dek">Navy shirts for adults with the arch and Poddle.ie on the chest, and on the back either the river’s whole course from Tallaght to the Liffey, solid where it runs open and dotted where it runs underground, or the big Poddle arch. For children, a Hidden River Detective shirt and a Poddle Explorer badge with a mill wheel. Each one is printed when you order it, so nothing is wasted.</p></div>
@@ -756,7 +741,13 @@ shop_page = f'''<section class="shop-hero"><div class="wrap shop-hero-in">
 </ul></section>
 </div>'''
 shop_page += '\n<script src="https://payhip.com/payhip.js" defer></script>'
-write("shop.html", shell("shop", f"Workbooks and t-shirts · {SITE}", "Workbooks about Dublin’s hidden river for 1st to 6th class. Every sale helps keep this local-history site free.", shop_page, "shop.html"))
+write("resources.html", shell("resources", f"Resources · {SITE}", "Free walk workbooks and more workbooks about Dublin’s hidden river for 1st to 6th class, plus t-shirts. Every sale helps keep this local-history site free.", shop_page, "resources.html"))
+# The page was shop.html until Dec 2026: keep that address working (and its #anchors).
+write("shop.html", '<!doctype html>\n<html lang="en-IE"><head><meta charset="utf-8"><title>Resources · The Poddle</title>'
+      f'<meta name="robots" content="noindex"><link rel="canonical" href="{BASE}resources.html">'
+      '<script>location.replace("resources.html" + location.hash)</script>'
+      '<meta http-equiv="refresh" content="0; url=resources.html"></head>'
+      '<body><p>This page is now <a href="resources.html">Resources</a>.</p></body></html>\n')
 
 exec(open(os.path.join(OUT, "build_extra.py"), encoding="utf-8").read())
 exec(open(os.path.join(OUT, "build_walks.py"), encoding="utf-8").read())

@@ -9,7 +9,7 @@
 #               old maps list), OLDMAPS (our own OS overlays) and RIVER_DIR (its own folder, e.g. to read river.json)
 # Its pages are written to /<FOLDER>/. Links in a page are written as if the page
 # sat at the top level; links to the river's own pages stay as they are, and every
-# other relative link (site.css, img/, shop.html, ...) gets "../" in front.
+# other relative link (site.css, img/, resources.html, ...) gets "../" in front.
 # While HIDDEN is True a river's pages carry noindex, so they stay out of the
 # sitemap and the site search, and nothing on the Poddle pages links to them.
 
