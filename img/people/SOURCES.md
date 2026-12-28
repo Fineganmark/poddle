@@ -16,3 +16,8 @@ All from Wikimedia Commons, marked Public domain there (checked 12 Nov 2026). Sh
 | zozimus-michael-moran | img/people/zozimus.jpg | Zozimus, from a 19th-century print published by Joseph Tully, Dublin | https://commons.wikimedia.org/wiki/File:Zozimus.jpg | Public domain (added 15 Nov 2026) |
 | sir-frederick-shaw | img/people/frederick-shaw.jpg | Frederick Shaw, engraved by E. Scriven after F. Cruickshank, published about 1846 | https://commons.wikimedia.org/wiki/File:Frederick_Shaw_7006a.jpg | CC BY 3.0 (scan by Antiqueportrait; the engraving itself is c. 1846) (added 15 Nov 2026) |
 | the-pims | img/people/jonathan-pim.jpg | Jonathan Pim (1806–1885), about 1860, photographer unknown | https://commons.wikimedia.org/wiki/File:Jonathan_Pim_1806-1885.jpg | Public domain (added 15 Nov 2026) |
+
+## Camac People (img/camac/people/)
+- grattan.jpg: Henry Grattan by Martin Archer Shee, National Gallery of Ireland. Public domain. https://commons.wikimedia.org/wiki/File:Portrait_of_Henry_Grattan.jpg
+- clondalkin-round-tower-1844.jpg: Clondalkin round tower, George Petrie, 1844 (stand-in for St Crónán). Public domain. https://commons.wikimedia.org/wiki/File:Clondalkin_round_tower_by_Petrie_in_1844.jpg
+- swiftbrook-upper-mill.jpg: Swiftbrook Upper Mill, Saggart, Mason collection, National Library of Ireland on The Commons (stand-in for Kit Brady). No known copyright restrictions. https://commons.wikimedia.org/wiki/File:No_41-_Swiftbrook_Upper_Mill,_with_shaft_(33759071911).jpg
