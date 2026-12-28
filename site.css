@@ -395,6 +395,19 @@ html { scroll-behavior: smooth; }
 .wb .buy.pack { background: var(--river); color: var(--sheet); }
 .wb .buy.pack:hover, .wb .buy.pack:focus-visible { background: var(--ink); border-color: var(--ink); }
 .buy-note { margin: 24px 0 0; color: var(--muted); }
+.free-wb { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: clamp(18px, 4vw, 40px); align-items: start; background: var(--sheet); border: 1px solid var(--rule); border-top: 3px solid var(--river); padding: clamp(18px, 3.5vw, 32px); margin: 0 0 clamp(36px, 5vw, 60px); }
+.free-wb .cover { display: block; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,30,40,.12), 0 12px 28px rgba(20,30,40,.16); }
+.free-wb .cover img { display: block; width: 100%; height: auto; }
+.free-wb > div { display: grid; gap: 12px; }
+.free-wb h2 { font: 400 clamp(1.4rem, 3vw, 1.9rem)/1.15 var(--display); margin: 0; }
+.free-wb p { margin: 0; }
+.free-wb .kicker { margin: 0; }
+.free-wb .buys { display: flex; flex-wrap: wrap; gap: 8px; }
+.free-wb .buy { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--river); border-radius: 3px; background: var(--river); color: var(--sheet); text-decoration: none; font: 500 .9rem/1.2 var(--label); }
+.free-wb .buy b { font-weight: 700; }
+.free-wb .buy:hover, .free-wb .buy:focus-visible { background: var(--ink); border-color: var(--ink); }
+.free-tag { font: 600 .7rem/1 var(--label); font-style: normal; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; padding: 4px 6px; border-radius: 2px; background: var(--river); color: var(--sheet); }
+@media (max-width: 560px) { .free-wb { grid-template-columns: minmax(0, 1fr); } .free-wb .cover { max-width: 150px; } }
 .set-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-top: 3px solid var(--river); padding: clamp(20px, 4vw, 40px); margin-bottom: clamp(40px, 6vw, 72px); }
 .set-panel figure { margin: 0; min-width: 0; }
 .set-panel img { width: 100%; height: auto; display: block; }
