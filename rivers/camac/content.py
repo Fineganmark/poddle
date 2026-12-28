@@ -21,6 +21,12 @@ SOURCES = {
  "niah_gold": ("Golden Bridge, Emmet Road, National Inventory of Architectural Heritage, reg. 50080383", "https://buildingsofireland.ie/buildings-search/building/50080383/golden-bridge-emmet-road-inchicore-dublin-8-dublin"),
  "wiki_mill": ("Kilmainham Mills, Wikipedia", "https://en.wikipedia.org/wiki/Kilmainham_Mills"),
  "wiki_kil": ("Kilmainham, Wikipedia", "https://en.wikipedia.org/wiki/Kilmainham"),
+ "bluebell": ("History, Bluebell Waterways", "https://bluebellwaterways.ie/history/"),
+ "lansdowne": ("Lansdowne Valley Park, Wikipedia", "https://en.wikipedia.org/wiki/Lansdowne_Valley_Park"),
+ "grattan": ("Grattan Crescent Park, Wikipedia", "https://en.wikipedia.org/wiki/Grattan_Crescent_Park"),
+ "wiki_inch": ("Inchicore, Wikipedia", "https://en.wikipedia.org/wiki/Inchicore"),
+ "tower": ("Clondalkin Round Tower, Wikipedia", "https://en.wikipedia.org/wiki/Clondalkin_Round_Tower"),
+ "ardagh": ("‘Ardagh calls on government to speed up Camac flood alleviation scheme’, Dublin People (December 2025)", "https://dublinpeople.com/news/southside/articles/2025/12/10/aradagh-flood-scheme"),
  "camacfas": ("River Camac Flood Alleviation Scheme (South Dublin County Council and Dublin City Council)", "https://camacfas.ie/"),
 }
 def src(*keys):
@@ -89,7 +95,7 @@ STOPS = [
   brief="An early Christian monastery, nine mills, and a paper mill that coloured the river.",
   sections=[
    ("The monastery", [
-    "St Crónán Mochua founded a monastery near the Camac at Clondalkin before he died in 630. Its round tower still stands in the village. Monica McGill writes that the river mattered to the place even before Christianity, for water, building stone and watering crops. " + src("mcgill1", "mcgill2"),
+    "St Crónán Mochua founded a monastery near the Camac at Clondalkin before he died in 630. Its round tower, built in the late 8th or early 9th century and 25.6 m tall, still stands in the village and is a national monument. " + src("tower") + " Monica McGill writes that the river mattered to the place even before Christianity, for water, building stone and watering crops. " + src("mcgill1", "mcgill2"),
     "The name Camac is usually linked to the Irish word cam, meaning bent or crooked; McGill gives it as ‘wandering’. " + src("mcgill1"),
    ]),
    ("Nine mills", [
@@ -101,52 +107,62 @@ STOPS = [
     "Tommy Keogh, who worked at the mill for over 25 years, remembered that the colour of the river showed which paper was being made that week. " + src("inq_stories"),
    ]),
   ],
-  flag="The round tower and its date need a source of their own (National Monuments Service record)."),
+  ),
  dict(slug="bluebell", name="Bluebell and Robinhood", place="Bluebell", lat=53.32937, lon=-6.34593,
-  teaser="Between Clondalkin and the city the Camac runs past industrial estates and the homes of Bluebell, where new flood walls are planned.",
-  brief="Factories, effluent, and the planned flood walls.",
+  teaser="Between Clondalkin and the city the Camac runs past an old graveyard, industrial estates and the homes of Bluebell, where new flood walls are planned.",
+  brief="A medieval graveyard, factories, and the planned flood walls.",
   sections=[
+   ("Bluebell’s old church", [
+    "Bluebell’s old graveyard and church ruins are mentioned as early as 1254, when the area was probably part of the Barnewalls’ Drimnagh Castle estate. Church of Ireland burials went on there from 1742 to 2001, and in 1905 the graveyard was extended north as far as the Camac. " + src("bluebell"),
+    "Until the 1950s Bluebell was mostly market gardens and farms. After the war Dublin Corporation built housing here, and from the 1960s industrial estates grew up around the old graveyard. " + src("bluebell"),
+   ]),
    ("Industry", [
+    "Factories here included Lambs, Roadstone, Nugget, McInerneys, Fiat and Volkswagen. " + src("bluebell"),
     "Further down from the paper mill, the Nugget shoe polish factory on the Long Mile Road also let its waste into the river. " + src("mcgill1", "mcgill2"),
    ]),
    ("Flood walls", [
     "The second option in the Camac flood scheme adds flood walls at Labre Park and Bluebell Avenue to the storage areas upstream. " + src("inq_fas"),
    ]),
   ],
-  flag="Thin so far. Local history for Bluebell and Robinhood (Robinhood Road, the old mill sites, the Ballymount stream) still to be found."),
+  flag="Robinhood and its mill sites still need a source. Local memories of the river here would help."),
  dict(slug="drimnagh", name="Lansdowne Valley, Drimnagh", place="Drimnagh", lat=53.33147, lon=-6.32879,
   teaser="In Drimnagh the Camac runs through Lansdowne Valley Park, where the flood scheme would build two low dams.",
   brief="A river valley park, chosen to hold back flood water.",
   sections=[
    ("Lansdowne Valley Park", [
-    "Lansdowne Valley Park follows the Camac through Drimnagh. Under the flood scheme’s first option, two dams about 30 m wide and 4 m high would be built in the park to hold back flood water. " + src("inq_fas"),
+    "Lansdowne Valley Park is a linear park of about 7 hectares that follows the Camac through Drimnagh. It is part of the Green Loop trail and has a pitch and putt course. " + src("lansdowne"),
+    "From here the river runs north-east into Inchicore. " + src("wiki_inch"),
+    "Under the flood scheme’s first option, two dams about 30 m wide and 4 m high would be built in the park to hold back flood water. " + src("inq_fas"),
    ]),
   ],
-  flag="Thin so far. Drimnagh Castle and its moat are on a different stream; check before mentioning. Local history of the valley still to be found."),
+  flag="When the park was laid out, and how the valley looked before housing, still need a source."),
  dict(slug="inchicore", name="Inchicore and Goldenbridge", place="Inchicore", lat=53.33657, lon=-6.32467,
   teaser="At Inchicore the Camac passes under the Grand Canal and the railway works, then under the old Golden Bridge on Emmet Road.",
   brief="A river tunnelled under a canal, and the bridge that named Goldenbridge.",
   sections=[
    ("Under the canal and the railway", [
     "At Inchicore the Camac is taken under the Grand Canal in a tunnel. Much of the river here runs in culverts under roads and railways. " + src("wiki", "inq_stories"),
-    "Many local men worked in the railway works at Inchicore, beside the river. " + src("inq_stories"),
+    "The Great Southern and Western Railway built its works at Inchicore in 1846, and many local men worked there. " + src("wiki_inch", "inq_stories"),
+    "The name Inchicore comes from Inse Chór or Inse Chaoire; some say it means sheep island, where sheep were watered before market. " + src("wiki_inch"),
    ]),
    ("The Golden Bridge", [
     "The Golden Bridge carries Emmet Road over the Camac. It is a single stone arch built about 1760, widened to the north in the 20th century. It is on John Rocque’s map of 1773, gave access from the west to Richmond Barracks, and gave its name to the Goldenbridge townlands. " + src("niah_gold"),
     "Seosamh Ó Broin believes one side of the bridge is still original and has suggested a plaque. The flood scheme may lower the high wall on Emmet Road at Goldenbridge. " + src("inq_stories", "inq_fas"),
    ]),
   ],
-  flag="The opening date of the Inchicore railway works (1846) needs a source before it goes in."),
+  ),
  dict(slug="richmond-park", name="Richmond Park and Grattan Crescent", place="Inchicore", lat=53.34132, lon=-6.31733,
-  teaser="The Camac runs beside Richmond Park, home of St Patrick’s Athletic, on its way to Kilmainham.",
-  brief="A football ground and a riverside crescent.",
+  teaser="The Camac runs beside Richmond Park, home of St Patrick’s Athletic, and past a small park that was once the mill pond for Kilmainham Mill.",
+  brief="A football ground and an old mill pond.",
   sections=[
    ("Richmond Park", [
-    "Richmond Park, the St Patrick’s Athletic ground, is one of the places the flood scheme would protect. " + src("inq_fas"),
-    "The river then passes Grattan Crescent on its way east to Kilmainham. " + src("wiki"),
+    "St Patrick’s Athletic, founded in 1929, have played in Inchicore since 1930, at Richmond Park beside the river. Richmond Barracks nearby was built in 1810. The ground is one of the places the flood scheme would protect. " + src("wiki_inch", "inq_fas"),
+   ]),
+   ("Grattan Crescent Park", [
+    "Grattan Crescent Park, a small council park on the Camac, was once a mill pond. An early 20th-century Ordnance Survey map shows a mill race carrying its water down to Kilmainham Mill. It is named after Henry Grattan (1746 to 1820), and since 2013 it has had allotments. " + src("grattan"),
    ]),
   ],
-  flag="Thin so far. History of Grattan Crescent and the river here still to be found."),
+  flag="A 1900s Ordnance Survey map of the mill pond and race would be a good picture here (Dublin City Library and Archive)."),
  dict(slug="kilmainham-mill", name="Kilmainham Mill", place="Kilmainham", lat=53.34136, lon=-6.30658,
   teaser="The last of the Camac’s working mills: a flour mill, then a textile mill, that stopped in 2000 and is now owned by Dublin City Council.",
   brief="A mill built around 1800 to 1820 that worked until 2000.",
@@ -174,11 +190,14 @@ STOPS = [
     "In the 12th century the lands along the Liffey were granted to the Knights Hospitaller. The Royal Hospital, now the Irish Museum of Modern Art, was later built on the site of their priory. Kilmainham Gaol, where the leaders of the 1916 Rising were executed, is nearby. " + src("wiki_kil"),
     "New Kilmainham was a township of its own, run by commissioners from 1867, until it was joined to the city in 1900. " + src("wiki_kil"),
    ]),
+   ("Bow Bridge", [
+    "Below the mill the river passes under Bow Bridge on its way to Heuston. Much of it here is culverted. " + src("wiki_inch"),
+   ]),
    ("Floods in 2011", [
     "In October 2011 the Camac burst its banks and flooded the streets between the river and Old Kilmainham, including Lady’s Lane, Kearn’s Place and Shannon Terrace. Some people nearly lost their lives. " + src("inq_fas"),
    ]),
   ],
-  flag="Bow Bridge and the river’s course past the Royal Hospital still to be written."),
+  flag="Bow Bridge, which carries Bow Lane over the river, still needs a history."),
  dict(slug="heuston", name="Heuston and the Liffey", place="Heuston", lat=53.347, lon=-6.29261,
   teaser="The Camac’s last stretch runs in a culvert under Heuston Station into the Liffey.",
   brief="Under the station and into the Liffey.",
@@ -256,8 +275,9 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 <h2>The flood scheme</h2>
 <p>South Dublin County Council and Dublin City Council are working on a flood scheme for the whole river, from Mount Seskin to the Liffey. In April 2024 the council’s engineers said a 1 in 100 year flood would put 841 homes and 141 other buildings at risk today, and 1,352 homes and 200 other buildings if rainfall rises by a fifth by 2100. ({esc(src("inq_fas"))})</p>
 <p>The options shown then were: flood storage in Corkagh Park and Yellow Meadows and two dams in Lansdowne Valley Park; the same with flood walls at Labre Park, Bluebell Avenue, Turvey Park and Old Kilmainham; or storage at the Saggart lakes with walls at Ballymount, Gallanstown and Goldenbridge. The councils hoped to apply for planning in 2025. ({esc(src("inq_fas"))})</p>
+<p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. ({esc(src("ardagh"))})</p>
 <p><a href="https://camacfas.ie/">The scheme’s own website</a> has the latest news.</p>
-<aside class="flag"><strong>To check</strong> Where the scheme stands now (preferred option, planning) needs checking on camacfas.ie. Hurricane Charlie (August 1986) flooded much of south Dublin; whether it hit the Camac still needs a source.</aside>
+<aside class="flag"><strong>To check</strong> The 2024 risk figures (841 homes) and the 2025 figure (413 properties) count different things; camacfas.ie may explain. Hurricane Charlie (August 1986) flooded much of south Dublin; whether it hit the Camac still needs a source.</aside>
 </div>'''
 
 # ---- sources
