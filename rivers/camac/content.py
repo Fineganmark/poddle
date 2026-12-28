@@ -1,6 +1,6 @@
 # The River Camac: pages for build_rivers.py (Dec 2026). DRAFT, hidden (see config.py).
 # PAGES: (slug, title, description, body HTML). Links are written as if the page sat at
-# the top level: "index.html" is this river's home, "shop.html" the shared shop.
+# the top level: "index.html" is this river's home, "resources.html" the shared Resources page.
 #
 # First full draft, 27-28 Dec 2026, written from published sources only (listed in SOURCES
 # below and on sources.html). No pictures yet: Mark's own photos to come. Anything thin or

@@ -121,7 +121,7 @@ SCHOOL_WALKS = [
     more=("mount-jerome", "Under the Grand Canal")),
   ],
   workbook="The Mill Road Walk",
-  extra=("Want to go further?", ["From the canal, older classes can carry on along the river’s buried route through the Liberties to St Patrick’s Cathedral, about 1.5 km more, using the <a href=\"st-patricks.html\">St Patrick’s Cathedral</a> page. The <a href=\"shop.html\">Walk the Hidden River</a> workbook covers the city end, from Blackpitts to the Liffey."])),
+  extra=("Want to go further?", ["From the canal, older classes can carry on along the river’s buried route through the Liberties to St Patrick’s Cathedral, about 1.5 km more, using the <a href=\"st-patricks.html\">St Patrick’s Cathedral</a> page. The <a href=\"resources.html#workbooks\">Walk the Hidden River</a> workbook covers the city end, from Blackpitts to the Liffey."])),
 ]
 
 def walk_stop(i, s):
@@ -145,11 +145,11 @@ def walk_page(w):
     data = json.dumps(dict(river=near, stops=[dict(n=i + 1, name=s["name"], where=s["where"], lat=s["lat"], lon=s["lon"]) for i, s in enumerate(w["stops"])]), ensure_ascii=False)
     facts = "".join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in w["facts"])
     others = [o for o in SCHOOL_WALKS if o["slug"] != w["slug"]]
-    return (f'<article class="wrap page school-walk"><p class="crumb"><a href="schools.html">For teachers</a> · <a href="walk.html">The river walk</a></p>'
+    return (f'<article class="wrap page school-walk"><p class="crumb"><a href="resources.html#free-workbooks">Resources</a> · <a href="walk.html">The river walk</a></p>'
       f'<header class="page-head"><p class="kicker">School walk <span>·</span> {esc(w["area"])}</p><h1>{esc(w["name"])}</h1><p class="dek">{esc(w["dek"])}</p></header>'
       f'<dl class="walk-facts">{facts}</dl>'
       f'<aside class="brief"><strong>In brief</strong><p>{esc(w["brief"])}</p></aside>'
-      f'<p class="walk-wb">There is a printable workbook for this walk, <a href="shop.html#workbooks">{esc(w["workbook"])}</a>, at three levels from 1st to 6th class, with activities for every stop.</p>'
+      f'<p class="walk-wb">There is a free printable workbook for this walk, <a href="resources.html#free-workbooks">{esc(w["workbook"])}</a>, at three levels from 1st to 6th class, with activities for every stop.</p>'
       f'<p class="walk-tools"><button class="btn ghost" type="button" onclick="window.print()">Print this walk</button></p>'
       f'<section class="walk-safe"><h2>Before you go</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in w["safety"]) +
       f'</ul><p class="note">Please plan the visit under your school’s own outings policy, and walk the route yourself first: paths and works change.</p></section>'
@@ -158,7 +158,7 @@ def walk_page(w):
       f'<noscript><p>The map needs JavaScript. The stops are listed below.</p></noscript></section>'
       f'<section class="walk-stops"><h2>The stops</h2><ol class="ws-list">' + "".join(walk_stop(i, s) for i, s in enumerate(w["stops"])) + '</ol></section>'
       f'<section class="walk-more"><h2>{esc(w["extra"][0])}</h2>' + "".join(f"<p>{p}</p>" for p in w["extra"][1]) +
-      f'<p>Back in class, the <a href="schools.html">For teachers</a> page has more ideas, and the <a href="shop.html">workbooks</a> include experiments on mills and floods. '
+      f'<p>Back in class, the <a href="schools.html">For teachers</a> page has more ideas, and the <a href="resources.html#workbooks">workbooks</a> include experiments on mills and floods. '
       + " ".join(f'Try the <a href="{o["slug"]}.html">{esc(o["short"])}</a> walk too.' for o in others) + '</p></section></article>'
       '<link rel="stylesheet" href="vendor/leaflet.css"><script src="vendor/leaflet.js"></script>'
       f'<script>window.WALK = {data};</script>'
