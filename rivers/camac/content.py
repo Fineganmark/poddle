@@ -532,10 +532,21 @@ for i, m in enumerate(DHMAPS):
             tiles.append(dict(url=d + "/{z}/{x}/{y}.webp", minNativeZoom=zs[0], maxNativeZoom=zs[-1]))
     if tiles:
         _dh.append(dict(name=m["name"], short=m["short"], tiles=tiles))
+# Mill sites (simple pins, as on the Poddle map): positions approximate unless said otherwise.
+MILLS = [
+ ("Swift Brook paper mill, Saggart", 53.280046, -6.450323, "Paper mill from the mid-1700s to 1971, making paper for banknotes and stamps. Pin at the centre of the Millrace estate built on the mill lands, so approximate.", "saggart"),
+ ("Kilmateed gunpowder mills", 53.30527, -6.42275, "Remains of four gunpowder mills and two mill ponds (1716 to 1815). Approximate site.", "kilmateed"),
+ ("Fairview corn and oil mills, Corkagh", 53.3115, -6.41955, "A corn mill already ruinous in 1663 and a linseed oil mill of the 1850s, both ‘Old’ by 1870. Approximate site.", "corkagh"),
+ ("Clondalkin paper mill", 53.32343, -6.39484, "Paper mill from the early 1800s to 1987, where the Mill Shopping Centre is now. Approximate site.", "clondalkin"),
+ ("Kilmainham Mill", 53.34136, -6.30658, "Flour mill of about 1800 to 1820, later a woollen mill, working until 2000.", "kilmainham-mill"),
+]
+# Our own Ordnance Survey overlays (the Poddle map's year buttons). Fitted from photographs of the Poddle's sheets,
+# so for now they reach the Camac only at Kilmainham and Heuston; more sheets would come from a library visit.
+_OLD = [m for m in OLDMAPS if m["name"] in ("c.1890", "1907–11")]
 _PLAN_JS = [{k: f[k] for k in ("id", "ref", "council", "name", "addr", "lat", "lon", "date", "what", "why", "page", "outline", "approx", "acp")} for f in PLANNING]
-MAPDATA = json.dumps(dict(river=RIVER_LINE, riverName="The Camac", trimPanel=True, fitRiver=True, stops=STOPS_JS, dhmaps=_dh, planning=_PLAN_JS,
+MAPDATA = json.dumps(dict(river=RIVER_LINE, riverName="The Camac", trimPanel=True, fitRiver=True, stops=STOPS_JS, oldmaps=_OLD, dhmaps=_dh, planning=_PLAN_JS,
                           portals=dict(DCC="https://planning.agileapplications.ie/dublincity", SDCC="https://sdcc.ie/en/services/planning-building-control/online-planning/", ACP="https://www.pleanala.ie/en-ie/case/"),
-                          mills=[], works=[], gauges=[]), ensure_ascii=False)
+                          mills=MILLS, works=[], gauges=[]), ensure_ascii=False)
 MAP = ('<div class="wrap page"><header class="page-head"><p class="kicker">Map · Draft</p><h1>The Camac on today’s map</h1>'
  '<p class="dek">The river from Mount Seskin to the Liffey at Heuston, with the twelve walk stops, the planning files along its banks, and old maps underneath if you want them. Use the panel to choose what to show.</p></header>'
  '<div class="map-shell"><div id="map" role="region" aria-label="Map of the River Camac"></div>'
@@ -544,6 +555,8 @@ MAP = ('<div class="wrap page"><header class="page-head"><p class="kicker">Map �
  '<p>Old maps: choose a map from the list at the top right of the map to lay it under the river line, use the slider to fade it, and press Today to take it away. They are copies of maps from ' + DHM_LINK + ', compiled by Brian Hollinshead, who scanned and fitted them to today’s streets with other collectors and libraries. We keep copies only for the area around the river. Shown with thanks: '
  + '; '.join(m["name"] + (' (courtesy ' + m["courtesy"] + ')' if m["courtesy"] else '') for m in DHMAPS if any(d["name"] == m["name"] for d in _dh))
  + '. Some cover only part of the river, and the older surveys are less accurate.</p>'
+ '<p>The c.1890 and 1907–11 Ordnance Survey sheets in the list were fitted for this site from photographs, and so far reach the Camac only at Kilmainham and Heuston. ' + ' '.join(m['credit'] + '.' for m in _OLD) + '</p>'
+ '<p>Mill sites: from the sources on the stop pages; most positions are approximate.</p>'
  '<p>Planning files: site outlines from the national planning applications map; see <a href="planning.html">what the planning files say</a>.</p>'
  '<p>River line © OpenStreetMap contributors. From its source on Mount Seskin the line follows the stream that OpenStreetMap names Camac, then an unnamed stretch past the ponds near Brittas where the named river begins. Short culverts under roads are drawn as open river. The Kilmateed pin is approximate.</p>'
  '</details>'
