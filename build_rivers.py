@@ -5,7 +5,8 @@
 #   config.py   SITE, OG_DEFAULT, NAV, BRAND, TAGLINE as for the Poddle, plus
 #               FOLDER (the site folder, e.g. "camac") and HIDDEN.
 #   content.py  PAGES = [(slug, title, description, body_html), ...]; it can use esc, json,
-#               os, ASSET_V and RIVER_DIR (its own folder, e.g. to read river.json)
+#               os, ASSET_V, article (the stop-page template) and RIVER_DIR (its own
+#               folder, e.g. to read river.json)
 # Its pages are written to /<FOLDER>/. Links in a page are written as if the page
 # sat at the top level; links to the river's own pages stay as they are, and every
 # other relative link (site.css, img/, shop.html, ...) gets "../" in front.
@@ -35,7 +36,7 @@ for _r in sorted(os.listdir(os.path.join(OUT, "rivers"))):
         continue
     _cfg = {}
     exec(open(os.path.join(_dir, "config.py"), encoding="utf-8").read(), _cfg)
-    _con = {"esc": esc, "ASSET_V": ASSET_V, "RIVER_DIR": _dir, "json": json, "os": os}
+    _con = {"esc": esc, "ASSET_V": ASSET_V, "RIVER_DIR": _dir, "json": json, "os": os, "article": article}
     exec(open(os.path.join(_dir, "content.py"), encoding="utf-8").read(), _con)
     globals().update({k: _cfg[k] for k in _RIVER_KEYS})
     _folder = _cfg["FOLDER"]
