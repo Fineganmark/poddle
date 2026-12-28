@@ -118,6 +118,32 @@ def gallery(photos, credit):
             f'<ul class="gal-thumbs">{thumbs}</ul></section>'
             f'<script src="gallery.js?v={ASSET_V}" defer></script>')
 
+# Picture carousel for a page with a long run of pictures (Mark, 28 Dec 2026: the City Watercourse
+# pictures ran on for ages down the side). One large picture with Previous/Next buttons, its caption,
+# and square thumbnails to pick from (gallery.js). Clicking the large picture opens it full size.
+# Without JavaScript every thumbnail is a plain link to its full-size picture.
+CAROUSEL_PAGES = {"city-watercourse"}
+def carousel(imgs):
+    first, cap0 = imgs[0]
+    n = len(imgs)
+    thumbs = "".join(
+        f'<li><a class="gal-thumb" href="img/{f}.jpg" data-cap="{esc(cap)}"{" aria-current=\"true\"" if i == 0 else ""}>'
+        f'<img class="th" src="img/{f}.jpg" alt="{esc(cap)}" loading="lazy"></a></li>'
+        for i, (f, cap) in enumerate(imgs))
+    return (f'<section class="gallery carousel" aria-label="Pictures" aria-roledescription="carousel">'
+            f'<figure class="gal-stage"><a class="zoom gal-zoom" href="img/{first}.jpg"><img src="img/{first}.jpg" alt="{esc(cap0)}" loading="eager"></a>'
+            f'<div class="gal-nav"><button class="gal-prev" type="button" aria-label="Previous picture">‹</button>'
+            f'<span class="gal-count" aria-live="polite">1 of {n}</span>'
+            f'<button class="gal-next" type="button" aria-label="Next picture">›</button></div>'
+            f'<figcaption><span class="gal-cap">{esc(cap0)}</span></figcaption></figure>'
+            f'<ul class="gal-thumbs">{thumbs}</ul></section>'
+            f'<script src="gallery.js?v={ASSET_V}" defer></script>')
+
+def media_col(item):
+    if item.get("slug") in CAROUSEL_PAGES and len(item["images"]) > 1:
+        return carousel(item["images"])
+    return figures(item["images"], lead=True) + (gallery(item["gallery"], item["gallery_credit"]) if item.get("gallery") else "")
+
 def slug_id(h):
     return re.sub(r'[^a-z0-9]+','-',h.lower()).strip('-')
 
@@ -141,7 +167,7 @@ def article(item, kicker, prev, nxt, back, top_nav=False):
             f'<header class="page-head"><p class="kicker">{kicker}</p><h1>{esc(item["name"])}</h1>'
             f'<p class="dek">{esc(item["teaser"])}</p></header>{brief}' +
             (f'<div class="page-grid"><div class="text">{flag}{secs}{link}</div>'
-             f'<div class="media">{figures(item["images"], lead=True)}{gallery(item["gallery"], item["gallery_credit"]) if item.get("gallery") else ""}</div></div>' if item["images"] else
+             f'<div class="media">{media_col(item)}</div></div>' if item["images"] else
              f'<div class="page-grid solo"><div class="text">{flag}{secs}{link}</div></div>') + f'{pn}</article>')
 
 # ---- fast pictures (Nov 2026): pages show the small copies in img/sm/ made by scripts/make_small.py;
