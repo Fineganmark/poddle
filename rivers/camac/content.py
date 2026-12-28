@@ -377,11 +377,34 @@ PEOPLE = [
     ["McGill’s local history columns in The Echo tell the story of the Camac in Clondalkin, from the monastery to the mills and floods, and are among the main sources for these pages. " + src("mcgill1", "mcgill2")],
     [("clondalkin.html", "Clondalkin village"), ("floods.html", "Floods")]),
 ]
+# Portraits: public domain, shown in black and white. Where no portrait of the person exists,
+# a period picture of their place stands in, and the caption says so.
+PORTRAITS = {
+ "grattan": dict(src="img/camac/people/grattan.jpg", w=360, h=334,
+    alt="Portrait of Henry Grattan in a dark coat and white cravat",
+    caption="Henry Grattan, painted by Martin Archer Shee. National Gallery of Ireland",
+    credit="Wikimedia Commons", source_url="https://commons.wikimedia.org/wiki/File:Portrait_of_Henry_Grattan.jpg", licence="public domain"),
+ "cronan": dict(src="img/camac/people/clondalkin-round-tower-1844.jpg", w=240, h=413,
+    alt="Engraving of the round tower at Clondalkin above the village street",
+    caption="No picture of Crónán survives. This is the round tower of his monastery, drawn by George Petrie, 1844",
+    credit="Wikimedia Commons", source_url="https://commons.wikimedia.org/wiki/File:Clondalkin_round_tower_by_Petrie_in_1844.jpg", licence="public domain"),
+ "brady": dict(src="img/camac/people/swiftbrook-upper-mill.jpg", w=320, h=243,
+    alt="Old photograph of Swiftbrook Upper Mill at Saggart with its chimney shaft",
+    caption="No photograph of Kit Brady has been found. This is Swiftbrook Upper Mill, Saggart, where he worked, in an undated photograph from the Mason collection, National Library of Ireland",
+    credit="Wikimedia Commons", source_url="https://commons.wikimedia.org/wiki/File:No_41-_Swiftbrook_Upper_Mill,_with_shaft_(33759071911).jpg", licence="no known copyright restrictions"),
+}
+def _portrait(pp):
+    f = PORTRAITS.get(pp["id"])
+    if not f:
+        return ""
+    return (f'<figure class="portrait"><img src="{f["src"]}" alt="{esc(f["alt"])}" width="{f["w"]}" height="{f["h"]}" loading="lazy" decoding="async">'
+            f'<figcaption>{esc(f["caption"])}. <a href="{esc(f["source_url"])}">{esc(f["credit"])}</a>, {esc(f["licence"])}.</figcaption></figure>')
+PEOPLE = [pp for pp in PEOPLE if pp["id"] in PORTRAITS] + [pp for pp in PEOPLE if pp["id"] not in PORTRAITS]
 PEOPLE_PAGE = ('<div class="wrap page"><header class="page-head"><p class="kicker">People · Draft</p><h1>Camac People</h1>'
   '<p class="dek">Saints and powder makers, paper makers and millers, and the people who remember the river: lives that ran alongside the Camac. Each links to the places where their story is told.</p></header>'
   '<nav class="arch-toc" aria-label="People on this page"><ul>' + "".join(f'<li><a href="#{pp["id"]}">{esc(pp["name"])}</a></li>' for pp in PEOPLE) + '</ul></nav>'
   '<div class="page-grid solo"><div class="text">'
-  + "".join(f'<section id="{pp["id"]}" class="person"><h2>{esc(pp["name"])}</h2><p class="when">{esc(pp["dates"])} <span>·</span> {esc(pp["tag"])}</p>'
+  + "".join(f'<section id="{pp["id"]}" class="person"><h2>{esc(pp["name"])}</h2><p class="when">{esc(pp["dates"])} <span>·</span> {esc(pp["tag"])}</p>' + _portrait(pp)
             + "".join(f"<p>{esc(x)}</p>" for x in pp["paras"])
             + '<p class="on-site">On this site: ' + " · ".join(f'<a href="{u}">{esc(t)}</a>' for u, t in pp["links"]) + '</p></section>' for pp in PEOPLE)
   + '</div></div></div>')
