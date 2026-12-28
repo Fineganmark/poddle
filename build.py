@@ -365,7 +365,7 @@ def map_show(maps):
             f'<ol class="ms-thumbs">{thumbs}</ol>'
             f'<p class="ms-note">On the four atlas maps the River Poddle is picked out in light blue (Irish Historic Towns Atlas, 2002). '
             f'John Speed’s “Dubline”, surveyed 1610, shown from a 19th-century reprint (British Library, via Wikimedia Commons, public domain): the Poddle comes in at the bottom, by St Patrick’s (63), and runs north to the Castle (23). '
-            f'Leonard R. Strangways, “The Walls of Dublin”, 1904 (via Wikimedia Commons, public domain): south is at the top, and the River Poddle is marked near Pole Gate, south of the Castle. For street-by-street Ordnance Survey town plans of 1847 to 1876, see <a href="sources.html">Sources</a>.</p></section>'
+            f'Leonard R. Strangways, “The Walls of Dublin”, 1904 (via Wikimedia Commons, public domain): south is at the top, and the River Poddle is marked near Pole Gate, south of the Castle. For street-by-street Ordnance Survey town plans of 1847 to 1876, see <a href="media.html#sources">Sources</a>.</p></section>'
             f'<script src="maps.js?v={ASSET_V}" defer></script>')
 
 hist = f'''<div class="wrap page"><header class="page-head"><p class="kicker">History</p><h1>How the Poddle shaped Dublin</h1>
@@ -395,7 +395,9 @@ def wfig(*keys):
     return f'<div class="fig-grid">{figs}</div>' if len(keys) > 1 else figs
 
 # Sources
-src = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Sources</p><h1>Further reading</h1>
+# Since 28 Dec 2026 the sources sit at the bottom of the Media and sources page (build_media.py);
+# sources.html redirects there.
+SOURCES_PART = f'''<div class="sources-part"><header class="page-head"><p class="kicker">Sources</p><h2 class="sources-title" id="sources">Further reading</h2>
 <p class="dek">Maps, reports and articles used in putting this site together.</p></header>
 <section class="shout-out"><h2>Thank you, fellow Poddlers</h2><p>Here’s to the local historians who were following this river long before this site existed. A huge shout-out to my fellow Poddlers at <a href="https://www.hidden-dublin.com/poddle/poddle_resources.html" rel="noopener">Hidden Dublin</a> and the <a href="#poddle-research">Crumlin and Walkinstown History Group</a>, and of course to the great <a href="https://arranqhenderson.com/2017/07/18/the-best-poddle-river/" rel="noopener">Arran Henderson</a>.</p></section>
 <ul class="links">{"".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' for t, u in RESOURCES)}</ul>
@@ -457,7 +459,7 @@ src = f'''<div class="wrap page narrow"><header class="page-head"><p class="kick
 </ul></section>
 <figure class="fig"><img src="img/journal-article.jpg" alt="Cover of the Journal of the Royal Society of Antiquaries of Ireland" loading="lazy"><figcaption>Journal of the Royal Society of Antiquaries of Ireland, 1927</figcaption></figure>
 </div>'''
-write("sources.html", shell("sources", f"Sources · {SITE}", "Maps, reports and articles about the River Poddle.", src, "sources.html"))
+_redirect("sources.html", "media.html#sources")
 
 # Wildlife: from the flood scheme's ecology surveys (2018-2022). Badger sett locations are
 # withheld in the reports on purpose, so never add them here.
