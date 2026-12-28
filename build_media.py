@@ -95,9 +95,9 @@ _THEME_JS = _json.dumps({k: v for k, v in THEME_NAMES.items()}, ensure_ascii=Fal
 _STRETCH_JS = _json.dumps({s["key"]: s["name"] for s in STRETCHES}, ensure_ascii=False)
 _TOTAL = len(MEDIA) + len(ARTS)
 
-med = ('<div class="wrap page"><header class="page-head"><p class="kicker">Media</p><h1>Watch, read and listen</h1>'
+med = ('<div class="wrap page"><header class="page-head"><p class="kicker">Media and sources</p><h1>Watch, read and listen</h1>'
   f'<p class="dek">Films, television, writing and {len(ARTS)} newspaper articles about the Poddle, arranged along the river from its source in Tallaght to the Liffey. '
-  'You can also see them by date or by theme.</p></header>'
+  'You can also see them by date or by theme. The <a href="#sources">sources and further reading</a> used for this site are at the bottom of the page.</p></header>'
   '<div class="mcontrols" id="mcontrols" hidden>'
   '<div class="mseg" role="group" aria-label="Arrange"><span>Arrange</span>'
   '<button type="button" data-view="river" aria-pressed="true">Along the river</button><button type="button" data-view="date" aria-pressed="false">By date</button>'
@@ -115,7 +115,7 @@ med = ('<div class="wrap page"><header class="page-head"><p class="kicker">Media
   f'The {NEWS_FULL} articles from before 1950 are given in full, transcribed and corrected, most with a picture of the original cutting; '
   'later ones, still in copyright, have a summary and a short quotation. A star marks a story worth reading first. '
   'Films and other links open on other sites.</p></aside>'
-  + CREDIT_NOTE + '</div>'
+  + CREDIT_NOTE + SOURCES_PART + '</div>'
   '<script>(function(){'
   f'var TH={_THEME_JS},ST={_STRETCH_JS},TOTAL={_TOTAL};'
   'var d=document,river=d.getElementById("view-river"),other=d.getElementById("view-other"),jump=d.getElementById("mjump"),n=d.getElementById("news-n"),q=d.getElementById("news-q");'
@@ -157,6 +157,6 @@ med = ('<div class="wrap page"><header class="page-head"><p class="kicker">Media
   'var P=new URLSearchParams(location.search);show=P.get("show")||"all";setShow(show);setView(P.get("view")||"river");'
   'if(location.hash){var g=d.getElementById(location.hash.slice(1));if(g&&g.tagName=="DETAILS"){g.open=true;g.scrollIntoView();}}'
   '})();</script>')
-write("media.html", shell("media", f"Media · {SITE}",
-      f"Films, television, writing and {len(ARTS)} newspaper articles about Dublin’s River Poddle, arranged along the river from Tallaght to the Liffey, or by date and theme.",
+write("media.html", shell("media", f"Media and sources · {SITE}",
+      f"Films, television, writing and {len(ARTS)} newspaper articles about Dublin’s River Poddle, arranged along the river from Tallaght to the Liffey, or by date and theme, with the sources and further reading used for this site.",
       med, "media.html"))
