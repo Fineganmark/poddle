@@ -2,7 +2,7 @@
 # group's agreement (November 2026). Executed by build.py after build_enrich.py, sharing its namespace.
 #  - data/places.txt: our edited texts for their 54 places, each placed on a walk stop, a meander or a history page
 #  - new walk stops (Blackpitts, Cross Poddle) and "meander" pages off the main walk line
-#  - people.html (new People section), one page per newspaper article (indexed on media.html), and a section on sources.html
+#  - people.html (new People section), one page per newspaper article (indexed on media.html), and a section on the sources part of media.html
 #  - redirects from the old archive*.html / place-*.html addresses
 # Raw source files from their site are in data/crumlin/.
 import json as _json
@@ -12,7 +12,7 @@ ARCH_DIR = os.path.join(OUT, "data", "crumlin")
 CWHG = "Crumlin and Walkinstown History Group"
 VOLUNTEERS = "Aidan, Bernadette, Brendan, Carol, Kevin, Margaret, Mary, Michele, Sally-Anne and Trevor"
 CREDIT_NOTE = ('<p class="note credit">Parts of this page draw on research by the volunteers of the '
-               f'{CWHG}, shared with poddle.ie. <a href="sources.html#poddle-research">About their research</a>.</p>')
+               f'{CWHG}, shared with poddle.ie. <a href="media.html#poddle-research">About their research</a>.</p>')
 
 def _arch(name):
     with open(os.path.join(ARCH_DIR, name), encoding="utf-8") as fh:
@@ -454,7 +454,7 @@ for _i, a in enumerate(_ARTS_ORDER):
             + '</div></header>'
             f'<div class="news-text">{main}</div>{note}{foot}'
             f'<p class="note credit">Found by volunteers of the {CWHG} for the Poddle River History Project. '
-            f'<a href="{esc(a["cwhg"])}" rel="noopener">See it on their site</a> · <a href="sources.html#poddle-research">About their research</a>.</p>'
+            f'<a href="{esc(a["cwhg"])}" rel="noopener">See it on their site</a> · <a href="media.html#poddle-research">About their research</a>.</p>'
             f'</article>{pn}</div>')
     desc = f'{a["summary"]} From the {a["source"] or "newspapers"}, {a["date"]}.'
     write(f'news-{a["slug"]}.html', shell(f'news-{a["slug"]}', f'{a["title"]} ({a["year"]}) · The Poddle in the newspapers · {SITE}',
@@ -488,8 +488,8 @@ for _f in os.listdir(OUT):
 for p in PLACES:
     if p["slug"] in PLACE_LL or p["slug"] in _titles:  # only the history group's old addresses need redirects
         _redirect(f'place-{p["slug"]}.html', p["url"])
-_redirect("archive.html", "sources.html#poddle-research")
-_redirect("archive-places.html", "sources.html#poddle-research")
+_redirect("archive.html", "media.html#poddle-research")
+_redirect("archive-places.html", "media.html#poddle-research")
 _redirect("archive-people.html", "people.html")
 _redirect("archive-news.html", "media.html?show=news")
 _redirect("media-newspapers.html", "media.html?show=news")

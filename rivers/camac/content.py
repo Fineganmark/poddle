@@ -236,7 +236,7 @@ WALK = f'''<div class="wrap page"><header class="page-head"><p class="kicker">Th
 # ---- home
 HOME = f'''<section class="hero water"><div class="wrap hero-in"><div class="hero-text">
 <p class="kicker">Draft · not public yet · Mount Seskin to Heuston</p>
-<h1>The river that worked</h1>
+<h1>A river that drove Dublin’s industrial past</h1>
 <p class="lede">For three hundred years the Camac was one of Dublin’s hardest-working rivers. It turned the wheels of paper mills, gunpowder mills, flour mills and woollen mills from Saggart to Kilmainham.</p>
 <p class="lede">It rises on Mount Seskin above Brittas and runs through Saggart, Clondalkin, Bluebell, Drimnagh, Inchicore and Kilmainham to the Liffey beside Heuston Station. Today much of it runs through parks, and parts of it run underground.</p>
 <p class="cta home-cta"><a class="btn" href="walk.html">Walk the river</a><a class="btn" href="history.html">Read the history</a><a class="btn" href="map.html">Open the map</a></p>
