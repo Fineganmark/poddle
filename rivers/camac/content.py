@@ -27,6 +27,10 @@ SOURCES = {
  "wiki_inch": ("Inchicore, Wikipedia", "https://en.wikipedia.org/wiki/Inchicore"),
  "tower": ("Clondalkin Round Tower, Wikipedia", "https://en.wikipedia.org/wiki/Clondalkin_Round_Tower"),
  "ardagh": ("‘Ardagh calls on government to speed up Camac flood alleviation scheme’, Dublin People (December 2025)", "https://dublinpeople.com/news/southside/articles/2025/12/10/aradagh-flood-scheme"),
+ "ifi2017": ("Fish stock survey of the Camac, 2017, Inland Fisheries Ireland", "https://www.fisheriesireland.ie/sites/default/files/2019-03/ERBD_Camac_2017.pdf"),
+ "crayfish": ("Outbreak of plague affecting crayfish confirmed at River Camac, South Dublin County Council (June 2026)", "https://sdcc.ie/en/news/outbreak-of-plague-affecting-crayfish-confirmed-at-river-camac.html"),
+ "ripples": ("Screening of the documentary film ‘Ripples on the Camac’, South Dublin County Council (November 2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html"),
+ "otters": ("Study of Dublin’s waterways finds 200 signs of otters, The Echo", "https://www.echo.ie/?p=119981"),
  "camacfas": ("River Camac Flood Alleviation Scheme (South Dublin County Council and Dublin City Council)", "https://camacfas.ie/"),
 }
 def src(*keys):
@@ -213,50 +217,256 @@ for _i, _s in enumerate(STOPS):
     _s["n"] = _i + 1
     _s.setdefault("images", [])
 
-# ---- home: introduction and the walk
-_list = "".join(f'<li><a href="{s["slug"]}.html"><strong>{esc(s["name"])}</strong></a> {esc(s["brief"])}</li>' for s in STOPS)
-HOME = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>The River Camac</h1>
-<p class="dek">The Camac rises on Mount Seskin near Brittas and flows through Saggart, Clondalkin, Inchicore and Kilmainham to the Liffey beside Heuston Station.</p></header>
-<p>For three hundred years the Camac was one of Dublin’s hardest-working rivers. It turned the wheels of paper mills, gunpowder mills, flour mills and woollen mills from Saggart to Kilmainham. Today much of it runs through parks, and parts of it run underground.</p>
-<p><a href="map.html">See the river on the map</a>, read the <a href="history.html">short history</a> or the <a href="floods.html">floods page</a>.</p>
-<h2>A walk down the river</h2>
-<p>Twelve stops, from the source to the Liffey.</p>
-<ol class="stoplist">{_list}</ol>
-<p class="note">This section is a draft. It is hidden from search engines and not linked from the rest of the site. Every fact is from a published source, listed on the <a href="sources.html">sources page</a>.</p>
-<p><a href="../index.html">Back to the River Poddle</a></p>
-</div>'''
 
-# ---- history: a short timeline from the stop pages
-TIMELINE = [
- ("Before 606", "A monastery is founded at Kilmainham, on the ridge where the Camac meets the Liffey.", "kilmainham"),
- ("Before 630", "St Crónán Mochua founds a monastery beside the Camac at Clondalkin.", "clondalkin"),
- ("800s", "Viking burials at Kilmainham and Islandbridge.", "kilmainham"),
- ("1100s", "Lands at Kilmainham granted to the Knights Hospitaller.", "kilmainham"),
- ("1663", "The corn mill at Fairview, Corkagh, is recorded as ruinous.", "corkagh"),
- ("1716 to 1815", "Gunpowder is made along the Camac near Clondalkin.", "kilmateed"),
- ("1733", "An explosion stops powder making for a time.", "kilmateed"),
- ("Mid-1700s", "The Swift Brook paper mill starts at Saggart.", "saggart"),
- ("About 1760", "The Golden Bridge is built.", "inchicore"),
- ("About 1800 to 1820", "Kilmainham Mill is built as a flour mill.", "kilmainham-mill"),
- ("Early 1800s", "Thomas Seery and Son set up the Clondalkin paper mill.", "clondalkin"),
- ("1836", "The mill owners dam the river at Aughfarrell for the Brittas ponds.", "mount-seskin"),
- ("1846", "The Camac is culverted under the new terminus at Kingsbridge (Heuston).", "heuston"),
- ("1847", "John McDonnell floods the lands at Brittas to make a lake.", "mount-seskin"),
- ("1903", "Yorkshire textile makers buy Kilmainham Mill.", "kilmainham-mill"),
- ("1971", "The Saggart paper mill closes.", "saggart"),
- ("1987", "The Clondalkin paper mill closes for good.", "clondalkin"),
- ("2000", "Kilmainham Mill, the last working mill on the river, stops.", "kilmainham-mill"),
- ("2011", "Floods in Kilmainham.", "floods"),
- ("2018", "Dublin City Council buys Kilmainham Mill.", "kilmainham-mill"),
+OUT_DIR = os.path.normpath(os.path.join(RIVER_DIR, "..", ".."))
+UNDER = {"heuston"}   # stops where the river runs underground (dotted line on the walk)
+
+# ---- the river walk, in the same form as the Poddle's walk page
+def _stop_li(s):
+    under = ' class="under"' if s["slug"] in UNDER else ""
+    return (f'<li{under}><a href="{s["slug"]}.html"><span class="n">{s["n"]:02d}</span>'
+            f'<span class="t"><strong>{esc(s["name"])}</strong><em>{esc(s["place"])}</em>'
+            f'<span class="d">{esc(s["teaser"])}</span></span></a></li>')
+WALK = f'''<div class="wrap page"><header class="page-head"><p class="kicker">The river walk · Draft</p><h1>Mount Seskin to the Liffey, stop by stop</h1>
+<p class="dek">The Camac rises on Mount Seskin in the Dublin Mountains and runs about 23 km to the Liffey at Heuston. Here it is as a single line, from the hills through Saggart and Clondalkin to the city, in twelve stops. The <a href="map.html">map</a> shows the same stops on today’s streets, with old maps underneath, and <a href="planning.html">the planning files</a> add facts about the river today.</p></header>
+<div class="walk-grid"><ol class="line">{"".join(_stop_li(s) for s in STOPS)}</ol>
+<div class="walk-maps"><p class="note">Pictures of the river along the walk are to come. Solid line: the river in the open. Dotted: underground.</p>
+<p class="xlink"><a href="map.html">Open the map →</a></p></div></div></div>'''
+
+# ---- home
+HOME = f'''<section class="hero water"><div class="wrap hero-in"><div class="hero-text">
+<p class="kicker">Draft · not public yet · Mount Seskin to Heuston</p>
+<h1>The river that worked</h1>
+<p class="lede">For three hundred years the Camac was one of Dublin’s hardest-working rivers. It turned the wheels of paper mills, gunpowder mills, flour mills and woollen mills from Saggart to Kilmainham.</p>
+<p class="lede">It rises on Mount Seskin above Brittas and runs through Saggart, Clondalkin, Bluebell, Drimnagh, Inchicore and Kilmainham to the Liffey beside Heuston Station. Today much of it runs through parks, and parts of it run underground.</p>
+<p class="cta home-cta"><a class="btn" href="walk.html">Walk the river</a><a class="btn" href="history.html">Read the history</a><a class="btn" href="map.html">Open the map</a></p>
+</div></div></section>
+<div class="wrap page narrow"><p class="note">This section is a draft. It is hidden from search engines and not linked from the rest of the site. Every fact is from a published source, listed on the <a href="sources.html">sources page</a>. <a href="../index.html">Back to the River Poddle</a>.</p></div>'''
+
+# ---- history: chapters, each its own page, as on the Poddle
+def _h(slug, name, when, teaser, sections, flag=None):
+    return dict(slug=slug, name=name, when=when, teaser=teaser, sections=sections, images=[], flag=flag)
+HISTORY = [
+ _h("h-saints-and-vikings", "Saints and Vikings", "c. 600 to 900",
+   "Two early monasteries grew up beside the Camac, at Kilmainham and Clondalkin, and the Vikings buried their dead nearby.",
+   [("Two monasteries", [
+     "Kilmainham, Cill Mhaighneann, is named for the church of St Maighneann, founded by 606 on the ridge where the Camac meets the Liffey. " + src("wiki_kil"),
+     "Upstream, St Crónán Mochua founded a monastery beside the Camac at Clondalkin before he died in 630. Its round tower, built in the late 8th or early 9th century, still stands. " + src("mcgill1", "tower"),
+    ]),
+    ("Viking graves", [
+     "Dozens of 9th-century Viking burials with grave goods have been found at Kilmainham and Islandbridge, close to where the Camac joins the Liffey. " + src("wiki_kil"),
+    ])]),
+ _h("h-knights-and-corn", "Knights, churches and corn mills", "1100s to 1600s",
+   "The Knights Hospitaller at Kilmainham, a church at Bluebell, and the first mills on the river.",
+   [("The Knights Hospitaller", [
+     "In the 12th century the lands along the Liffey at Kilmainham were granted to the Knights Hospitaller. Their priory stood where the Royal Hospital, now the Irish Museum of Modern Art, was later built. " + src("wiki_kil"),
+    ]),
+    ("Bluebell", [
+     "Bluebell’s church and graveyard are mentioned as early as 1254, when the area was probably part of the Barnewalls’ Drimnagh Castle estate. " + src("bluebell"),
+    ]),
+    ("The first mills", [
+     "From about the 1600s the river turned mill wheels at Clondalkin. A small corn mill at Fairview, on the Corkagh estate, was already in ruins in 1663. " + src("mcgill1", "clonmills"),
+    ])]),
+ _h("h-gunpowder", "Gunpowder", "1716 to 1815",
+   "For a hundred years the Camac powered gunpowder mills around Clondalkin.",
+   [("Powder mills", [
+     "Gunpowder was made along the Camac near Clondalkin from 1716 until the end of the Napoleonic Wars in 1815, in perhaps nine mills. Nicholas Grueber ran mills from 1716 until an explosion in 1733 stopped work for a while; the Arabin family were making powder in the 1790s, and William Caldbeck had a powder mill near today’s Mill Shopping Centre. " + src("clonmills"),
+     "Remains of four powder mills and two mill ponds survive at Kilmateed. Monica McGill writes that Clondalkin powder was used by British forces in the American War of Independence. " + src("clonmills", "mcgill1"),
+    ])]),
+ _h("h-paper-and-flour", "Paper, flour and cloth", "1750s to 2000",
+   "Paper mills at Saggart and Clondalkin, a flour mill at Kilmainham, and the ponds that kept them running.",
+   [("Paper", [
+     "The Swift Brook mill at Saggart was set up in the mid-1700s and made paper for banknotes and stamps until 1971. In the early 1800s Thomas Seery and Son set up the Clondalkin paper mill, which lasted, with breaks, until 1987. " + src("swift", "brittas", "clonmills"),
+    ]),
+    ("Water on demand", [
+     "To keep the mills turning in dry summers, the mill owners dammed the river at Aughfarrell in 1836, and in 1847 John McDonnell flooded the land at Brittas to make the Brittas ponds. " + src("brittas"),
+    ]),
+    ("Flour and cloth", [
+     "Kilmainham Mill was built around 1800 to 1820 as a flour mill, later made cloth, and stopped in 2000, the last working mill on the river. " + src("niah_mill", "wiki_mill"),
+    ])]),
+ _h("h-railway-and-culverts", "Barracks, railway and culverts", "1760 to 1900",
+   "The city reaches the river: the Golden Bridge, Richmond Barracks, the railway, and the culvert under Heuston.",
+   [("Bridges and barracks", [
+     "The Golden Bridge on Emmet Road was built about 1760, and Richmond Barracks in 1810. " + src("niah_gold", "wiki_inch"),
+    ]),
+    ("The railway", [
+     "The Great Southern and Western Railway built its works at Inchicore in 1846, and its terminus at Kingsbridge, now Heuston, the same year, putting the last stretch of the Camac into a culvert. " + src("wiki_inch", "wiki"),
+     "New Kilmainham was a township of its own from 1867 until it was joined to the city in 1900. " + src("wiki_kil"),
+    ])]),
+ _h("h-floods-and-today", "Floods and the river today", "1932 to today",
+   "Floods in 1932, 1982 and 2011, a flood scheme in the making, and a river that still holds trout.",
+   [("Floods", [
+     "Houses flooded in Clondalkin in 1932 and again in 1982, and in October 2011 the river burst its banks in Kilmainham. A flood scheme for the whole river is being designed. " + src("mcgill2", "inq_fas"),
+     '<p class="xlink"><a href="floods.html">More on the floods page →</a></p>',
+    ]),
+    ("A living river", [
+     "Brown trout live along the whole river, and the councils aim to bring it to good ecological status. " + src("ifi2017", "inq_stories"),
+     '<p class="xlink"><a href="wildlife.html">More on the wildlife page →</a></p>',
+    ])]),
 ]
-_rows = "".join(f'<tr><th scope="row">{esc(d)}</th><td>{esc(t)} <a href="{s}.html">More</a></td></tr>' for d, t, s in TIMELINE)
-HISTORY = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>A short history of the Camac</h1>
-<p class="dek">Monasteries, mills and floods, from the 600s to today.</p></header>
-<p>The Camac was a river for working. Its fall from the hills to the Liffey, steady through the year once the Brittas ponds were built, made it ideal for mills. At least nine worked around Clondalkin alone, making gunpowder, paper, flour, linseed oil and animal feed, and the paper mills at Saggart and Clondalkin lasted into living memory.</p>
-<p>The mills brought pollution too: people remember the river running the colour of the week’s paper, and waste from a shoe polish factory further down. As the city grew over the river, long stretches were put into culverts under roads, railways and Heuston Station.</p>
-<table class="timeline"><caption>Timeline</caption><tbody>{_rows}</tbody></table>
-<p class="note">From the sources on the <a href="sources.html">sources page</a>. Dates for the earliest events are as the sources give them.</p>
-</div>'''
+# The slideshow: one stretch of the river (Inchicore and Kilmainham) on old maps, the Camac picked out in light blue.
+# Images made from the Dublin Historic Maps copies by the script in project files camac/history-maps.py.
+HIST_MAPS = [(f, lab, cap) for f, lab, cap in [
+ ("camac-1760-rocque", "1760", "Inchicore and Kilmainham on John Rocque’s map of County Dublin, 1760"),
+ ("camac-1816-taylor", "1816", "John Taylor’s map of the environs of Dublin, 1816"),
+ ("camac-1831-plan", "1831", "Plan of the city of Dublin, 1831"),
+ ("camac-1912-os", "1912", "Ordnance Survey six-inch map, 1912"),
+ ("camac-1937-os", "1937", "Ordnance Survey six-inch map, 1937"),
+ ("camac-1948-os", "1948", "Ordnance Survey 1:25,000 map, 1948"),
+] if os.path.exists(os.path.join(OUT_DIR, "img", "camac", f + ".jpg"))]
+def _map_show(maps):
+    if not maps:
+        return ""
+    slides = "".join(f'<figure class="ms-slide{" on" if i == 0 else ""}" id="ms-{i}" data-cap="{esc(cap)}"{"" if i == 0 else " aria-hidden=\"true\""}>'
+                     f'<img src="img/camac/{f}.jpg" alt="{esc(cap)}, with the River Camac picked out in light blue" width="1600" height="1145" loading="{"eager" if i == 0 else "lazy"}"></figure>'
+                     for i, (f, lab, cap) in enumerate(maps))
+    thumbs = "".join(f'<li><a class="ms-thumb" href="img/camac/{f}.jpg" data-i="{i}"{" aria-current=\"true\"" if i == 0 else ""}>'
+                     f'<img src="img/camac/{f}-thumb.jpg" alt="" width="320" height="229" loading="lazy"><span>{esc(lab)}</span></a></li>'
+                     for i, (f, lab, cap) in enumerate(maps))
+    return (f'<section class="map-show" aria-label="Old maps of Inchicore and Kilmainham, 1816 to 1948"><div class="ms-stage">{slides}</div>'
+            f'<div class="ms-bar"><p class="ms-cap" aria-live="polite">{esc(maps[0][2])}</p><button class="ms-play" type="button" hidden aria-pressed="false">Pause</button></div>'
+            f'<ol class="ms-thumbs">{thumbs}</ol>'
+            f'<p class="ms-note">The Camac from Inchicore (left) to Kilmainham and Heuston (right), with the river’s line today picked out in light blue. Maps from <a href="https://www.dublinhistoricmaps.ie/">Dublin Historic Maps</a>, compiled by Brian Hollinshead: Taylor 1816 courtesy of Andrew Bonar-Law; 1831 plan courtesy of Dublin City Library and Archive; 1912 courtesy of Morrough Lacey; 1937 courtesy of OpenStreetMap Ireland and Brian Hollinshead; 1948 courtesy of Morrough Lacey. The older maps are less accurate, so the blue line can sit off the river they show.</p></section>'
+            f'<script src="maps.js?v={ASSET_V}" defer></script>')
+HISTORY_INDEX = f'''<div class="wrap page"><header class="page-head"><p class="kicker">History · Draft</p><h1>How the Camac worked for Dublin</h1>
+<p class="dek">From two early monasteries to the mills, the railway and the flood scheme being designed today. Drawn from the sources on the <a href="sources.html">sources page</a>; where the record is thin we say so, and corrections are always welcome.</p></header>
+{_map_show(HIST_MAPS)}
+<ol class="tl big">{"".join(f'<li><a href="{h["slug"]}.html"><span class="when">{esc(h["when"])}</span><strong>{esc(h["name"])}</strong><span>{esc(h["teaser"])}</span></a></li>' for h in HISTORY)}</ol></div>'''
+
+# ---- people
+def _p(pid, name, dates, tag, paras, links):
+    return dict(id=pid, name=name, dates=dates, tag=tag, paras=paras, links=links)
+PEOPLE = [
+ _p("cronan", "St Crónán Mochua", "died 630", "Founder of Clondalkin",
+    ["Crónán Mochua founded the monastery beside the Camac at Clondalkin before his death in 630. Its round tower is the oldest building still standing on the river. " + src("mcgill1", "tower")],
+    [("clondalkin.html", "Clondalkin village"), ("h-saints-and-vikings.html", "Saints and Vikings")]),
+ _p("maighneann", "St Maighneann", "about 600", "Founder of Kilmainham",
+    ["Kilmainham takes its name from St Maighneann’s church, founded by 606 where the Camac meets the Liffey. " + src("wiki_kil")],
+    [("kilmainham.html", "Kilmainham"), ("h-saints-and-vikings.html", "Saints and Vikings")]),
+ _p("grueber", "Nicholas Grueber", "worked 1716 to 1733", "Gunpowder maker",
+    ["Grueber ran gunpowder mills on the Camac near Clondalkin from 1716 until 1733, when an explosion stopped production for a time. " + src("clonmills")],
+    [("kilmateed.html", "Kilmateed"), ("h-gunpowder.html", "Gunpowder")]),
+ _p("caldbeck", "William Caldbeck", "1700s", "Powder miller and landlord",
+    ["Caldbeck had a gunpowder mill on the Camac near where the Mill Shopping Centre now stands, and leased the site on which Thomas Seery built the Clondalkin paper mill. " + src("clonmills")],
+    [("clondalkin.html", "Clondalkin village")]),
+ _p("seery", "Thomas Seery", "early 1800s", "Paper maker",
+    ["Thomas Seery and Son set up the Clondalkin paper mill in the early 19th century. Under later owners it worked, on and off, until 1987. " + src("clonmills")],
+    [("clondalkin.html", "Clondalkin village"), ("h-paper-and-flour.html", "Paper, flour and cloth")]),
+ _p("mcdonnell", "John McDonnell", "1830s and 1840s", "Paper maker at Saggart",
+    ["McDonnell, of the Saggart paper mills, led the mill owners who dammed the Camac at Aughfarrell in 1836. In 1847 he bought land at Brittas and flooded it to make the Brittas ponds, a store of water for the mills in summer. " + src("brittas")],
+    [("mount-seskin.html", "Mount Seskin and the Slade"), ("saggart.html", "Saggart")]),
+ _p("dowling", "Patrick Dowling", "1820s and 1830s", "Chandler and flour merchant",
+    ["Dowling took over Kilmainham Mill in 1822 and is listed as a flour merchant in 1836. " + src("niah_mill")],
+    [("kilmainham-mill.html", "Kilmainham Mill")]),
+ _p("brophy", "William Brophy", "owner from 1867", "Miller at Kilmainham",
+    ["Brophy bought Kilmainham Mill in 1867, put in a steam engine in 1868, and in the late 1880s rebuilt the head race and water wheel with iron work by M. Byrne of Dublin. " + src("niah_mill")],
+    [("kilmainham-mill.html", "Kilmainham Mill")]),
+ _p("kennedys", "Norrin Kennedy and John O’Loughlin Kennedy", "from 1973", "The Weavers Shed",
+    ["The Kennedys bought Kilmainham Mill in 1973 and ran it as The Weavers Shed, a woollen mill that did every stage of making cloth, until production stopped in 2000. " + src("wiki_mill")],
+    [("kilmainham-mill.html", "Kilmainham Mill")]),
+ _p("brady", "Kit Brady", "from 1947", "Machine man at Swift Brook",
+    ["Brady started at the Swift Brook paper mill in Saggart in 1947 and was a machine man there for eleven years. His memories of the mill are in South Dublin Libraries’ collection. " + src("swift")],
+    [("saggart.html", "Saggart")]),
+ _p("keogh", "Tommy Keogh", "1900s", "Paper mill worker",
+    ["Keogh worked at the Clondalkin paper mill for over 25 years and remembered that the river ran the colour of whatever paper was being made that week. " + src("inq_stories")],
+    [("clondalkin.html", "Clondalkin village")]),
+ _p("grattan", "Henry Grattan", "1746 to 1820", "Politician",
+    ["The park at Grattan Crescent, once the mill pond for Kilmainham Mill, is named after Grattan, who campaigned for the independence of the Irish parliament. " + src("grattan")],
+    [("richmond-park.html", "Richmond Park and Grattan Crescent")]),
+ _p("mcgill", "Monica McGill", "today", "Local historian",
+    ["McGill’s local history columns in The Echo tell the story of the Camac in Clondalkin, from the monastery to the mills and floods, and are among the main sources for these pages. " + src("mcgill1", "mcgill2")],
+    [("clondalkin.html", "Clondalkin village"), ("floods.html", "Floods")]),
+]
+PEOPLE_PAGE = ('<div class="wrap page"><header class="page-head"><p class="kicker">People · Draft</p><h1>Camac People</h1>'
+  '<p class="dek">Saints and powder makers, paper makers and millers, and the people who remember the river: lives that ran alongside the Camac. Each links to the places where their story is told.</p></header>'
+  '<nav class="arch-toc" aria-label="People on this page"><ul>' + "".join(f'<li><a href="#{pp["id"]}">{esc(pp["name"])}</a></li>' for pp in PEOPLE) + '</ul></nav>'
+  '<div class="page-grid solo"><div class="text">'
+  + "".join(f'<section id="{pp["id"]}" class="person"><h2>{esc(pp["name"])}</h2><p class="when">{esc(pp["dates"])} <span>·</span> {esc(pp["tag"])}</p>'
+            + "".join(f"<p>{esc(x)}</p>" for x in pp["paras"])
+            + '<p class="on-site">On this site: ' + " · ".join(f'<a href="{u}">{esc(t)}</a>' for u, t in pp["links"]) + '</p></section>' for pp in PEOPLE)
+  + '</div></div></div>')
+
+# ---- wildlife
+WILDLIFE = [
+ ("Fish", [
+   "Inland Fisheries Ireland surveyed five places on the Camac in September 2017, from Moneenalion Commons near Baldonnel down to Lansdowne Valley. Brown trout were found at every site and were the commonest fish, with young of the year and fish up to three years old. The biggest, 27.2 cm long, was caught in Corkagh Park. " + src("ifi2017"),
+   "Minnows, three-spined sticklebacks and lampreys were found too; the lampreys only in Corkagh Park, which had the most fish of all. " + src("ifi2017"),
+   "Fish can still live in the river even through the city, which surprised the council’s drainage engineers. " + src("inq_stories"),
+ ]),
+ ("Water quality", [
+   "In 2017 the fisheries scientists rated the four sites from Baldonnel to Yellow Meadows as moderate and Lansdowne Valley as poor. Under the EU Water Framework Directive the river is meant to reach good ecological status by 2027. " + src("ifi2017", "inq_stories"),
+   "The river carried the waste of the paper mills and of a shoe polish factory on the Long Mile Road for many years. " + src("mcgill1"),
+ ]),
+ ("White-clawed crayfish", [
+   "The native white-clawed crayfish, a protected and globally threatened species, lived in the Camac. In June 2026 crayfish plague, a disease caused by a water mould, was confirmed in the river at Corkagh Park. Earlier outbreaks in Ireland since 2015 have wiped out the crayfish where they struck. " + src("crayfish"),
+   "Anyone who uses the river is asked to clean, check and dry their boots and gear, and to report dead crayfish to the National Parks and Wildlife Service. " + src("crayfish"),
+ ]),
+ ("Otters", [
+   "A study of Dublin’s rivers for Dublin City Council found many signs of otters on the Dodder and the Tolka, but said the Poddle and the Camac appeared to support far fewer. " + src("otters"),
+ ]),
+ ("Friends of the Camac", [
+   "Friends of the Camac, a local group, worked with the artists Anne Cleary and Denis Connolly and the fisheries scientist Ken Whelan on a short film about the river’s wildlife and heritage west of Clondalkin, ‘Ripples on the Camac’, first shown in Clondalkin in November 2026. " + src("ripples"),
+ ]),
+]
+WILDLIFE_PAGE = (f'<article class="wrap page"><header class="page-head"><p class="kicker">Nature · Draft</p><h1>Wildlife of the Camac</h1>'
+  f'<p class="dek">Brown trout from Baldonnel to Drimnagh, lampreys in Corkagh Park, and a crayfish under threat.</p></header>'
+  f'<aside class="brief"><strong>In brief</strong><p>For a river that worked so hard, the Camac is still full of life. Brown trout live along it, the councils are working to improve its water, and local people have formed a group to look after it.</p></aside>'
+  f'<div class="page-grid solo"><div class="text">'
+  + "".join(f'<section id="w-{i}"><h2>{esc(h)}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in ps) + '</section>' for i, (h, ps) in enumerate(WILDLIFE))
+  + '<aside class="flag"><strong>To check</strong> Birds, bats and plants along the Camac still need a source, for example the flood scheme’s ecology surveys when they are published.</aside>'
+  + '</div></div></article>')
+
+# ---- media
+MEDIA = [
+ ("Films and radio", [
+  ("Ripples on the Camac (2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html", "A 15-minute film about the river’s wildlife and heritage, by Anne Cleary and Denis Connolly with Ken Whelan and Friends of the Camac, shown with Clondalkin Camera Club’s film The River Camac."),
+  ("Is there any future for Clondalkin Paper Mills? (RTÉ Archives)", "https://www.rte.ie/archives/2016/1222/840693-clondalkin-paper-mills-under-threat", "Television report on the threatened paper mill."),
+  ("Clondalkin mill sit-in (RTÉ Archives)", "https://www.rte.ie/archives/2017/0124/847281-clondalkin-mill-sit-in", "News report on the workers’ occupation of the paper mill in 1982."),
+ ]),
+ ("Articles", [
+  ("In Inchicore, sharing stories of the Camac river (Dublin Inquirer)", "https://www.dublininquirer.com/in-inchicore-sharing-stories-of-the-camac-river/", "Local memories of the river: the paper mill, the culverts and the Golden Bridge."),
+  ("Planned flood defences along the Camac (Dublin Inquirer, April 2024)", "https://www.dublininquirer.com/planned-flood-defences-would-protect-homes-and-businesses-along-the-camac-in-bluebell-inchicore-and-kilmainham/", "The flood scheme’s options."),
+  ("With no plan for Kilmainham Mill, council’s restoration of it is “in abeyance” (Dublin Inquirer)", "https://www.dublininquirer.com/with-no-plan-for-kilmainham-mill-councils-restoration-of-it-is-in-abeyance/", ""),
+  ("Restoration works on Kilmainham Mill begin (Dublin People)", "https://dublinpeople.com/?p=41778", ""),
+  ("Kilmainham Mills decision to be appealed (The Irish Times)", "https://www.irishtimes.com/news/kilmainham-mills-decision-to-be-appealed-1.1147694", ""),
+  ("Monica McGill: The Camac played a central part from early Celtic Christian times (The Echo)", "https://www.echo.ie/?p=153048", ""),
+  ("Monica McGill on the Camac and its floods (The Echo)", "https://www.echo.ie/?p=174188", ""),
+  ("Point in Time: The fight to save the Mill (The Echo)", "https://www.echo.ie/?p=131764", "The Clondalkin paper mill campaign."),
+  ("This week in 1982: Clondalkin Paper Mill occupation (The Echo)", "https://www.echo.ie/?p=96071", ""),
+  ("Rewind: Swiftbrook Paper Mills (The Echo)", "https://www.echo.ie/?p=119532", ""),
+  ("Ardagh calls on government to speed up Camac flood alleviation scheme (Dublin People, December 2025)", "https://dublinpeople.com/news/southside/articles/2025/12/10/aradagh-flood-scheme", ""),
+ ]),
+ ("Libraries and archives", [
+  ("South Dublin Libraries local studies (Source)", "https://source.southdublinlibraries.ie/", "Photographs and documents on the Clondalkin and Saggart mills."),
+  ("The Mills of South Dublin County (Ask About Ireland)", "https://askaboutireland.ie/reading-room/history-heritage/built-heritage-1700-today/the-mills-of-south-dublin", ""),
+ ]),
+]
+MEDIA_PAGE = ('<div class="wrap page narrow"><header class="page-head"><p class="kicker">Media · Draft</p><h1>The Camac in film, radio and print</h1>'
+  '<p class="dek">Films, archive reports and articles about the River Camac.</p></header>'
+  + "".join(f'<section><h2>{esc(h)}</h2><ul class="links">' + "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a>' + (f': {esc(d)}' if d else "") + '</li>' for t, u, d in items) + '</ul></section>' for h, items in MEDIA)
+  + '<p class="note">Know of a film, programme or article about the Camac? Email <a href="mailto:hello@poddle.ie">hello@poddle.ie</a>.</p></div>')
+
+# ---- planning files along the river (national planning applications map, read 28 Dec 2026; appeal files from An Coimisiún Pleanála)
+PLANNING = json.load(open(os.path.join(RIVER_DIR, "planning.json"), encoding="utf-8"))
+_STOP_NAME = {s["slug"]: s["name"] for s in STOPS}
+_plan_rows = ""
+for _slug in [s["slug"] for s in STOPS]:
+    fs = [f for f in PLANNING if f["stop"] == _slug]
+    if not fs:
+        continue
+    _plan_rows += f'<h2 id="p-{_slug}"><a href="{_slug}.html">{esc(_STOP_NAME[_slug])}</a></h2>'
+    for f in fs:
+        links = []
+        if f["acp"]:
+            links.append(f'<a href="https://www.pleanala.ie/en-ie/case/{f["acp"]}" rel="noopener">Appeal file, An Coimisiún Pleanála →</a>')
+        links.append(f'<a href="map.html?mill={f["id"]}">Show on the map →</a>')
+        _plan_rows += (f'<section class="plan-item" id="{f["id"]}"><h3>{esc(f["name"])}</h3><p class="when">{esc(f["ref"])} <span>·</span> {esc(f["date"])}</p>'
+                       f'<p>{esc(f["what"])}</p><p>{esc(f["why"])}</p><p class="xlink">{" ".join(links)}</p></section>')
+PLANNING_PAGE = (f'<div class="wrap page narrow"><header class="page-head"><p class="kicker">Planning files · Draft</p><h1>What the planning files say about the Camac</h1>'
+  f'<p class="dek">Planning applications on the river’s banks, from Mount Seskin to Kilmainham: what was proposed, what was decided, and what the files tell us about the river.</p></header>'
+  f'<p>These are {len(PLANNING)} of the applications whose sites touch the river, chosen for what they say about it. Most come from the national planning applications map; where a case went to appeal, the inspector’s report was read for facts about the river. Their outlines are on the <a href="map.html">map</a> (switch on “Planning files”).</p>'
+  + _plan_rows +
+  '<p class="note">Site outlines and details: national planning applications map (Department of Housing, Local Government and Heritage), Dublin City Council records from 2019 and South Dublin County Council records. Appeal decisions: An Coimisiún Pleanála (formerly An Bord Pleanála).</p></div>')
 
 # ---- floods
 FLOODS_LIST = [
@@ -276,51 +486,98 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 <p>South Dublin County Council and Dublin City Council are working on a flood scheme for the whole river, from Mount Seskin to the Liffey. In April 2024 the council’s engineers said a 1 in 100 year flood would put 841 homes and 141 other buildings at risk today, and 1,352 homes and 200 other buildings if rainfall rises by a fifth by 2100. ({esc(src("inq_fas"))})</p>
 <p>The options shown then were: flood storage in Corkagh Park and Yellow Meadows and two dams in Lansdowne Valley Park; the same with flood walls at Labre Park, Bluebell Avenue, Turvey Park and Old Kilmainham; or storage at the Saggart lakes with walls at Ballymount, Gallanstown and Goldenbridge. The councils hoped to apply for planning in 2025. ({esc(src("inq_fas"))})</p>
 <p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. ({esc(src("ardagh"))})</p>
-<p><a href="https://camacfas.ie/">The scheme’s own website</a> has the latest news.</p>
+<p><a href="https://camacfas.ie/">The scheme’s own website</a> has the latest news. Several planning applications by the river have been refused until the scheme is built: see <a href="planning.html">what the planning files say</a>.</p>
 <aside class="flag"><strong>To check</strong> The 2024 risk figures (841 homes) and the 2025 figure (413 properties) count different things; camacfas.ie may explain. Hurricane Charlie (August 1986) flooded much of south Dublin; whether it hit the Camac still needs a source.</aside>
 </div>'''
 
 # ---- sources
-_src = "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for t, u in SOURCES.values())
-SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>Sources for the Camac pages</h1>
-<p class="dek">Where the facts on these pages come from.</p></header>
-<ul>{_src}</ul>
-<h2>Still to read</h2>
-<ul><li>Clair L. Sweeney, <em>The Rivers of Dublin</em> (1991), the Camac chapter.</li>
-<li>Joe Doyle’s history of the Camac, and Hoare (1976), as cited by Wikipedia.</li>
-<li>South Dublin Libraries’ local studies collection: the Swiftbrook and Clondalkin paper mill histories.</li>
-<li>Dublin City Library and Archive: Kilmainham Township minutes (1868 to 1900), sewer and culvert maps for Kilmainham, Inchicore and Heuston, and reports on the Camac floods.</li>
-<li>Dublin City Council’s Kilmainham Mill conservation plan (2002).</li></ul>
-</div>'''
 
-# ---- map: the same map code as the Poddle map (map.js), with the river line and the 12 stops.
+# ---- sources, laid out as on the Poddle's sources page
+_ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas"]
+_HERITAGE = ["niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell"]
+_NEWS = ["mcgill1", "mcgill2", "inq_fas", "inq_stories", "ardagh", "otters", "crayfish", "ripples"]
+_REPORTS = ["ifi2017", "camacfas"]
+def _ul(keys):
+    return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' for k in keys) + '</ul>'
+assert set(_ONLINE + _HERITAGE + _NEWS + _REPORTS) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _NEWS + _REPORTS)
+SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Sources · Draft</p><h1>Sources</h1>
+<p class="dek">Maps, reports and articles about the River Camac, and the books still to read.</p></header>
+<section><h2>Reference and encyclopedia</h2>{_ul(_ONLINE)}</section>
+<section><h2>Heritage records and local studies</h2>{_ul(_HERITAGE)}</section>
+<section><h2>Newspapers and news</h2>{_ul(_NEWS)}</section>
+<section><h2>Reports and surveys</h2>{_ul(_REPORTS)}</section>
+<section><h2>Maps</h2><ul class="links plain"><li>River line: © OpenStreetMap contributors.</li>
+<li>Old maps on the <a href="map.html">map</a> and the <a href="history.html">history page</a>: copies of maps from <a href="https://www.dublinhistoricmaps.ie/">Dublin Historic Maps</a>, compiled by Brian Hollinshead, with the courtesy lines given there.</li></ul></section>
+<section><h2>Planning files</h2><p>National planning applications map (Department of Housing, Local Government and Heritage) and inspectors’ reports from An Coimisiún Pleanála, listed on the <a href="planning.html">planning page</a>.</p></section>
+<section><h2>Still to read</h2><ul class="links plain"><li>Clair L. Sweeney, The Rivers of Dublin (1991), the Camac chapter</li>
+<li>Joseph W. Doyle, Ten Dozen Waters: The Rivers and Streams of County Dublin, and Hoare (1976), as cited by Wikipedia</li>
+<li>South Dublin Libraries’ local studies: the Swiftbrook and Clondalkin paper mill histories</li>
+<li>Dublin City Library and Archive: Kilmainham Township minutes (1868 to 1900), sewer and culvert maps for Kilmainham, Inchicore and Heuston, and reports on the Camac floods</li>
+<li>Dublin City Council, Kilmainham Mill conservation plan (2002)</li></ul></section></div>'''
+
+# ---- map: the same map code as the Poddle map (map.js): river line, 12 stops, planning files and old maps.
 # river.json: OpenStreetMap ways named "Camac" (fetched 27 Dec 2026), plus the unnamed stream that links the
 # Mount Seskin headwater to them near Brittas, joined source to mouth and simplified to about 4 m; t=1 where OSM marks it as a tunnel or culvert of 60 m or more.
+# Old maps: our own copies of the Dublin Historic Maps tiles along the Camac (img/dhm-camac/<map>-<sheet>/, zoom 12-17,
+# made 28 Dec 2026 by the script in project files camac/fetch-dhm-tiles.py), using the Poddle's list of maps (DHMAPS).
 RIVER_LINE = json.load(open(os.path.join(RIVER_DIR, "river.json"), encoding="utf-8"))
 STOPS_JS = [dict(n=s["n"], slug=s["slug"], name=s["name"], place=s["place"], teaser=s["brief"], lat=s["lat"], lon=s["lon"]) for s in STOPS]
-MAPDATA = json.dumps(dict(river=RIVER_LINE, riverName="The Camac", trimPanel=True, fitRiver=True, stops=STOPS_JS, mills=[], works=[], gauges=[]), ensure_ascii=False)
-MAP = ('<div class="wrap page"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>The Camac on today’s map</h1>'
- '<p class="dek">The river from Mount Seskin to the Liffey at Heuston, with the twelve walk stops. Solid where it runs open, dotted where it goes underground.</p></header>'
+_dh = []
+for i, m in enumerate(DHMAPS):
+    tiles = []
+    for j in range(5):   # sheet numbers as in the original DHMAPS list (the fetch script used them)
+        d = f"img/dhm-camac/{i}-{j}"
+        if os.path.isdir(os.path.join(OUT_DIR, d)):
+            zs = sorted(int(z) for z in os.listdir(os.path.join(OUT_DIR, d)))
+            tiles.append(dict(url=d + "/{z}/{x}/{y}.webp", minNativeZoom=zs[0], maxNativeZoom=zs[-1]))
+    if tiles:
+        _dh.append(dict(name=m["name"], short=m["short"], tiles=tiles))
+_PLAN_JS = [{k: f[k] for k in ("id", "ref", "council", "name", "addr", "lat", "lon", "date", "what", "why", "page", "outline", "approx", "acp")} for f in PLANNING]
+MAPDATA = json.dumps(dict(river=RIVER_LINE, riverName="The Camac", trimPanel=True, fitRiver=True, stops=STOPS_JS, dhmaps=_dh, planning=_PLAN_JS,
+                          portals=dict(DCC="https://planning.agileapplications.ie/dublincity", SDCC="https://sdcc.ie/en/services/planning-building-control/online-planning/", ACP="https://www.pleanala.ie/en-ie/case/"),
+                          mills=[], works=[], gauges=[]), ensure_ascii=False)
+MAP = ('<div class="wrap page"><header class="page-head"><p class="kicker">Map · Draft</p><h1>The Camac on today’s map</h1>'
+ '<p class="dek">The river from Mount Seskin to the Liffey at Heuston, with the twelve walk stops, the planning files along its banks, and old maps underneath if you want them. Use the panel to choose what to show.</p></header>'
  '<div class="map-shell"><div id="map" role="region" aria-label="Map of the River Camac"></div>'
  '<div id="layers" class="map-panel" aria-label="Choose what to show on the map"></div></div>'
- '<details class="map-notes note" id="map-notes"><summary>How the line was drawn</summary>'
+ '<details class="map-notes note" id="map-notes"><summary>How the line was drawn, and where the old maps come from</summary>'
+ '<p>Old maps: choose a map from the list at the top right of the map to lay it under the river line, use the slider to fade it, and press Today to take it away. They are copies of maps from ' + DHM_LINK + ', compiled by Brian Hollinshead, who scanned and fitted them to today’s streets with other collectors and libraries. We keep copies only for the area around the river. Shown with thanks: '
+ + '; '.join(m["name"] + (' (courtesy ' + m["courtesy"] + ')' if m["courtesy"] else '') for m in DHMAPS if any(d["name"] == m["name"] for d in _dh))
+ + '. Some cover only part of the river, and the older surveys are less accurate.</p>'
+ '<p>Planning files: site outlines from the national planning applications map; see <a href="planning.html">what the planning files say</a>.</p>'
  '<p>River line © OpenStreetMap contributors. From its source on Mount Seskin the line follows the stream that OpenStreetMap names Camac, then an unnamed stretch past the ponds near Brittas where the named river begins. Short culverts under roads are drawn as open river. The Kilmateed pin is approximate.</p>'
  '</details>'
- '<noscript><p>The map needs JavaScript.</p></noscript></div>'
+ '<noscript><p>The map needs JavaScript. The stops are also listed on the <a href="walk.html">river walk page</a>.</p></noscript></div>'
  '<link rel="stylesheet" href="vendor/leaflet.css">'
  '<script src="vendor/leaflet.js"></script>'
  '<script>const DATA = ' + MAPDATA + ';</script>'
  '<script src="mapsafe.js?v=' + ASSET_V + '"></script><script src="flow.js?v=' + ASSET_V + '"></script><script src="map.js?v=' + ASSET_V + '"></script>')
 
+# ---- pages
 PAGES = [
  ("index", "The River Camac, Dublin (draft)", "Draft of a poddle.ie section on the River Camac, from Mount Seskin to the Liffey at Heuston.", HOME),
- ("map", "Map of the River Camac (draft)", "Draft map of the River Camac, from the hills above Saggart to the Liffey at Heuston.", MAP),
- ("history", "A short history of the River Camac (draft)", "Monasteries, mills and floods on the River Camac, from the 600s to today.", HISTORY),
+ ("walk", "The river walk · River Camac (draft)", "Walk the River Camac in twelve stops, from Mount Seskin through Saggart, Clondalkin and Inchicore to the Liffey at Heuston.", WALK),
+ ("map", "Map of the River Camac (draft)", "Map of the River Camac, with the walk stops, planning files and old maps.", MAP),
+ ("history", "History · River Camac (draft)", "How the River Camac worked for Dublin, from early monasteries to mills, the railway and the flood scheme.", HISTORY_INDEX),
+ ("people", "Camac People (draft)", "The people whose lives ran alongside the River Camac.", PEOPLE_PAGE),
+ ("wildlife", "Wildlife of the Camac (draft)", "Brown trout, lampreys and the white-clawed crayfish: wildlife of the River Camac.", WILDLIFE_PAGE),
+ ("media", "The Camac in film and print (draft)", "Films, archive reports and articles about the River Camac.", MEDIA_PAGE),
  ("floods", "Floods on the River Camac (draft)", "Known floods on the River Camac and the flood scheme for the river.", FLOODS),
+ ("planning", "Planning files · River Camac (draft)", "Planning applications along the River Camac and what they say about the river.", PLANNING_PAGE),
  ("sources", "Sources for the Camac pages (draft)", "Where the facts on the Camac pages of poddle.ie come from.", SOURCES_PAGE),
 ]
 for _i, _s in enumerate(STOPS):
     _prev = (STOPS[_i - 1]["slug"], STOPS[_i - 1]["name"]) if _i else None
     _next = (STOPS[_i + 1]["slug"], STOPS[_i + 1]["name"]) if _i + 1 < len(STOPS) else None
-    _body = article(_s, f'Stop {_s["n"]} of {len(STOPS)} · {esc(_s["place"])} · Draft', _prev, _next, ("index.html", "The Camac"), top_nav=True)
+    _pl = [f for f in PLANNING if f["stop"] == _s["slug"]]
+    if _pl:
+        _s["after"] = ('<section class="watch plan"><h2>From the planning files</h2><ul>' + "".join(
+            f'<li><a href="planning.html#{f["id"]}">{esc(f["name"])}</a> ({esc(f["ref"])})</li>' for f in _pl) + '</ul></section>')
+    _body = article(_s, f'Stop {_s["n"]} of {len(STOPS)} <span>·</span> {esc(_s["place"])} <span>·</span> Draft', _prev, _next, ("walk.html", "The river walk"), top_nav=True)
     PAGES.append((_s["slug"], f'{_s["name"]} · River Camac (draft)', _s["teaser"], _body))
+for _i, _h in enumerate(HISTORY):
+    _prev = (HISTORY[_i - 1]["slug"], HISTORY[_i - 1]["name"]) if _i else None
+    _next = (HISTORY[_i + 1]["slug"], HISTORY[_i + 1]["name"]) if _i + 1 < len(HISTORY) else None
+    _body = article(_h, f'History <span>·</span> {esc(_h["when"])} <span>·</span> Draft', _prev, _next, ("history.html", "History"))
+    _body = _body.replace("<span>Upstream</span>", "<span>Earlier</span>").replace("<span>Downstream</span>", "<span>Later</span>")
+    PAGES.append((_h["slug"], f'{_h["name"]} · River Camac (draft)', _h["teaser"], _body))
