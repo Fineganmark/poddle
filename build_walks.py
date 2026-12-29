@@ -41,15 +41,36 @@ SCHOOL_WALKS = [
     more=("tymon", "Tymon on the river walk")),
    dict(name="The river leaves the park", where="The small footbridge at the east end of the wetland", lat=53.30396, lon=-6.32816,
     img=("tymon-footbridge", "The footbridge over the Poddle at the east end of the wetland, Tymon Park. Photo: Mark Finegan, November 2026."),
-    text=["From here the Poddle runs on in a narrow, steep-sided channel past Whitehall, towards Kimmage. Just past Kimmage Manor it begins its first long run underground, and on its way it passes under Harold’s Cross, the Grand Canal, St Patrick’s Cathedral and Dublin Castle before it reaches the Liffey at Wellington Quay."],
+    text=["Just past the park, between today’s Glendown Grove and Wellington Lane, the medieval City Watercourse from the Dodder once joined this stream, the Tymon River. From that meeting it is the Poddle proper: the river that fed the city for hundreds of years and gave Dublin its name.",
+          "From here the Poddle runs on in a narrow, steep-sided channel past Whitehall, towards Kimmage. Just past Kimmage Manor it begins its first long run underground, and on its way it passes under Harold’s Cross, the Grand Canal, St Patrick’s Cathedral and Dublin Castle before it reaches the Liffey at Wellington Quay."],
     look="Which way is the water flowing? Look for a grey wagtail, a small grey and yellow bird that bobs its tail by the water.",
     do="Stand on the bridge and point the way the river is going. Then turn round and point back to the lake, upstream.",
     ask="The river goes underground in the city. Why do you think people covered it over?",
     more=("walk", "Follow the river all the way to the Liffey")),
   ],
   workbook="Tymon Park River Walk",
-  extra=("Want to go further?", ["Older classes can follow the river upstream on the other side of the M50, where it runs through a beech wood with small ponds and a weir, and then under the motorway through a pair of arched tunnels. The footbridge over the M50 at the south of the park links the two halves; allow at least another hour.",
-          "The <a href=\"m50-crossing.html\">M50 crossing</a> and <a href=\"tymon.html\">Tymon</a> pages have photos of that stretch, and the story of Tymon Castle and the esker, a ridge left by the Ice Age."])),
+  ext=dict(title="Want to go further? Over the M50",
+   intro=["Older classes can carry on to the western half of the park, called Tymon North. Cross the M50 by the footbridge at the south of the park, about 1.2 km from the lake, then follow the river back north. Allow at least another hour for stop 5, and more for the castle meander."],
+   stops=[
+    dict(n="5", name="The beech wood and the weir", where="Tymon North, just west of the M50, by the beech wood", lat=53.30113, lon=-6.34283,
+     img=("tymon-beech-wood", "The Poddle running through the beech wood in Tymon North. Photo: Mark Finegan, November 2026."),
+     img2=("tymon-weir", "A small weir on the Poddle in Tymon North, a little upstream of the beech wood. Photo: Mark Finegan, November 2026."),
+     text=["Here the river is at its wildest in the city: a stream winding between beech trees over a carpet of leaves, with a small weir just upstream. West of the motorway the Poddle follows its old line and then a new course of ponds, cascades and waterfalls made in the 1980s, linked by sluices and underground channels. A dense clay called marl holds the water in without a liner.",
+           "Otters have moved into the upper river since 2020, and a holt, an otter’s den, was found in Tymon North that September. Then the river leaves through a pair of arched tunnels under the M50."],
+     look="The weir, and how the water speeds up as it drops. In autumn, beech nuts and leaves floating downstream.",
+     do="Drop a leaf in above the weir and time how long it takes to reach the bottom. Is the water faster or slower than the class walking beside it?",
+     ask="Why might an otter choose to live in a city park, beside a motorway?",
+     more=("m50-crossing", "The M50 crossing")),
+   ],
+   meander=dict(n="M", name="A route less taken: Tymon Castle and the esker", where="Tymon Lane, in the far west of Tymon North, about 2 km beyond stop 5", lat=53.2883, lon=-6.3606,
+     img=("timon-castle-1791", "Timon Castle, Co. Dublin, an engraving of 1791."),
+     text=["Tymon Lane runs along the top of the Tymon and Greenhills Esker, a long ridge of sand and gravel left by a stream flowing under a glacier at the end of the last Ice Age, more than 10,000 years ago. For centuries the lane was the main way between Tallaght and the townlands towards Dublin.",
+           "Beside it, on the high ground above the marshy river, stood Tymon Castle, a two-storey tower house thought to date from the 12th or 15th century, built as an outpost of the Pale. It was ruinous by 1547, a place for picnics for generations, and was knocked down as unsafe in 1960. Nothing stands now, but the site is a recorded monument, and local tradition says the castle was built to guard the river’s source."],
+     look="The ridge: notice how the lane runs higher than the ground on either side. Compare the view with the 1791 engraving.",
+     do="Sketch the castle from the engraving, then sketch what is there today.",
+     ask="Why would people build a castle on a ridge, close to a river?",
+     more=("tymon", "Tymon on the river walk"))),
+  extra=("More to explore", ["The <a href=\"m50-crossing.html\">M50 crossing</a> and <a href=\"tymon.html\">Tymon</a> pages have more photos of Tymon North and the full story of the castle and the esker."])),
 
  dict(slug="walk-kimmage-harolds-cross", name="Kimmage to Harold’s Cross: the mill road",
   short="Kimmage to Harold’s Cross", area="Kimmage, Mount Argus and Harold’s Cross",
@@ -124,25 +145,35 @@ SCHOOL_WALKS = [
   extra=("Want to go further?", ["From the canal, older classes can carry on along the river’s buried route through the Liberties to St Patrick’s Cathedral, about 1.5 km more, using the <a href=\"st-patricks.html\">St Patrick’s Cathedral</a> page. The <a href=\"resources.html#workbooks\">Walk the Hidden River</a> workbook covers the city end, from Blackpitts to the Liffey."])),
 ]
 
-def walk_stop(i, s):
-    img = ""
-    if s["img"]:
-        f, cap = s["img"]
-        src = f"img/{f}" if "." in f else f"img/{f}.jpg"
-        img = f'<figure class="fig ws-fig"><img src="{src}" alt="{esc(cap)}" loading="lazy"><figcaption>{esc(cap)}</figcaption></figure>'
+def walk_fig(im):
+    f, cap = im
+    src = f"img/{f}" if "." in f else f"img/{f}.jpg"
+    return f'<figure class="fig ws-fig"><img src="{src}" alt="{esc(cap)}" loading="lazy"><figcaption>{esc(cap)}</figcaption></figure>'
+
+def walk_stop(i, s, label=None):
+    img = (walk_fig(s["img"]) if s["img"] else "") + (walk_fig(s["img2"]) if s.get("img2") else "")
+    n = label or str(i + 1)
+    title = "Meander" if n == "M" else f"Stop {n}"
     rows = "".join(f'<div><dt>{t}</dt><dd>{esc(s[k])}</dd></div>' for t, k in (("Look for", "look"), ("Try this", "do"), ("Talk about", "ask")))
-    return (f'<li class="ws" id="stop-{i+1}"><span class="ws-n" aria-hidden="true">{i+1}</span><div class="ws-body">'
-            f'<h3><span class="vh">Stop {i+1}: </span>{esc(s["name"])}</h3><p class="ws-where">{esc(s["where"])}</p>'
+    return (f'<li class="ws{" ws-opt" if label else ""}" id="stop-{n.lower()}"><span class="ws-n" aria-hidden="true">{n}</span><div class="ws-body">'
+            f'<h3><span class="vh">{title}: </span>{esc(s["name"])}</h3><p class="ws-where">{esc(s["where"])}</p>'
             + "".join(f"<p>{esc(p)}</p>" for p in s["text"]) +
             f'<dl class="ws-do">{rows}</dl>'
             f'<p class="xlink"><a href="{s["more"][0]}.html">{esc(s["more"][1])} →</a></p></div>{img}</li>')
 
 def walk_page(w):
-    bounds = [[s["lat"], s["lon"]] for s in w["stops"]]
+    ext = w.get("ext")
+    extra_stops = (ext["stops"] + [ext["meander"]]) if ext else []
+    bounds = [[s["lat"], s["lon"]] for s in w["stops"] + extra_stops]
     lo = min(b[0] for b in bounds) - 0.004; hi = max(b[0] for b in bounds) + 0.004
     wl = min(b[1] for b in bounds) - 0.006; el = max(b[1] for b in bounds) + 0.006
     near = [r for r in river if any(lo <= c[0] <= hi and wl <= c[1] <= el for c in r["c"])]
-    data = json.dumps(dict(river=near, stops=[dict(n=i + 1, name=s["name"], where=s["where"], lat=s["lat"], lon=s["lon"]) for i, s in enumerate(w["stops"])]), ensure_ascii=False)
+    data = json.dumps(dict(river=near, stops=[dict(n=i + 1, name=s["name"], where=s["where"], lat=s["lat"], lon=s["lon"]) for i, s in enumerate(w["stops"])]
+                           + [dict(n=s["n"], name=s["name"], where=s["where"], lat=s["lat"], lon=s["lon"], opt=True) for s in extra_stops]), ensure_ascii=False)
+    ext_html = ""
+    if ext:
+        ext_html = (f'<section class="walk-stops walk-ext"><h2>{esc(ext["title"])}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in ext["intro"]) +
+                    '<ol class="ws-list">' + "".join(walk_stop(0, s, s["n"]) for s in extra_stops) + '</ol></section>')
     facts = "".join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in w["facts"])
     others = [o for o in SCHOOL_WALKS if o["slug"] != w["slug"]]
     return (f'<article class="wrap page school-walk"><p class="crumb"><a href="resources.html#free-workbooks">Resources</a> · <a href="walk.html">The river walk</a></p>'
@@ -154,9 +185,9 @@ def walk_page(w):
       f'<section class="walk-safe"><h2>Before you go</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in w["safety"]) +
       f'</ul><p class="note">Please plan the visit under your school’s own outings policy, and walk the route yourself first: paths and works change.</p></section>'
       f'<section class="walk-map"><h2>The route</h2><div id="map" class="map-walk" role="region" aria-label="Map of the {esc(w["short"])} school walk"></div>'
-      f'<p class="note">The blue line is the river: solid where it is open, dotted where it runs underground. The numbers are the stops. River line © OpenStreetMap contributors.</p>'
+      f'<p class="note">The blue line is the river: solid where it is open, dotted where it runs underground. The numbers are the stops{" (dashed ones are optional, over the M50)" if ext else ""}. River line © OpenStreetMap contributors.</p>'
       f'<noscript><p>The map needs JavaScript. The stops are listed below.</p></noscript></section>'
-      f'<section class="walk-stops"><h2>The stops</h2><ol class="ws-list">' + "".join(walk_stop(i, s) for i, s in enumerate(w["stops"])) + '</ol></section>'
+      f'<section class="walk-stops"><h2>The stops</h2><ol class="ws-list">' + "".join(walk_stop(i, s) for i, s in enumerate(w["stops"])) + '</ol></section>' + ext_html +
       f'<section class="walk-more"><h2>{esc(w["extra"][0])}</h2>' + "".join(f"<p>{p}</p>" for p in w["extra"][1]) +
       f'<p>Back in class, the <a href="schools.html">For teachers</a> page has more ideas, and the <a href="resources.html#workbooks">workbooks</a> include experiments on mills and floods. '
       + " ".join(f'Try the <a href="{o["slug"]}.html">{esc(o["short"])}</a> walk too.' for o in others) + '</p></section></article>'

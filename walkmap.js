@@ -20,12 +20,13 @@
 
   var pins = [];
   WALK.stops.forEach(function (s) {
-    var icon = L.divIcon({ className: "pin-stop", html: "<span>" + s.n + "</span>", iconSize: [28, 28], iconAnchor: [14, 14] });
+    var icon = L.divIcon({ className: "pin-stop" + (s.opt ? " pin-opt" : ""), html: "<span>" + s.n + "</span>", iconSize: [28, 28], iconAnchor: [14, 14] });
     var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); };
-    pins.push(L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true })
-      .bindPopup("<div class=\"pop\"><p class=\"pk\">Stop " + s.n + "</p><h3>" + esc(s.name) + "</h3><p>" + esc(s.where) +
-        "</p><a href=\"#stop-" + s.n + "\">What to see →</a></div>", { maxWidth: 240 })
-      .addTo(map));
+    var m = L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true })
+      .bindPopup("<div class=\"pop\"><p class=\"pk\">" + (s.n === "M" ? "Meander" : (s.opt ? "Optional stop " : "Stop ") + s.n) + "</p><h3>" + esc(s.name) + "</h3><p>" + esc(s.where) +
+        "</p><a href=\"#stop-" + String(s.n).toLowerCase() + "\">What to see →</a></div>", { maxWidth: 240 })
+      .addTo(map);
+    if (!s.opt) pins.push(m);   // optional stops are on the map but the view fits the main walk
   });
   var all = L.featureGroup(pins);
   function home() { map.fitBounds(all.getBounds().pad(0.15)); }
