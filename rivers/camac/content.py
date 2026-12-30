@@ -306,6 +306,20 @@ for _i, _s in enumerate(STOPS):
         _s["gallery"] = [(f"camac/photos/{f}", c + ".") for f, c in _ph[1:]]
         _s["gallery_credit"] = PHOTO_CREDIT
 
+# Free-to-use pictures from Wikimedia Commons (30 Dec 2026): other people's, so shown in black and white,
+# each with its own credit, source and licence. They lead a page only where Mark has no photo there.
+FREE = json.load(open(os.path.join(RIVER_DIR, "free-photos.json"), encoding="utf-8"))
+def _free_fig(p):
+    credit = f'{p["credit"]}, ' if p["credit"] else ""
+    links = [(f'{credit}Wikimedia Commons', p["source"]), (p["licence"], p["licence_url"])]
+    return (f"camac/free/{p['file']}", p["caption"] + ".", links)
+for _s in STOPS:
+    _fp = [_free_fig(p) for p in FREE.get(_s["slug"], [])]
+    if _s["images"]:
+        _s["more"] = _fp
+    else:
+        _s["images"] = _fp
+
 
 OUT_DIR = os.path.normpath(os.path.join(RIVER_DIR, "..", ".."))
 UNDER = {"heuston"}   # stops where the river runs underground (dotted line on the walk)

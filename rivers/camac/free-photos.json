@@ -1,0 +1,84 @@
+{
+ "mount-seskin": [
+  {
+   "file": "brittas-weir",
+   "caption": "A weir at the Brittas ponds, March 2023",
+   "credit": "Photo: Ridiculopathy",
+   "source": "https://commons.wikimedia.org/wiki/File:Brittas_Ponds,_County_Dublin_(aka_lake,_reservoir)._4.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+   "file": "brittas-sluice",
+   "caption": "Old sluice gear at the Brittas ponds, March 2023",
+   "credit": "Photo: Ridiculopathy",
+   "source": "https://commons.wikimedia.org/wiki/File:Brittas_Ponds,_County_Dublin_(aka_lake,_reservoir)._7.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+   "file": "brittas-island",
+   "caption": "An island in the Brittas lake, 2008. The lake was made in the 19th century to hold water for the mills downstream",
+   "credit": "Photo: JP (geograph.org.uk)",
+   "source": "https://commons.wikimedia.org/wiki/File:Island_in_Brittas_Lake_-_geograph.org.uk_-_927079.jpg",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+ ],
+ "saggart": [
+  {
+   "file": "saggart-stream",
+   "caption": "A stream beside the road into Saggart from the N7, close to the line of the Camac, 2008",
+   "credit": "Photo: Ian Paterson (geograph.org.uk)",
+   "source": "https://commons.wikimedia.org/wiki/File:Stream_Near_Saggart_-_geograph.org.uk_-_809816.jpg",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+   "file": "saggart-main-street",
+   "caption": "Saggart village, looking along Garter Lane, 2008",
+   "credit": "Photo: Ian Paterson (geograph.org.uk)",
+   "source": "https://commons.wikimedia.org/wiki/File:Saggart_Main_Street_-_geograph.org.uk_-_809810.jpg",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+ ],
+ "clondalkin": [
+  {
+   "file": "fonthill",
+   "caption": "The Camac approaching Fonthill Road, near Clondalkin, December 2012",
+   "credit": "Photo: jwd (geograph.org.uk)",
+   "source": "https://commons.wikimedia.org/wiki/File:Camac_River_approaching_Fonthill_Road_near_Clondalkin_-_geograph.org.uk_-_3546404.jpg",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+   "file": "round-tower-1820",
+   "caption": "The round tower at Clondalkin, from a view published by Thomas Cromwell in 1820",
+   "credit": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Round_Tower_Clondalkin_Dublin_1820.jpg",
+   "licence": "public domain",
+   "licence_url": ""
+  }
+ ],
+ "bluebell": [
+  {
+   "file": "bluebell-ruins",
+   "caption": "The church ruins in Bluebell graveyard, October 2019",
+   "credit": "Photo: Gareth James (geograph.org.uk)",
+   "source": "https://commons.wikimedia.org/wiki/File:Ruins_in_Bluebell_cemetery,_Dublin_-_geograph.org.uk_-_6290355.jpg",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+ ],
+ "richmond-park": [
+  {
+   "file": "richmond-barracks",
+   "caption": "Richmond Barracks in use as a detention prison, from a postcard of about 1916",
+   "credit": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Richmond_Barracks,_Dublin.jpg",
+   "licence": "public domain",
+   "licence_url": ""
+  }
+ ]
+}
