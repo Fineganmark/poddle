@@ -50,6 +50,7 @@ SOURCES = {
  "ruins_oil": ("‘Old Oil Mill, Corkagh Park’, Ireland In Ruins (2025)", "https://irelandinruins.blogspot.com/2025/06/old-oil-mill-corkagh-park-co-dublin.html"),
  "echo_oilfund": ("‘Funds set aside towards preserving Oil Mills site’, The Echo", "https://www.echo.ie/funds-set-aside-towards-preserving-oil-mills-site/"),
  "otters": ("Study of Dublin’s waterways finds 200 signs of otters, The Echo", "https://www.echo.ie/?p=119981"),
+ "sweeney": ("Clair L. Sweeney, The Rivers of Dublin, revised edition (Irish Academic Press, 2017)", ""),
  "camacfas": ("River Camac Flood Alleviation Scheme (South Dublin County Council and Dublin City Council)", "https://camacfas.ie/"),
 }
 def src(*keys):
@@ -161,7 +162,7 @@ STOPS = [
     "The second option in the Camac flood scheme adds flood walls at Labre Park and Bluebell Avenue to the storage areas upstream. " + src("inq_fas"),
    ]),
   ],
-  flag="No mill at Robinhood or Bluebell has been found in the sources so far; the mills on this stretch seem to have been upstream at Clondalkin. Where the name Robinhood came from is not known. Local memories of the river here would help."),
+  flag="Sweeney names a mill at Bluebell Lane and one on the Nugget polish factory site, but no other source found so far gives dates or owners for either. Where the name Robinhood came from is not known. Local memories of the river here would help."),
  dict(slug="drimnagh", name="Lansdowne Valley, Drimnagh", place="Drimnagh", lat=53.33147, lon=-6.32879,
   teaser="In Drimnagh the Camac runs through Lansdowne Valley Park, where the flood scheme would build two low dams.",
   brief="A river valley park, chosen to hold back flood water.",
@@ -262,6 +263,39 @@ STOPS = [
   ],
   ),
 ]
+# ---- Additions from Clair L. Sweeney, The Rivers of Dublin (revised edition, 2017), chapters ‘The Camac River’
+# (pp. 137 to 143) and ‘The Camac Millrace’ (pp. 57 to 59). Read 30 Dec 2026 from Mark's photos. Own wording.
+SWEENEY_CAMAC = {
+ "mount-seskin": [("Another account of the source", [
+    "Clair Sweeney’s The Rivers of Dublin describes the head of the Camac differently. There it begins as a part-flow artificial diversion of the Lisheen river, a stream of the Liffey, at a weir by Ballinascorney (Gap) Bridge east of Brittas, which feeds the Brittas lakes; in this area, the book says, it was called the Slade river. The two accounts need not clash, since the ponds were made by mill owners sending extra water into the Camac, but they disagree on what to call the head of the river. " + src("sweeney"),
+    "Sweeney also gives the river’s oldest recorded name, the Camoke, in 1488, from Cam-Uisce, ‘crooked water’, the same name the book gives the Poddle. " + src("sweeney")])],
+ "bluebell": [("The culvert and the Gallblack stream", [
+    "Sweeney traces the river here in a culvert along the north side of the Naas Road from Fox and Geese to the Farming Centre, across Kylemore Road, then open at the northern end of the Bluebell Cottages gardens and round the curved north boundary of the graveyard into a culvert under the industrial estate. There the first of about five branch streams below Bluebell, the Gallblack stream, joins it. The book lists a mill at Bluebell Lane and one on the Nugget polish factory site among the Camac’s industries, but gives no dates. " + src("sweeney")])],
+ "drimnagh": [("Mills and streams in the valley", [
+    "Sweeney places the Drimnagh Paper Mills, now an industrial estate, at the upper end of the valley, powered by a millrace that left the river near Bluebell. Two more streams join here: the Drimnagh Castle stream, from the Ballymount Road area past Walkinstown church and the school grounds to the castle moat, and the Walkinstown stream, from Greenhills past Walkinstown Road and the Halfway House and down the southern arm of Lansdowne Valley. Hollybrook Mills, now demolished, stood 150 metres below the paper mills, and a long millrace followed the Camac down the east side of the valley, under Davitt Road and the Grand Canal. " + src("sweeney"),
+    "Sweeney says Crumlin takes its name from this valley: Cruimghlinn, the crooked glen. " + src("sweeney")])],
+ "inchicore": [("Brassington’s and the Tyrconnell Road weir", [
+    "Sweeney follows the river and its millrace to Brassington’s Saw Mills, opposite the Oblate Fathers’ Church of Mary Immaculate and the Lourdes Grotto, where the race turned back into the river. The mill site is now an industrial estate and the river runs in a twin culvert, each side 10 feet by 11 feet. Below it a pipe from a branch of the Creosote stream comes in from the Tyrconnell Road side. " + src("sweeney"),
+    "The river then passes under a bridge and buildings at Tyrconnell Street near Goldenbridge House to a weir upstream of the former cinema, at the south-west end of the bus coachworks. A millrace left this weir and ran beside the river, behind the houses on the east side of Tyrconnell Road, and both went under the Golden Bridge, past what was Black Lion Cottage in 1888 and is now the Black Lion pub. " + src("sweeney")])],
+ "richmond-park": [("The mill pond and the sewer tunnel", [
+    "Sweeney gives the size of the mill pond at Grattan Crescent: 2.6 acres, with a return sluice on the curve of the crescent. From it the race ran east behind Silverdale Terrace on Inchicore Road, past Silverdale House, now housing, and into the Metropolitan Laundry opposite St Jude’s Church, now an industrial site. " + src("sweeney"),
+    "The river itself curves round the north of Richmond Park through a short culvert to Turvey Avenue and over the siphon of the 1986 Blanchardstown sewer tunnel. Engineers once considered using part of that tunnel to carry Camac flood water to the Liffey at Islandbridge Weir. " + src("sweeney")])],
+ "kilmainham-mill": [("In Sweeney’s account", [
+    "Sweeney has the river and the millrace passing the south side of Kilmainham Gaol to the South Circular Road, the river at Kilmainham Bridge and the race 65 metres further north, behind the courthouse. They met again at the short tailrace from the iron water wheel of Bates’s cloth mill, which fits C. H. Bates and Company’s ownership from 1903. Sweeney writes that the millraces and mill ponds are gone, though the National Inventory still records the head race at the mill itself. " + src("sweeney", "niah_mill")])],
+ "kilmainham": [("Mount Brown and the Crumlin pipe", [
+    "Below the mill, Sweeney says, the river passes Rowserstown and Kearns Place, where a small stream joins from Brookfield (Watery Lane), and then runs hemmed in by buildings between Old Kilmainham and Kilmainham Lane. A weir and sluice there fed the mill pond of Faulkners’ Mount Brown Paper Mill; race and pond are gone. " + src("sweeney"),
+    "Just downstream a surface-water pipe 2 feet across once brought the whole of Crumlin’s upper Commons Water catchment into the Camac. Most of that water now goes instead into the drainage tunnel beside the Grand Canal at Herberton Bridge. The Commons Water is the Poddle’s one real tributary, so for a time part of the Poddle’s catchment drained to the Camac. " + src("sweeney"),
+    "Sweeney calls Bow Bridge ‘many hundreds of years old’ and the upper tidal limit of the Camac. " + src("sweeney")])],
+ "heuston": [("The Camac Millrace", [
+    "A short way below Bow Bridge (Sweeney gives both 175 and 190 metres), the ancient millrace to Usher’s Mill at the bottom of Watling Street was taken off, more than four hundred years ago; it is on Bernard de Gomme’s map of 1673. It ran behind St Patrick’s (Swift’s) Hospital and Steevens’ Hospital, then in a culvert under St John’s Road and along the line of the brewery’s tramway, across Steevens’ Lane and through the distillery to Watling Street, entering the Liffey through Usher’s flour mill near Bloody Bridge, now Rory O’More Bridge. Sweeney gives its length as 590 metres. Some of the old culvert survives, filled in. " + src("sweeney"),
+    "Beside the old millrace, in the grounds of Steevens’ Hospital, are two graves from April 1916: one of five British soldiers and one of two republicans. " + src("sweeney")]),
+  ("The culvert and the mouth", [
+    "The Camac goes into a tunnel 20 feet wide and 10 feet high, 85 metres upstream of St John’s Road, and runs under the road and the platforms of Heuston to meet the Liffey 95 metres upstream of Kingsbridge. A high spring tide together with a Liffey flood would cover the mouth. The ground here has been raised so much that in 1967 the Corporation’s Drainage Division found an old roadway 10 feet below St John’s Road. " + src("sweeney"),
+    "Sweeney calls the Camac the fourth-largest river in Dublin, 17 miles (28 km) long with a catchment of 25.6 square miles (6,637 hectares), and about 6.4 miles of it and its millraces hidden in culverts. That is longer than the 23 km on these pages, which follow the OpenStreetMap line from Mount Seskin; Sweeney may be measuring from the Lisheen diversion. " + src("sweeney")])],
+}
+for _s in STOPS:
+    _s["sections"] = list(_s["sections"]) + SWEENEY_CAMAC.get(_s["slug"], [])
+
 PHOTO_CREDIT = "Photo: Mark Finegan, December 2026."
 PHOTOS = json.load(open(os.path.join(RIVER_DIR, "photos.json"), encoding="utf-8"))   # Mark's walk, 30 Dec 2026
 for _i, _s in enumerate(STOPS):
@@ -354,6 +388,7 @@ HISTORY = [
     ("Flour and cloth", [
      "In 1782 Arthur Guinness founded the Hibernian Mills at Kilmainham to grind flour for the city; they burned in 1806, were rebuilt, and were sold in 1838. By 1852 a Hibernia Mills at Kilmainham, probably the same, was making woollen cloth. " + src("guinness2", "hibernia"),
      "Kilmainham Mill was built around 1800 to 1820 as a flour mill, later made cloth, and stopped in 2000, the last working mill on the river. " + src("niah_mill", "wiki_mill"),
+     "Clair Sweeney’s list of the river’s industries runs from source to mouth: paper mills at Saggart, Clondalkin and Killeen; mills on the Nugget polish factory site and at Bluebell Lane; Drimnagh Paper Mills; Hollybrook Mill in Lansdowne Valley; Brassington’s Mills; the Metropolitan Laundry; Bates’s mill at Kearns Place; a mill at Faulkners’ in Mount Brown; Guinness, who used the water at one time; and the flour mills on Usher’s Island at the foot of Watling Street. " + src("sweeney"),
     ])]),
  _h("h-railway-and-culverts", "Barracks, railway and culverts", "1760 to 1900",
    "The city reaches the river: the Golden Bridge, Richmond Barracks, the railway, and the culvert under Heuston.",
@@ -604,7 +639,7 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 
 # ---- sources, laid out as on the Poddle's sources page
 _ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas", "drimcastle", "bowlane", "guinness2", "hibernia", "logainm_robin"]
-_HERITAGE = ["niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
+_HERITAGE = ["sweeney", "niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
 _NEWS = ["echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
@@ -621,8 +656,7 @@ SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p cl
 <section><h2>Maps</h2><ul class="links plain"><li>River line: © OpenStreetMap contributors.</li>
 <li>Old maps on the <a href="map.html">map</a> and the <a href="history.html">history page</a>: copies of maps from <a href="https://www.dublinhistoricmaps.ie/">Dublin Historic Maps</a>, compiled by Brian Hollinshead, with the courtesy lines given there.</li></ul></section>
 <section><h2>Planning files</h2><p>National planning applications map (Department of Housing, Local Government and Heritage) and inspectors’ reports from An Coimisiún Pleanála, listed on the <a href="planning.html">planning page</a>.</p></section>
-<section><h2>Still to read</h2><ul class="links plain"><li>Clair L. Sweeney, The Rivers of Dublin (1991), the Camac chapter</li>
-<li>Joseph W. Doyle, Ten Dozen Waters: The Rivers and Streams of County Dublin, and P. G. Hoare (1976) on the Slade meltwater channel, as cited by Wikipedia</li>
+<section><h2>Still to read</h2><ul class="links plain"><li>Joseph W. Doyle, Ten Dozen Waters: The Rivers and Streams of County Dublin, and P. G. Hoare (1976) on the Slade meltwater channel, as cited by Wikipedia</li>
 <li>South Dublin Libraries’ local studies: the Swiftbrook and Clondalkin paper mill histories</li>
 <li>Dublin City Library and Archive: Kilmainham Township minutes (1868 to 1900), sewer and culvert maps for Kilmainham, Inchicore and Heuston, and reports on the Camac floods</li>
 <li>Dublin City Council, Kilmainham Mill conservation plan (2002)</li></ul></section></div>'''
