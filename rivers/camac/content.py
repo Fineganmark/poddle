@@ -46,6 +46,9 @@ SOURCES = {
  "plaque_kearns": ("Plaque at Kearn’s Bridge, Kilmainham", ""),
  "plaque_mill": ("Plaque (2015) and painted window panels at Kilmainham Mill", ""),
  "plaque_hartnett": ("Dublin Tourism plaque to Michael Hartnett, Inchicore", ""),
+ "niah_oil": ("Fairview Oil Mills, National Inventory of Architectural Heritage, reg. 11209010", "https://www.buildingsofireland.ie/buildings-search/building/11209010/fairview-oil-mills-cherrywood-crescent-fairview-clondalkin-dublin"),
+ "ruins_oil": ("‘Old Oil Mill, Corkagh Park’, Ireland In Ruins (2025)", "https://irelandinruins.blogspot.com/2025/06/old-oil-mill-corkagh-park-co-dublin.html"),
+ "echo_oilfund": ("‘Funds set aside towards preserving Oil Mills site’, The Echo", "https://www.echo.ie/funds-set-aside-towards-preserving-oil-mills-site/"),
  "otters": ("Study of Dublin’s waterways finds 200 signs of otters, The Echo", "https://www.echo.ie/?p=119981"),
  "camacfas": ("River Camac Flood Alleviation Scheme (South Dublin County Council and Dublin City Council)", "https://camacfas.ie/"),
 }
@@ -107,7 +110,8 @@ STOPS = [
    ("Mills on the estate", [
     "A small corn mill at Fairview, on the Corkagh estate, ground local grain. It was already recorded as ruinous in 1663. An oil mill making linseed oil is listed in Griffith’s Valuation in the 1850s, held by Peter McNally and Joseph Henry. By the Ordnance Survey plan of 1870 both are marked ‘Old’. " + src("clonmills"),
     "The oil mill building, known locally as the Oilmills, still stands near the Cherrywood entrance to the park. Besides linseed and rape oil it is said to have made bricks and linen. The Kavanagh family lived in the house from about 1954 until about 2004; it has stood empty since and is decaying. In the 1980s granite millstones were found on the site. A local group, the Friends of Clondalkin Oil Mills, wants it saved. " + src("echo_oil"),
-    "In December 2026 old stone buildings near the river in the park, probably the Oilmills, stood behind a fence with scaffolding and works under way. Photo and observation: Mark Finegan.",
+    "The National Inventory of Architectural Heritage records the building as Fairview Oil Mills, a two-storey water mill of about 1875, built of coursed limestone with brick-dressed openings, with a ruined single-arch bridge to the south-west. Another account says it opened about 1850 under Joseph Henry and Peter McNally, made linseed oil with power from the Camac, and ran until 1890. " + src("niah_oil", "ruins_oil"),
+    "Funding for further work at the site was to come from South Dublin County Council’s 2026 capital budget. " + src("echo_oilfund") + " In December 2026 the building stood behind a fence with scaffolding, protective sheeting and works under way (Mark Finegan’s visit).",
     "Another gunpowder mill and mill pond lie at the southern edge of the park, beside Kilmateed. " + src("corkagh"),
    ]),
    ("Ponds and floods", [
@@ -586,8 +590,8 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 
 # ---- sources, laid out as on the Poddle's sources page
 _ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas", "drimcastle", "bowlane", "guinness2", "hibernia", "logainm_robin"]
-_HERITAGE = ["ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
-_NEWS = ["mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
+_HERITAGE = ["niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
+_NEWS = ["echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
@@ -630,7 +634,7 @@ for i, m in enumerate(DHMAPS):
 MILLS = [
  ("Swift Brook paper mill, Saggart", 53.280046, -6.450323, "Paper mill from the mid-1700s to 1971, making paper for banknotes and stamps. Pin at the centre of the Millrace estate built on the mill lands, so approximate.", "saggart"),
  ("Kilmateed gunpowder mills", 53.30527, -6.42275, "Remains of four gunpowder mills and two mill ponds (1716 to 1815). Approximate site.", "kilmateed"),
- ("Fairview corn and oil mills, Corkagh", 53.3115, -6.41955, "A corn mill already ruinous in 1663 and a linseed oil mill of the 1850s, both ‘Old’ by 1870. Approximate site.", "corkagh"),
+ ("Fairview Oil Mills, Corkagh Park", 53.317254, -6.411174, "Water-powered linseed oil mill of the mid-1800s, now ruinous, with works under way in December 2026.", "corkagh"),
  ("Clondalkin paper mill", 53.32343, -6.39484, "Paper mill from the early 1800s to 1987, where the Mill Shopping Centre is now. Approximate site.", "clondalkin"),
  ("Kilmainham Mill", 53.34136, -6.30658, "Flour mill of about 1800 to 1820, later a woollen mill, working until 2000.", "kilmainham-mill"),
 ]
