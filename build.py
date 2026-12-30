@@ -99,9 +99,11 @@ def shell(slug, title, desc, body, active, image=None, article=False, noindex=Fa
 
 def figures(imgs, lead=False):
     out = []
-    for i, (f, cap) in enumerate(imgs):
+    for i, (f, cap, *links) in enumerate(imgs):
         cls = "fig lead" if (lead and i == 0) else "fig"
-        out.append(f'<figure class="{cls}"><img src="img/{f}.jpg" alt="{esc(cap)}" loading="{"eager" if i == 0 else "lazy"}"><figcaption>{esc(cap)}</figcaption></figure>')
+        # a third item lists (label, url) links to print after the caption: source and licence
+        tail = "".join(f' <a href="{esc(u)}" rel="noopener">{esc(t)}</a>.' if u else f' {esc(t[:1].upper() + t[1:])}.' for t, u in (links[0] if links else []))
+        out.append(f'<figure class="{cls}"><img src="img/{f}.jpg" alt="{esc(cap)}" loading="{"eager" if i == 0 else "lazy"}"><figcaption>{esc(cap)}{tail}</figcaption></figure>')
     return "\n".join(out)
 
 # Photo gallery for a stop page: one large photo with square thumbnails to pick from
@@ -142,7 +144,8 @@ def carousel(imgs):
 def media_col(item):
     if item.get("slug") in CAROUSEL_PAGES and len(item["images"]) > 1:
         return carousel(item["images"])
-    return figures(item["images"], lead=True) + (gallery(item["gallery"], item["gallery_credit"]) if item.get("gallery") else "")
+    return (figures(item["images"], lead=True) + (gallery(item["gallery"], item["gallery_credit"]) if item.get("gallery") else "")
+            + figures(item.get("more", [])))
 
 def slug_id(h):
     return re.sub(r'[^a-z0-9]+','-',h.lower()).strip('-')
