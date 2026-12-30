@@ -1,0 +1,212 @@
+{
+ "clondalkin": [
+  [
+   "clondalkin-round-tower",
+   "The round tower at Clondalkin"
+  ],
+  [
+   "clondalkin-river",
+   "The Camac running through Clondalkin village"
+  ],
+  [
+   "clondalkin-river-2",
+   "The Camac near the village centre"
+  ],
+  [
+   "clondalkin-river-bridge",
+   "The Camac passing under a small bridge in Clondalkin"
+  ],
+  [
+   "clondalkin-panel",
+   "The ‘Clondalkin on the River Camac’ information panel"
+  ],
+  [
+   "camac-greenway-map",
+   "The Camac Greenway sign and map in Clondalkin"
+  ]
+ ],
+ "corkagh": [
+  [
+   "corkagh-stream",
+   "The Camac winding through Corkagh Park"
+  ],
+  [
+   "corkagh-bank",
+   "The river along the edge of the playing fields in Corkagh Park"
+  ],
+  [
+   "corkagh-mill-ruin",
+   "The old Fairview Oil Mills in Corkagh Park"
+  ],
+  [
+   "corkagh-mill-works",
+   "Works under way at the Oil Mills"
+  ],
+  [
+   "corkagh-pond",
+   "One of the ponds in Corkagh Park at dusk"
+  ]
+ ],
+ "drimnagh": [
+  [
+   "lansdowne-rapids",
+   "The Camac tumbling through Lansdowne Valley"
+  ],
+  [
+   "lansdowne-weir",
+   "A weir on the Camac in Lansdowne Valley"
+  ],
+  [
+   "lansdowne-river",
+   "A shallow, stony stretch in the valley"
+  ],
+  [
+   "lansdowne-channel",
+   "The river in its cut channel below the park slopes"
+  ],
+  [
+   "lansdowne-path",
+   "The path beside the river in Lansdowne Valley"
+  ],
+  [
+   "lansdowne-sign",
+   "The Lansdowne Valley Nature Park sign"
+  ],
+  [
+   "lansdowne-heron",
+   "A grey heron in the trees above the river"
+  ]
+ ],
+ "inchicore": [
+  [
+   "golden-bridge",
+   "The Golden Bridge on Emmet Road, seen from the north side"
+  ],
+  [
+   "inchicore-river",
+   "The Camac behind houses near Emmet Road"
+  ],
+  [
+   "inchicore-arch",
+   "The river passing under an arch near Emmet Road"
+  ],
+  [
+   "inchicore-arch-2",
+   "A stone arch over the Camac at Inchicore"
+  ],
+  [
+   "inchicore-channel",
+   "Looking upstream from the Golden Bridge"
+  ]
+ ],
+ "richmond-park": [
+  [
+   "richmond-river",
+   "The Camac from the Golden Bridge, looking downstream towards Richmond Park"
+  ],
+  [
+   "richmond-channel",
+   "The river in its walled channel"
+  ],
+  [
+   "richmond-rapids",
+   "Fast water under overhanging willows"
+  ],
+  [
+   "richmond-heron",
+   "A grey heron fishing in the Camac"
+  ],
+  [
+   "hartnett-plaque",
+   "The plaque to the poet Michael Hartnett in Inchicore"
+  ]
+ ],
+ "kilmainham-mill": [
+  [
+   "mill-chimney",
+   "Kilmainham Mill and its brick chimney"
+  ],
+  [
+   "mill-front",
+   "The mill front on Rowserstown Lane"
+  ],
+  [
+   "mill-lane",
+   "The long mill wall along the lane"
+  ],
+  [
+   "mill-panel-map",
+   "A painted window panel at the mill, with a map of the area"
+  ],
+  [
+   "mill-panel-history",
+   "A painted window panel telling the mill’s story"
+  ],
+  [
+   "mill-plaque",
+   "The 2015 plaque on the mill"
+  ],
+  [
+   "mill-arch",
+   "The Camac flowing into a tall stone arch near the mill"
+  ]
+ ],
+ "kilmainham": [
+  [
+   "bow-bridge-river",
+   "The Camac flowing down to Bow Bridge"
+  ],
+  [
+   "bow-bridge",
+   "Bow Bridge from the riverside path"
+  ],
+  [
+   "bow-bridge-sign",
+   "The sign at Bow Bridge"
+  ],
+  [
+   "kearns-bridge-view",
+   "The Camac from Kearn’s Bridge, with the mill chimney beyond"
+  ],
+  [
+   "kearns-bridge-plaque",
+   "The plaque on Kearn’s Bridge"
+  ],
+  [
+   "kilmainham-willows",
+   "Willows along the Camac below Bow Bridge"
+  ],
+  [
+   "kilmainham-culvert",
+   "The river heading into its culvert"
+  ]
+ ],
+ "heuston": [
+  [
+   "camac-outfall",
+   "The Camac’s outfall in the Liffey wall, below Heuston Station"
+  ],
+  [
+   "camac-outfall-wide",
+   "The outfall seen from across the Liffey"
+  ],
+  [
+   "heuston-wall",
+   "The Camac disappearing under a wall on its way to Heuston"
+  ],
+  [
+   "heuston-cascade",
+   "A small cascade on the last open stretch"
+  ]
+ ],
+ "wildlife": [
+  [
+   "richmond-heron",
+   "A grey heron fishing in the Camac near Richmond Park"
+  ],
+  [
+   "crayfish-plague-sign",
+   "A crayfish plague warning sign by the Camac, December 2026"
+  ]
+ ]
+}

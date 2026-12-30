@@ -30,6 +30,25 @@ SOURCES = {
  "ifi2017": ("Fish stock survey of the Camac, 2017, Inland Fisheries Ireland", "https://www.fisheriesireland.ie/sites/default/files/2019-03/ERBD_Camac_2017.pdf"),
  "crayfish": ("Outbreak of plague affecting crayfish confirmed at River Camac, South Dublin County Council (June 2026)", "https://sdcc.ie/en/news/outbreak-of-plague-affecting-crayfish-confirmed-at-river-camac.html"),
  "ripples": ("Screening of the documentary film ‘Ripples on the Camac’, South Dublin County Council (November 2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html"),
+ "ball": ("F. Elrington Ball, A History of the County Dublin, part 4 (1906): the parish of Clondalkin", "https://chaptersofdublin.ie/ball1-6/Ball4/ball4.11.htm"),
+ "echo_swift": ("‘Rewind: Swiftbrook Paper Mills’, The Echo", "https://www.echo.ie/?p=119532"),
+ "echo_oil": ("‘Residents determined to try and preserve Oilmills site’, The Echo", "https://www.echo.ie/?p=136268"),
+ "lca": ("South Dublin County Development Plan 2022 to 2028, Appendix 9: Landscape Character Assessment", "https://www.sdcc.ie/en/devplan2022/adopted-plan/appendices/appendix-9-landscape-character-assessment.pdf"),
+ "logainm_robin": ("Robinhood townland, logainm.ie (Placenames Database of Ireland)", "https://www.logainm.ie/en/17393"),
+ "guinness2": ("Arthur Guinness II, Wikipedia", "https://en.wikipedia.org/wiki/Arthur_Guinness_II"),
+ "hibernia": ("Hibernia Mills, Kilmainham, Grace’s Guide to British Industrial History (sale notice, 1852)", "https://www.gracesguide.co.uk/Hibernia_Mills"),
+ "bowlane": ("Bow Lane West, Wikipedia", "https://en.wikipedia.org/wiki/Bow_Lane_West"),
+ "thack": ("‘Small Stream, Mighty River: the Camac in Inchicore-Kilmainham’, walk with Francis Thackaberry, Culture Date with Dublin 8", "https://www.culturedatewithdublin8.ie/whats-on/small-stream-mighty-river-the-camac-in-inchicore-kilmainham"),
+ "inq_lansdowne": ("‘In Drimnagh, a push to reopen a park that’s been locked up for years’, Dublin Inquirer (2024)", "https://www.dublininquirer.com/in-drimnagh-a-push-to-reopen-a-park-thats-been-locked-up-for-years/"),
+ "drimcastle": ("Drimnagh Castle, Wikipedia", "https://en.wikipedia.org/wiki/Drimnagh_Castle"),
+ "drimres": ("‘Ancient Lands’, Drimnagh Residents Association", "https://www.drimnaghresidents.ie/?p=389"),
+ "panel_clondalkin": ("‘Clondalkin on the River Camac’, information panel in Clondalkin village", ""),
+ "plaque_kearns": ("Plaque at Kearn’s Bridge, Kilmainham", ""),
+ "plaque_mill": ("Plaque (2015) and painted window panels at Kilmainham Mill", ""),
+ "plaque_hartnett": ("Dublin Tourism plaque to Michael Hartnett, Inchicore", ""),
+ "niah_oil": ("Fairview Oil Mills, National Inventory of Architectural Heritage, reg. 11209010", "https://www.buildingsofireland.ie/buildings-search/building/11209010/fairview-oil-mills-cherrywood-crescent-fairview-clondalkin-dublin"),
+ "ruins_oil": ("‘Old Oil Mill, Corkagh Park’, Ireland In Ruins (2025)", "https://irelandinruins.blogspot.com/2025/06/old-oil-mill-corkagh-park-co-dublin.html"),
+ "echo_oilfund": ("‘Funds set aside towards preserving Oil Mills site’, The Echo", "https://www.echo.ie/funds-set-aside-towards-preserving-oil-mills-site/"),
  "otters": ("Study of Dublin’s waterways finds 200 signs of otters, The Echo", "https://www.echo.ie/?p=119981"),
  "camacfas": ("River Camac Flood Alleviation Scheme (South Dublin County Council and Dublin City Council)", "https://camacfas.ie/"),
 }
@@ -53,9 +72,11 @@ STOPS = [
    ]),
    ("The Slade", [
     "Below Brittas the river runs through the Slade of Saggart, a steep wooded valley. The county development plan names the Slade for its ecological interest, and a planned heritage trail would link Rathcoole and Brittas through it. " + src("brittas"),
+    "The Slade is a deep valley cut into the rock, far bigger than the small river in it now. It was probably carved at the end of the last Ice Age by meltwater pouring off a melting ice cap on Slievethoul, the hill above it (the geologist P. G. Hoare, 1976). The county’s landscape study calls it a glaciated valley, with steep sides now covered in planted trees, and proposes it for protection with nearby Crooksling. " + src("wiki", "lca"),
+    "The hummocks and low hills around Brittas are sands and gravels dropped at the edge of the ice. Under them, the hills here are old Ordovician and Silurian rocks; the flat land the Camac runs out onto lower down is limestone. " + src("lca"),
    ]),
   ],
-  flag="The Slade is often described as a glacial meltwater channel. That still needs a geological source. Exact source point on Mount Seskin taken from OpenStreetMap."),
+  flag="The meltwater explanation is the geologists’ best guess (‘possibly’ in the sources), not proven. Exact source point on Mount Seskin taken from OpenStreetMap."),
  dict(slug="saggart", name="Saggart and the Swift Brook mill", place="Saggart and Kingswood", lat=53.27851, lon=-6.45197,
   teaser="For two hundred years the Camac turned the wheels of the Swift Brook paper mill at Saggart, which made paper for banknotes and stamps.",
   brief="A paper mill that worked from the mid-1700s until 1971.",
@@ -63,13 +84,14 @@ STOPS = [
    ("Swift Brook paper mill", [
     "The Swift Brook mill at Saggart was set up in the middle of the 18th century and worked for more than two hundred years. It made high-quality paper, including paper for banknotes and stamps. It is shown on John Taylor’s map of 1816. " + src("swift"),
     "The Brittas ponds upstream were built to keep the mill supplied. The Saggart mills ran from about 1760 until they closed in 1971. " + src("brittas"),
+    "The Echo’s local history column says paper making began here around 1785, when John McDonnell bought an existing flour mill and turned it into a paper mill. The mill’s brands included Ancient Irish Vellum and Erin, and its paper went into stamps, envelopes, banknotes and government documents. " + src("echo_swift"),
     "Kit Brady, who started at the mill in 1947 and was a machine man there for eleven years, remembered its closing in 1971. " + src("swift"),
    ]),
    ("Down to Kingswood", [
     "From Saggart the river turns north-east, under the Naas Road (N7) near Kingswood, towards Kilmateed and Corkagh. The Camac flood scheme has looked at holding back flood water at the Saggart lakes. " + src("wiki", "inq_fas"),
    ]),
   ],
-  flag="Who founded the mill and when the McDonnells took it over are not yet confirmed. South Dublin Libraries’ Swiftbrook book is the next source to read."),
+  flag="The sources disagree on the start: ‘mid-18th century’ (South Dublin Libraries), ‘about 1760’ (Brittas Pond article) and ‘around 1785’ under John McDonnell (The Echo). The John McDonnell who built the Brittas ponds in 1836 to 1847 may be a son of the same name. The Echo gives 1972 for the closing; Kit Brady remembered 1971. South Dublin Libraries’ Swiftbrook book should settle both."),
  dict(slug="kilmateed", name="Kilmateed", place="Kilmateed, near the Naas Road", lat=53.30527, lon=-6.42275,
   teaser="Below the Naas Road the Camac fed a string of gunpowder mills and mill ponds, whose remains still survive at Kilmateed.",
   brief="Gunpowder country: four mill remains and two mill ponds.",
@@ -87,10 +109,14 @@ STOPS = [
   sections=[
    ("Mills on the estate", [
     "A small corn mill at Fairview, on the Corkagh estate, ground local grain. It was already recorded as ruinous in 1663. An oil mill making linseed oil is listed in Griffith’s Valuation in the 1850s, held by Peter McNally and Joseph Henry. By the Ordnance Survey plan of 1870 both are marked ‘Old’. " + src("clonmills"),
+    "The oil mill building, known locally as the Oilmills, still stands near the Cherrywood entrance to the park. Besides linseed and rape oil it is said to have made bricks and linen. The Kavanagh family lived in the house from about 1954 until about 2004; it has stood empty since and is decaying. In the 1980s granite millstones were found on the site. A local group, the Friends of Clondalkin Oil Mills, wants it saved. " + src("echo_oil"),
+    "The National Inventory of Architectural Heritage records the building as Fairview Oil Mills, a two-storey water mill of about 1875, built of coursed limestone with brick-dressed openings, with a ruined single-arch bridge to the south-west. Another account says it opened about 1850 under Joseph Henry and Peter McNally, made linseed oil with power from the Camac, and ran until 1890. " + src("niah_oil", "ruins_oil"),
+    "Funding for further work at the site was to come from South Dublin County Council’s 2026 capital budget. " + src("echo_oilfund") + " In December 2026 the building stood behind a fence with scaffolding, protective sheeting and works under way (Mark Finegan’s visit).",
     "Another gunpowder mill and mill pond lie at the southern edge of the park, beside Kilmateed. " + src("corkagh"),
    ]),
    ("Ponds and floods", [
     "Man-made ponds in the park were built to hold flood water, but they are no longer thought big enough. " + src("mcgill2"),
+    "Hurricane Charley in August 1986 damaged the old stone bridge by the Oilmills house; the council later built a narrower crossing further downstream. " + src("echo_oil"),
     "The first option in the Camac flood scheme adds three flood storage areas in Corkagh Park. " + src("inq_fas"),
    ]),
   ]),
@@ -102,9 +128,12 @@ STOPS = [
     "St Crónán Mochua founded a monastery near the Camac at Clondalkin before he died in 630. Its round tower, built in the late 8th or early 9th century and 25.6 m tall, still stands in the village and is a national monument. " + src("tower") + " Monica McGill writes that the river mattered to the place even before Christianity, for water, building stone and watering crops. " + src("mcgill1", "mcgill2"),
     "The name Camac is usually linked to the Irish word cam, meaning bent or crooked; McGill gives it as ‘wandering’. " + src("mcgill1"),
    ]),
+   ("Vikings and Brian Boru", [
+    "An information panel in the village says Clondalkin was plundered by Vikings around 833 and its monastery burned. The Vikings built a fort here, Dún Amlaíb, named after their king, which was burned around 865, and Brian Boru attacked Clondalkin on his way to the Battle of Clontarf in 1014. It gives the river’s name as from ‘Cam Uisce’, the crooked water, and dates the round tower to around 790, calling it the oldest surviving in Ireland. " + src("panel_clondalkin"),
+   ]),
    ("Nine mills", [
     "From about the 1600s the Camac turned mill wheels at Clondalkin, and the village once had nine mills, making gunpowder, flour, oil and animal feed. Mill races, ponds and sluice gates served mills at the Old Nangor Road, Corkagh and Mill Lane. " + src("mcgill1", "mcgill2"),
-    "William Caldbeck had a powder mill on the Camac near where the Mill Shopping Centre stands now. " + src("clonmills"),
+    "William Caldbeck had a powder mill on the Camac near where the Mill Shopping Centre stands now. " + src("clonmills") + " Its foundation stone was laid in 1782 by the first Earl of Charlemont. In 1787 the mills blew up, killing two people, and by 1803 powder mills had been built near Clondalkin once more, when Colonel John Finlay asked the Government to protect them. " + src("ball"),
    ]),
    ("The paper mill", [
     "Thomas Seery and Son set up the Clondalkin paper mill in the early 19th century on a site leased from William Caldbeck. The Becker company bought it in 1913. It did well in the First World War, closed in 1922, reopened in 1936 and finally closed in 1987. The Mill Shopping Centre is on the site. " + src("clonmills", "mcgill1"),
@@ -120,6 +149,10 @@ STOPS = [
     "Bluebell’s old graveyard and church ruins are mentioned as early as 1254, when the area was probably part of the Barnewalls’ Drimnagh Castle estate. Church of Ireland burials went on there from 1742 to 2001, and in 1905 the graveyard was extended north as far as the Camac. " + src("bluebell"),
     "Until the 1950s Bluebell was mostly market gardens and farms. After the war Dublin Corporation built housing here, and from the 1960s industrial estates grew up around the old graveyard. " + src("bluebell"),
    ]),
+   ("Robinhood", [
+    "Robinhood is an old townland in the civil parish of Drimnagh. The name is in the census of about 1659 and on Duncan’s map of County Dublin of 1821, long before the industrial estate that carries it now. " + src("logainm_robin"),
+    "Two small streams join the Camac here from the south: the Robinhood Stream, also called the Coolfan River, and the Drimnagh Castle or Bluebell Stream. " + src("wiki"),
+   ]),
    ("Industry", [
     "Factories here included Lambs, Roadstone, Nugget, McInerneys, Fiat and Volkswagen. " + src("bluebell"),
     "Further down from the paper mill, the Nugget shoe polish factory on the Long Mile Road also let its waste into the river. " + src("mcgill1", "mcgill2"),
@@ -128,18 +161,20 @@ STOPS = [
     "The second option in the Camac flood scheme adds flood walls at Labre Park and Bluebell Avenue to the storage areas upstream. " + src("inq_fas"),
    ]),
   ],
-  flag="Robinhood and its mill sites still need a source. Local memories of the river here would help."),
+  flag="No mill at Robinhood or Bluebell has been found in the sources so far; the mills on this stretch seem to have been upstream at Clondalkin. Where the name Robinhood came from is not known. Local memories of the river here would help."),
  dict(slug="drimnagh", name="Lansdowne Valley, Drimnagh", place="Drimnagh", lat=53.33147, lon=-6.32879,
   teaser="In Drimnagh the Camac runs through Lansdowne Valley Park, where the flood scheme would build two low dams.",
   brief="A river valley park, chosen to hold back flood water.",
   sections=[
    ("Lansdowne Valley Park", [
     "Lansdowne Valley Park is a linear park of about 7 hectares that follows the Camac through Drimnagh. It is part of the Green Loop trail and has a pitch and putt course. " + src("lansdowne"),
+    "Before it was a park, residents remember the valley as derelict ground used for dumping, until the pitch and putt course was laid out. The southern half of the park, about 500 m long, was closed in 2019 and was still locked in 2024, waiting for a cycle track that had not been built. " + src("inq_lansdowne"),
+    "Within living memory the Camac here was a fine trout river, and the woodland on its bank in the park has many native and rare plants. In 1215 the lands of Drimnagh were granted to a Norman knight. " + src("drimres") + " His family, the Barnewalls, built Drimnagh Castle nearby. It is said to be the only castle in Ireland still surrounded by a flooded moat, and the moat is fed by a tributary of the Camac. " + src("drimcastle"),
     "From here the river runs north-east into Inchicore. " + src("wiki_inch"),
     "Under the flood scheme’s first option, two dams about 30 m wide and 4 m high would be built in the park to hold back flood water. " + src("inq_fas"),
    ]),
   ],
-  flag="When the park was laid out, and how the valley looked before housing, still need a source."),
+  flag="The year the park was laid out is still not known."),
  dict(slug="inchicore", name="Inchicore and Goldenbridge", place="Inchicore", lat=53.33657, lon=-6.32467,
   teaser="At Inchicore the Camac passes under the Grand Canal and the railway works, then under the old Golden Bridge on Emmet Road.",
   brief="A river tunnelled under a canal, and the bridge that named Goldenbridge.",
@@ -162,6 +197,9 @@ STOPS = [
    ("Richmond Park", [
     "St Patrick’s Athletic, founded in 1929, have played in Inchicore since 1930, at Richmond Park beside the river. Richmond Barracks nearby was built in 1810. The ground is one of the places the flood scheme would protect. " + src("wiki_inch", "inq_fas"),
    ]),
+   ("A poet in Inchicore", [
+    "The poet Michael Hartnett (1941 to 1999) stayed in Inchicore when he wrote ‘Inchicore Haiku’ (1984). A plaque marks the house. " + src("plaque_hartnett"),
+   ]),
    ("Grattan Crescent Park", [
     "Grattan Crescent Park, a small council park on the Camac, was once a mill pond. An early 20th-century Ordnance Survey map shows a mill race carrying its water down to Kilmainham Mill. It is named after Henry Grattan (1746 to 1820), and since 2013 it has had allotments. " + src("grattan"),
    ]),
@@ -178,11 +216,14 @@ STOPS = [
    ("Cloth", [
     "C. H. Bates and Company, Yorkshire textile makers, bought the mill in 1903. In 1973 Norrin Kennedy and John O’Loughlin Kennedy took it over as The Weavers Shed, a woollen mill that did every stage of making cloth. Production stopped in 2000. " + src("niah_mill", "wiki_mill"),
    ]),
+   ("What the mill’s own plaques say", [
+    "A plaque unveiled at the mill in 2015 says it was in continuous use as a mill from about 1184 to 1994, was driven by water until the late 1960s, and produced fine tweeds and silks; the costume designer Joan Bergin also worked from the premises. A window panel beside it says water-powered milling has gone on here since at least the 16th century. " + src("plaque_mill"),
+   ]),
    ("Saving the mill", [
     "Plans to turn it into apartments in the 2000s were opposed and never started. After a long campaign by the Save Kilmainham Mill group, Dublin City Council bought the mill in 2018 to restore it for heritage use, and essential repairs were done by 2023. The mill race and surviving machinery are described as technically significant. " + src("wiki_mill", "niah_mill"),
    ]),
   ],
-  flag="Dublin City Council (about 1800) and the National Inventory (about 1820) differ on the date. Both are given."),
+  flag="Dublin City Council (about 1800) and the National Inventory (about 1820) differ on the date of the building. The sources also differ on when work stopped: 1994 on the mill’s plaque, 2000 in the National Inventory and Wikipedia."),
  dict(slug="kilmainham", name="Kilmainham", place="Kilmainham", lat=53.34226, lon=-6.29676,
   teaser="Kilmainham grew where the Camac meets the Liffey: an early monastery, Viking graves, the Knights Hospitaller, the Royal Hospital and the Gaol.",
   brief="Fourteen hundred years of history on the ridge above the river.",
@@ -194,14 +235,22 @@ STOPS = [
     "In the 12th century the lands along the Liffey were granted to the Knights Hospitaller. The Royal Hospital, now the Irish Museum of Modern Art, was later built on the site of their priory. Kilmainham Gaol, where the leaders of the 1916 Rising were executed, is nearby. " + src("wiki_kil"),
     "New Kilmainham was a township of its own, run by commissioners from 1867, until it was joined to the city in 1900. " + src("wiki_kil"),
    ]),
+   ("Guinness’s flour mills", [
+    "In 1782 Arthur Guinness, the brewer, founded the Hibernian Mills beside the Camac at Kilmainham to grind flour for the growing city. His sons traded as brewers and flour millers, and in the slump after the Napoleonic Wars the flour mills kept the business going. The mills burned down in 1806 and were rebuilt, were let from 1828, and were sold in 1838. " + src("guinness2"),
+    "By 1852 a ‘Hibernia Mills’ at Kilmainham, probably the same mills under a slightly different name, was making woollen cloth, with a water wheel, carding engines and looms, when the machinery was put up for sale. Local historian Francis Thackaberry counts four mills on this stretch of the Camac in the 18th and 19th centuries, including Guinness’s flour mills and one of Ireland’s largest woollen mills. " + src("hibernia", "thack"),
+   ]),
+   ("Kearn’s Bridge", [
+    "Kearn’s Bridge was once called the Town Bridge. The first bridge here was built around the 13th century, the present one around 1950, and it was refurbished in 2023. " + src("plaque_kearns"),
+   ]),
    ("Bow Bridge", [
-    "Below the mill the river passes under Bow Bridge on its way to Heuston. Much of it here is culverted. " + src("wiki_inch"),
+    "Below the mill the river passes under Bow Bridge, where Bow Lane West crosses it on its way to Heuston. Much of it here is culverted. " + src("wiki", "wiki_inch"),
+    "Bow Bridge once marked the western edge of the city of Dublin. Neither the bridge nor Bow Lane is on the earliest maps, because they lay outside the city gates; the lane first appears on John Rocque’s map of 1756. The lane’s name may come from its crooked line. " + src("thack", "bowlane"),
    ]),
    ("Floods in 2011", [
     "In October 2011 the Camac burst its banks and flooded the streets between the river and Old Kilmainham, including Lady’s Lane, Kearn’s Place and Shannon Terrace. Some people nearly lost their lives. " + src("inq_fas"),
    ]),
   ],
-  flag="Bow Bridge, which carries Bow Lane over the river, still needs a history."),
+  flag="When Bow Bridge itself was built is still not known. Exactly where the Hibernian Mills stood on the river, and whether any part survives, also needs a source, as does whether the 1852 Hibernia Mills were the same business. They were not Kilmainham Mill, which dates from about 1800 to 1820."),
  dict(slug="heuston", name="Heuston and the Liffey", place="Heuston", lat=53.347, lon=-6.29261,
   teaser="The Camac’s last stretch runs in a culvert under Heuston Station into the Liffey.",
   brief="Under the station and into the Liffey.",
@@ -211,11 +260,17 @@ STOPS = [
     "The river is about 55 km long if its tributaries are counted. Two thirds of it is in South Dublin and the rest in the city. " + src("inq_fas"),
    ]),
   ],
-  flag="A photo of the outfall on the Liffey wall would help here."),
+  ),
 ]
+PHOTO_CREDIT = "Photo: Mark Finegan, December 2026."
+PHOTOS = json.load(open(os.path.join(RIVER_DIR, "photos.json"), encoding="utf-8"))   # Mark's walk, 30 Dec 2026
 for _i, _s in enumerate(STOPS):
     _s["n"] = _i + 1
-    _s.setdefault("images", [])
+    _ph = PHOTOS.get(_s["slug"], [])
+    _s["images"] = [(f"camac/photos/{_ph[0][0]}", f"{_ph[0][1]}. {PHOTO_CREDIT}")] if _ph else []
+    if len(_ph) > 1:
+        _s["gallery"] = [(f"camac/photos/{f}", c + ".") for f, c in _ph[1:]]
+        _s["gallery_credit"] = PHOTO_CREDIT
 
 
 OUT_DIR = os.path.normpath(os.path.join(RIVER_DIR, "..", ".."))
@@ -230,7 +285,7 @@ def _stop_li(s):
 WALK = f'''<div class="wrap page"><header class="page-head"><p class="kicker">The river walk · Draft</p><h1>Mount Seskin to the Liffey, stop by stop</h1>
 <p class="dek">The Camac rises on Mount Seskin in the Dublin Mountains and runs about 23 km to the Liffey at Heuston. Here it is as a single line, from the hills through Saggart and Clondalkin to the city, in twelve stops. The <a href="map.html">map</a> shows the same stops on today’s streets, with old maps underneath, and <a href="planning.html">the planning files</a> add facts about the river today.</p></header>
 <div class="walk-grid"><ol class="line">{"".join(_stop_li(s) for s in STOPS)}</ol>
-<div class="walk-maps"><p class="note">Pictures of the river along the walk are to come. Solid line: the river in the open. Dotted: underground.</p>
+<div class="walk-maps"><p class="note">Solid line: the river in the open. Dotted: underground.</p>
 <p class="xlink"><a href="map.html">Open the map →</a></p></div></div></div>'''
 
 # ---- home
@@ -271,6 +326,7 @@ HISTORY = [
    "For a hundred years the Camac powered gunpowder mills around Clondalkin.",
    [("Powder mills", [
      "Gunpowder was made along the Camac near Clondalkin from 1716 until the end of the Napoleonic Wars in 1815, in perhaps nine mills. Nicholas Grueber ran mills from 1716 until an explosion in 1733 stopped work for a while; the Arabin family were making powder in the 1790s, and William Caldbeck had a powder mill near today’s Mill Shopping Centre. " + src("clonmills"),
+     "Caldbeck’s mills were begun in 1782, when the Earl of Charlemont laid the foundation stone, and blew up in 1787, killing two people. By 1803 new powder mills had gone up near Clondalkin. " + src("ball"),
      "Remains of four powder mills and two mill ponds survive at Kilmateed. Monica McGill writes that Clondalkin powder was used by British forces in the American War of Independence. " + src("clonmills", "mcgill1"),
     ])]),
  _h("h-paper-and-flour", "Paper, flour and cloth", "1750s to 2000",
@@ -282,6 +338,7 @@ HISTORY = [
      "To keep the mills turning in dry summers, the mill owners dammed the river at Aughfarrell in 1836, and in 1847 John McDonnell flooded the land at Brittas to make the Brittas ponds. " + src("brittas"),
     ]),
     ("Flour and cloth", [
+     "In 1782 Arthur Guinness founded the Hibernian Mills at Kilmainham to grind flour for the city; they burned in 1806, were rebuilt, and were sold in 1838. By 1852 a Hibernia Mills at Kilmainham, probably the same, was making woollen cloth. " + src("guinness2", "hibernia"),
      "Kilmainham Mill was built around 1800 to 1820 as a flour mill, later made cloth, and stopped in 2000, the last working mill on the river. " + src("niah_mill", "wiki_mill"),
     ])]),
  _h("h-railway-and-culverts", "Barracks, railway and culverts", "1760 to 1900",
@@ -347,14 +404,17 @@ PEOPLE = [
     ["Grueber ran gunpowder mills on the Camac near Clondalkin from 1716 until 1733, when an explosion stopped production for a time. " + src("clonmills")],
     [("kilmateed.html", "Kilmateed"), ("h-gunpowder.html", "Gunpowder")]),
  _p("caldbeck", "William Caldbeck", "1700s", "Powder miller and landlord",
-    ["Caldbeck had a gunpowder mill on the Camac near where the Mill Shopping Centre now stands, and leased the site on which Thomas Seery built the Clondalkin paper mill. " + src("clonmills")],
-    [("clondalkin.html", "Clondalkin village")]),
+    ["Caldbeck had a gunpowder mill on the Camac near where the Mill Shopping Centre now stands, begun in 1782 and wrecked by an explosion in 1787. He also leased the site on which Thomas Seery built the Clondalkin paper mill. " + src("clonmills", "ball")],
+    [("clondalkin.html", "Clondalkin village"), ("h-gunpowder.html", "Gunpowder")]),
  _p("seery", "Thomas Seery", "early 1800s", "Paper maker",
     ["Thomas Seery and Son set up the Clondalkin paper mill in the early 19th century. Under later owners it worked, on and off, until 1987. " + src("clonmills")],
     [("clondalkin.html", "Clondalkin village"), ("h-paper-and-flour.html", "Paper, flour and cloth")]),
  _p("mcdonnell", "John McDonnell", "1830s and 1840s", "Paper maker at Saggart",
-    ["McDonnell, of the Saggart paper mills, led the mill owners who dammed the Camac at Aughfarrell in 1836. In 1847 he bought land at Brittas and flooded it to make the Brittas ponds, a store of water for the mills in summer. " + src("brittas")],
+    ["The Echo says a John McDonnell turned a flour mill at Saggart into a paper mill around 1785. A John McDonnell, of the Saggart paper mills, led the mill owners who dammed the Camac at Aughfarrell in 1836. In 1847 he bought land at Brittas and flooded it to make the Brittas ponds, a store of water for the mills in summer. " + src("echo_swift", "brittas")],
     [("mount-seskin.html", "Mount Seskin and the Slade"), ("saggart.html", "Saggart")]),
+ _p("guinness", "Arthur Guinness", "1725 to 1803", "Brewer and flour miller",
+    ["The brewer founded the Hibernian Mills beside the Camac at Kilmainham in 1782 to grind flour for the city. His sons ran them as flour millers until they were sold in 1838. " + src("guinness2")],
+    [("kilmainham.html", "Kilmainham"), ("h-paper-and-flour.html", "Paper, flour and cloth")]),
  _p("dowling", "Patrick Dowling", "1820s and 1830s", "Chandler and flour merchant",
     ["Dowling took over Kilmainham Mill in 1822 and is listed as a flour merchant in 1836. " + src("niah_mill")],
     [("kilmainham-mill.html", "Kilmainham Mill")]),
@@ -372,6 +432,9 @@ PEOPLE = [
     [("clondalkin.html", "Clondalkin village")]),
  _p("grattan", "Henry Grattan", "1746 to 1820", "Politician",
     ["The park at Grattan Crescent, once the mill pond for Kilmainham Mill, is named after Grattan, who campaigned for the independence of the Irish parliament. " + src("grattan")],
+    [("richmond-park.html", "Richmond Park and Grattan Crescent")]),
+ _p("hartnett", "Michael Hartnett", "1941 to 1999", "Poet",
+    ["Hartnett stayed in Inchicore when he wrote ‘Inchicore Haiku’ (1984). " + src("plaque_hartnett")],
     [("richmond-park.html", "Richmond Park and Grattan Crescent")]),
  _p("mcgill", "Monica McGill", "today", "Local historian",
     ["McGill’s local history columns in The Echo tell the story of the Camac in Clondalkin, from the monastery to the mills and floods, and are among the main sources for these pages. " + src("mcgill1", "mcgill2")],
@@ -393,12 +456,14 @@ PORTRAITS = {
     caption="No photograph of Kit Brady has been found. This is Swiftbrook Upper Mill, Saggart, where he worked, in an undated photograph from the Mason collection, National Library of Ireland",
     credit="Wikimedia Commons", source_url="https://commons.wikimedia.org/wiki/File:No_41-_Swiftbrook_Upper_Mill,_with_shaft_(33759071911).jpg", licence="no known copyright restrictions"),
 }
+PORTRAITS["hartnett"] = dict(src="img/camac/photos/hartnett-plaque.jpg", w=240, h=320, alt="Round plaque to the poet Michael Hartnett on a red brick house",
+    caption="No photograph of Hartnett is used here. This is the plaque on the house in Inchicore where he stayed", credit="Photo: Mark Finegan", source_url="", licence="December 2026")
 def _portrait(pp):
     f = PORTRAITS.get(pp["id"])
     if not f:
         return ""
     return (f'<figure class="portrait"><img src="{f["src"]}" alt="{esc(f["alt"])}" width="{f["w"]}" height="{f["h"]}" loading="lazy" decoding="async">'
-            f'<figcaption>{esc(f["caption"])}. <a href="{esc(f["source_url"])}">{esc(f["credit"])}</a>, {esc(f["licence"])}.</figcaption></figure>')
+            f'<figcaption>{esc(f["caption"])}. {f'<a href="{esc(f["source_url"])}">{esc(f["credit"])}</a>' if f["source_url"] else esc(f["credit"])}, {esc(f["licence"])}.</figcaption></figure>')
 PEOPLE = [pp for pp in PEOPLE if pp["id"] in PORTRAITS] + [pp for pp in PEOPLE if pp["id"] not in PORTRAITS]
 PEOPLE_PAGE = ('<div class="wrap page"><header class="page-head"><p class="kicker">People · Draft</p><h1>Camac People</h1>'
   '<p class="dek">Saints and powder makers, paper makers and millers, and the people who remember the river: lives that ran alongside the Camac. Each links to the places where their story is told.</p></header>'
@@ -431,11 +496,18 @@ WILDLIFE = [
    "Friends of the Camac, a local group, worked with the artists Anne Cleary and Denis Connolly and the fisheries scientist Ken Whelan on a short film about the river’s wildlife and heritage west of Clondalkin, ‘Ripples on the Camac’, first shown in Clondalkin in November 2026. " + src("ripples"),
  ]),
 ]
+_WILD_FIG = {"Fish": "richmond-heron", "White-clawed crayfish": "crayfish-plague-sign"}
+def _wild_fig(h):
+    for f, c in PHOTOS["wildlife"]:
+        if _WILD_FIG.get(h) == f:
+            return (f'<figure class="fig"><img src="img/camac/photos/{f}.jpg" alt="{esc(c)}" loading="lazy">'
+                    f'<figcaption>{esc(c)}. {PHOTO_CREDIT}</figcaption></figure>')
+    return ""
 WILDLIFE_PAGE = (f'<article class="wrap page"><header class="page-head"><p class="kicker">Nature · Draft</p><h1>Wildlife of the Camac</h1>'
   f'<p class="dek">Brown trout from Baldonnel to Drimnagh, lampreys in Corkagh Park, and a crayfish under threat.</p></header>'
   f'<aside class="brief"><strong>In brief</strong><p>For a river that worked so hard, the Camac is still full of life. Brown trout live along it, the councils are working to improve its water, and local people have formed a group to look after it.</p></aside>'
   f'<div class="page-grid solo"><div class="text">'
-  + "".join(f'<section id="w-{i}"><h2>{esc(h)}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in ps) + '</section>' for i, (h, ps) in enumerate(WILDLIFE))
+  + "".join(f'<section id="w-{i}"><h2>{esc(h)}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in ps) + _wild_fig(h) + '</section>' for i, (h, ps) in enumerate(WILDLIFE))
   + '<aside class="flag"><strong>To check</strong> Birds, bats and plants along the Camac still need a source, for example the flood scheme’s ecology surveys when they are published.</aside>'
   + '</div></div></article>')
 
@@ -495,6 +567,7 @@ PLANNING_PAGE = (f'<div class="wrap page narrow"><header class="page-head"><p cl
 FLOODS_LIST = [
  ("1932", "Some houses in Clondalkin flooded.", "mcgill2"),
  ("1982", "Severe flooding across Dublin after hours of heavy rain, Clondalkin included.", "mcgill2"),
+ ("August 1986", "Hurricane Charley damaged the old stone bridge by the Oilmills in Corkagh Park.", "echo_oil"),
  ("October 2011", "The Camac burst its banks in Kilmainham, flooding Lady’s Lane, Kearn’s Place and Shannon Terrace.", "inq_fas"),
  ("2021", "Flooding in the Clondalkin area.", "mcgill1"),
 ]
@@ -510,30 +583,32 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 <p>The options shown then were: flood storage in Corkagh Park and Yellow Meadows and two dams in Lansdowne Valley Park; the same with flood walls at Labre Park, Bluebell Avenue, Turvey Park and Old Kilmainham; or storage at the Saggart lakes with walls at Ballymount, Gallanstown and Goldenbridge. The councils hoped to apply for planning in 2025. ({esc(src("inq_fas"))})</p>
 <p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. ({esc(src("ardagh"))})</p>
 <p><a href="https://camacfas.ie/">The scheme’s own website</a> has the latest news. Several planning applications by the river have been refused until the scheme is built: see <a href="planning.html">what the planning files say</a>.</p>
-<aside class="flag"><strong>To check</strong> The 2024 risk figures (841 homes) and the 2025 figure (413 properties) count different things; camacfas.ie may explain. Hurricane Charlie (August 1986) flooded much of south Dublin; whether it hit the Camac still needs a source.</aside>
+<aside class="flag"><strong>To check</strong> The 2024 risk figures (841 homes) and the 2025 figure (413 properties) count different things; camacfas.ie may explain. How badly Hurricane Charley (25 August 1986) flooded homes along the Camac, beyond the bridge damaged in Corkagh Park, still needs a source.</aside>
 </div>'''
 
 # ---- sources
 
 # ---- sources, laid out as on the Poddle's sources page
-_ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas"]
-_HERITAGE = ["niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell"]
-_NEWS = ["mcgill1", "mcgill2", "inq_fas", "inq_stories", "ardagh", "otters", "crayfish", "ripples"]
-_REPORTS = ["ifi2017", "camacfas"]
+_ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas", "drimcastle", "bowlane", "guinness2", "hibernia", "logainm_robin"]
+_HERITAGE = ["niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
+_NEWS = ["echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
+_REPORTS = ["ifi2017", "camacfas", "lca"]
+_SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
-    return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' for k in keys) + '</ul>'
-assert set(_ONLINE + _HERITAGE + _NEWS + _REPORTS) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _NEWS + _REPORTS)
+    return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
+assert set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS)
 SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Sources · Draft</p><h1>Sources</h1>
 <p class="dek">Maps, reports and articles about the River Camac, and the books still to read.</p></header>
 <section><h2>Reference and encyclopedia</h2>{_ul(_ONLINE)}</section>
 <section><h2>Heritage records and local studies</h2>{_ul(_HERITAGE)}</section>
 <section><h2>Newspapers and news</h2>{_ul(_NEWS)}</section>
 <section><h2>Reports and surveys</h2>{_ul(_REPORTS)}</section>
+<section><h2>Plaques and signs on the river</h2>{_ul(_SIGNS)}</section>
 <section><h2>Maps</h2><ul class="links plain"><li>River line: © OpenStreetMap contributors.</li>
 <li>Old maps on the <a href="map.html">map</a> and the <a href="history.html">history page</a>: copies of maps from <a href="https://www.dublinhistoricmaps.ie/">Dublin Historic Maps</a>, compiled by Brian Hollinshead, with the courtesy lines given there.</li></ul></section>
 <section><h2>Planning files</h2><p>National planning applications map (Department of Housing, Local Government and Heritage) and inspectors’ reports from An Coimisiún Pleanála, listed on the <a href="planning.html">planning page</a>.</p></section>
 <section><h2>Still to read</h2><ul class="links plain"><li>Clair L. Sweeney, The Rivers of Dublin (1991), the Camac chapter</li>
-<li>Joseph W. Doyle, Ten Dozen Waters: The Rivers and Streams of County Dublin, and Hoare (1976), as cited by Wikipedia</li>
+<li>Joseph W. Doyle, Ten Dozen Waters: The Rivers and Streams of County Dublin, and P. G. Hoare (1976) on the Slade meltwater channel, as cited by Wikipedia</li>
 <li>South Dublin Libraries’ local studies: the Swiftbrook and Clondalkin paper mill histories</li>
 <li>Dublin City Library and Archive: Kilmainham Township minutes (1868 to 1900), sewer and culvert maps for Kilmainham, Inchicore and Heuston, and reports on the Camac floods</li>
 <li>Dublin City Council, Kilmainham Mill conservation plan (2002)</li></ul></section></div>'''
@@ -559,7 +634,7 @@ for i, m in enumerate(DHMAPS):
 MILLS = [
  ("Swift Brook paper mill, Saggart", 53.280046, -6.450323, "Paper mill from the mid-1700s to 1971, making paper for banknotes and stamps. Pin at the centre of the Millrace estate built on the mill lands, so approximate.", "saggart"),
  ("Kilmateed gunpowder mills", 53.30527, -6.42275, "Remains of four gunpowder mills and two mill ponds (1716 to 1815). Approximate site.", "kilmateed"),
- ("Fairview corn and oil mills, Corkagh", 53.3115, -6.41955, "A corn mill already ruinous in 1663 and a linseed oil mill of the 1850s, both ‘Old’ by 1870. Approximate site.", "corkagh"),
+ ("Fairview Oil Mills, Corkagh Park", 53.317254, -6.411174, "Water-powered linseed oil mill of the mid-1800s, now ruinous, with works under way in December 2026.", "corkagh"),
  ("Clondalkin paper mill", 53.32343, -6.39484, "Paper mill from the early 1800s to 1987, where the Mill Shopping Centre is now. Approximate site.", "clondalkin"),
  ("Kilmainham Mill", 53.34136, -6.30658, "Flour mill of about 1800 to 1820, later a woollen mill, working until 2000.", "kilmainham-mill"),
 ]
