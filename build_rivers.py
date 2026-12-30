@@ -13,7 +13,7 @@
 # While HIDDEN is True a river's pages carry noindex, so they stay out of the
 # sitemap and the site search, and nothing on the Poddle pages links to them.
 
-_REL = re.compile(r'(\s(?:href|src|srcset)=")([^"]*)"')
+_REL = re.compile(r'(\s(?:href|src|srcset|data-sm)=")([^"]*)"')
 
 def in_folder(page, own):
     def fix(m):
