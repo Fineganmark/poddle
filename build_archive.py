@@ -118,6 +118,12 @@ MEANDERS = [
  dict(slug="meander-bank-tunnel", name="The Dame Street bank tunnel, 1985", parent="palace-street", place="Dame Street and Palace Street",
       teaser="Easter 1985: a gang crawled through the tunnels under Dame Street to rob the bank beside the Poddle, and came up in the ladies’ toilet.",
       ll=(53.34418, -6.26610), own=True),  # from the clips on the Media page (Mark, 12 Nov 2026)
+ dict(slug="meander-tymon-north", name="Tymon North: the beech wood and the weir", parent="tymon", place="Tymon Park, west of the M50",
+      teaser="Over the M50 footbridge to the river at its wildest, winding through a beech wood past a little weir, where otters have lived since 2020.",
+      ll=(53.30113, -6.34283), own=True),  # Mark's photo locations, Dec 2026
+ dict(slug="meander-tymon-castle", name="A route less taken: Tymon Castle and the esker", parent="tymon", place="Tymon Lane, Tymon North",
+      teaser="Along Tymon Lane on an Ice Age ridge to the site of Tymon Castle, the tower house that stood above the river until 1960.",
+      ll=(53.2883, -6.3606), own=True),
  dict(slug="meander-st-andrews", name="St Andrew’s and Grafton Street", parent="palace-street", place="St Andrew Street",
       teaser="A church that began in the fields by the Poddle, and a street closed for a river it never touched.",
       ll=(53.34360, -6.26120)),
@@ -125,6 +131,30 @@ MEANDERS = [
 MEANDER_BY = {m["slug"]: m for m in MEANDERS}
 for m in MEANDERS:
     m.update(sections=[], images=[], places=[])
+
+# ---- the two Tymon North meanders (Dec 2026), also optional stops on the Tymon school walk (build_walks.py)
+_tn = MEANDER_BY["meander-tymon-north"]
+_tn["images"] = [("tymon-beech-wood", "The Poddle running through the beech wood in Tymon North. Photo: Mark Finegan."),
+                 ("tymon-weir", "The small weir a little upstream of the beech wood. Photo: Mark Finegan.")]
+_tn["sections"] = [
+ ("Getting there", [
+  "Tymon Park is split in two by the M50. To reach the western half, Tymon North, cross the motorway by the footbridge at the south of the park, about 1.2 km from the Limekiln lake, then follow the river back north towards the motorway. The beech wood is just west of the M50, opposite the Limekiln lake."]),
+ ("The beech wood and the weir", [
+  "Here the river is at its wildest in the city: a stream winding between beech trees over a carpet of leaves, with a small weir just upstream. West of the motorway the Poddle first follows its old line beside Tymon Lane, then a new course of ponds, cascades and waterfalls made in the 1980s, linked by sluices and underground channels. A dense clay called marl holds the water without a liner.",
+  "Otters have moved into the upper river since 2020, and in September that year a holt, an otter’s den, was found in Tymon North. Below the wood the river leaves through a pair of arched tunnels under the M50 and carries on into the eastern park."]),
+]
+_tn["sections"].append(("More", ['This is also optional stop 5 on the <a href="walk-tymon.html#stop-5">Tymon Park school walk</a>. See also <a href="m50-crossing.html">the M50 crossing</a> and <a href="wildlife.html">the wildlife of the Poddle</a>.']))
+_tc = MEANDER_BY["meander-tymon-castle"]
+_tc["images"] = [("timon-castle-1791", "Timon Castle, Co. Dublin, an engraving of 1791.")]
+_tc["sections"] = [
+ ("A route less taken", [
+  "From the beech wood, carry on west through Tymon North to Tymon Lane, about 2 km further. It is the quietest part of the park, and few people who follow the river come this far."]),
+ ("The esker", [
+  "Tymon Lane runs along the top of the Tymon and Greenhills Esker, a long ridge of sand and gravel laid down by a stream flowing under a glacier at the end of the last Ice Age, more than 10,000 years ago. For centuries the lane was the main way between Tallaght and the townlands towards Dublin. Notice how it runs higher than the ground on either side."]),
+ ("Tymon Castle", [
+  "Beside the lane, on the high ground above the marshy river, stood Tymon Castle, a two-storey tower house thought to date from the 12th or 15th century, built as an outpost of the Pale. It was ruinous by 1547, a place for picnics for generations, and was knocked down as unsafe in 1960. Nothing stands now, but the site is a recorded monument, and local tradition says the castle was built to guard the river’s source."]),
+]
+_tc["sections"].append(("More", ['The <a href="tymon.html">Tymon</a> stop has the full story of the castle and the estate. This is also the meander on the <a href="walk-tymon.html#stop-m">Tymon Park school walk</a>.']))
 
 # ---- the Dame Street bank tunnel (meander, Nov 2026): the clips are also listed on the Media page
 BANK_TUNNEL = [
