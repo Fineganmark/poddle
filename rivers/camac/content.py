@@ -42,6 +42,10 @@ SOURCES = {
  "inq_lansdowne": ("‘In Drimnagh, a push to reopen a park that’s been locked up for years’, Dublin Inquirer (2024)", "https://www.dublininquirer.com/in-drimnagh-a-push-to-reopen-a-park-thats-been-locked-up-for-years/"),
  "drimcastle": ("Drimnagh Castle, Wikipedia", "https://en.wikipedia.org/wiki/Drimnagh_Castle"),
  "drimres": ("‘Ancient Lands’, Drimnagh Residents Association", "https://www.drimnaghresidents.ie/?p=389"),
+ "panel_clondalkin": ("‘Clondalkin on the River Camac’, information panel in Clondalkin village", ""),
+ "plaque_kearns": ("Plaque at Kearn’s Bridge, Kilmainham", ""),
+ "plaque_mill": ("Plaque (2015) and painted window panels at Kilmainham Mill", ""),
+ "plaque_hartnett": ("Dublin Tourism plaque to Michael Hartnett, Inchicore", ""),
  "otters": ("Study of Dublin’s waterways finds 200 signs of otters, The Echo", "https://www.echo.ie/?p=119981"),
  "camacfas": ("River Camac Flood Alleviation Scheme (South Dublin County Council and Dublin City Council)", "https://camacfas.ie/"),
 }
@@ -103,6 +107,7 @@ STOPS = [
    ("Mills on the estate", [
     "A small corn mill at Fairview, on the Corkagh estate, ground local grain. It was already recorded as ruinous in 1663. An oil mill making linseed oil is listed in Griffith’s Valuation in the 1850s, held by Peter McNally and Joseph Henry. By the Ordnance Survey plan of 1870 both are marked ‘Old’. " + src("clonmills"),
     "The oil mill building, known locally as the Oilmills, still stands near the Cherrywood entrance to the park. Besides linseed and rape oil it is said to have made bricks and linen. The Kavanagh family lived in the house from about 1954 until about 2004; it has stood empty since and is decaying. In the 1980s granite millstones were found on the site. A local group, the Friends of Clondalkin Oil Mills, wants it saved. " + src("echo_oil"),
+    "In December 2026 old stone buildings near the river in the park, probably the Oilmills, stood behind a fence with scaffolding and works under way. Photo and observation: Mark Finegan.",
     "Another gunpowder mill and mill pond lie at the southern edge of the park, beside Kilmateed. " + src("corkagh"),
    ]),
    ("Ponds and floods", [
@@ -118,6 +123,9 @@ STOPS = [
    ("The monastery", [
     "St Crónán Mochua founded a monastery near the Camac at Clondalkin before he died in 630. Its round tower, built in the late 8th or early 9th century and 25.6 m tall, still stands in the village and is a national monument. " + src("tower") + " Monica McGill writes that the river mattered to the place even before Christianity, for water, building stone and watering crops. " + src("mcgill1", "mcgill2"),
     "The name Camac is usually linked to the Irish word cam, meaning bent or crooked; McGill gives it as ‘wandering’. " + src("mcgill1"),
+   ]),
+   ("Vikings and Brian Boru", [
+    "An information panel in the village says Clondalkin was plundered by Vikings around 833 and its monastery burned. The Vikings built a fort here, Dún Amlaíb, named after their king, which was burned around 865, and Brian Boru attacked Clondalkin on his way to the Battle of Clontarf in 1014. It gives the river’s name as from ‘Cam Uisce’, the crooked water, and dates the round tower to around 790, calling it the oldest surviving in Ireland. " + src("panel_clondalkin"),
    ]),
    ("Nine mills", [
     "From about the 1600s the Camac turned mill wheels at Clondalkin, and the village once had nine mills, making gunpowder, flour, oil and animal feed. Mill races, ponds and sluice gates served mills at the Old Nangor Road, Corkagh and Mill Lane. " + src("mcgill1", "mcgill2"),
@@ -185,6 +193,9 @@ STOPS = [
    ("Richmond Park", [
     "St Patrick’s Athletic, founded in 1929, have played in Inchicore since 1930, at Richmond Park beside the river. Richmond Barracks nearby was built in 1810. The ground is one of the places the flood scheme would protect. " + src("wiki_inch", "inq_fas"),
    ]),
+   ("A poet in Inchicore", [
+    "The poet Michael Hartnett (1941 to 1999) stayed in Inchicore when he wrote ‘Inchicore Haiku’ (1984). A plaque marks the house. " + src("plaque_hartnett"),
+   ]),
    ("Grattan Crescent Park", [
     "Grattan Crescent Park, a small council park on the Camac, was once a mill pond. An early 20th-century Ordnance Survey map shows a mill race carrying its water down to Kilmainham Mill. It is named after Henry Grattan (1746 to 1820), and since 2013 it has had allotments. " + src("grattan"),
    ]),
@@ -201,11 +212,14 @@ STOPS = [
    ("Cloth", [
     "C. H. Bates and Company, Yorkshire textile makers, bought the mill in 1903. In 1973 Norrin Kennedy and John O’Loughlin Kennedy took it over as The Weavers Shed, a woollen mill that did every stage of making cloth. Production stopped in 2000. " + src("niah_mill", "wiki_mill"),
    ]),
+   ("What the mill’s own plaques say", [
+    "A plaque unveiled at the mill in 2015 says it was in continuous use as a mill from about 1184 to 1994, was driven by water until the late 1960s, and produced fine tweeds and silks; the costume designer Joan Bergin also worked from the premises. A window panel beside it says water-powered milling has gone on here since at least the 16th century. " + src("plaque_mill"),
+   ]),
    ("Saving the mill", [
     "Plans to turn it into apartments in the 2000s were opposed and never started. After a long campaign by the Save Kilmainham Mill group, Dublin City Council bought the mill in 2018 to restore it for heritage use, and essential repairs were done by 2023. The mill race and surviving machinery are described as technically significant. " + src("wiki_mill", "niah_mill"),
    ]),
   ],
-  flag="Dublin City Council (about 1800) and the National Inventory (about 1820) differ on the date. Both are given."),
+  flag="Dublin City Council (about 1800) and the National Inventory (about 1820) differ on the date of the building. The sources also differ on when work stopped: 1994 on the mill’s plaque, 2000 in the National Inventory and Wikipedia."),
  dict(slug="kilmainham", name="Kilmainham", place="Kilmainham", lat=53.34226, lon=-6.29676,
   teaser="Kilmainham grew where the Camac meets the Liffey: an early monastery, Viking graves, the Knights Hospitaller, the Royal Hospital and the Gaol.",
   brief="Fourteen hundred years of history on the ridge above the river.",
@@ -220,6 +234,9 @@ STOPS = [
    ("Guinness’s flour mills", [
     "In 1782 Arthur Guinness, the brewer, founded the Hibernian Mills beside the Camac at Kilmainham to grind flour for the growing city. His sons traded as brewers and flour millers, and in the slump after the Napoleonic Wars the flour mills kept the business going. The mills burned down in 1806 and were rebuilt, were let from 1828, and were sold in 1838. " + src("guinness2"),
     "By 1852 a ‘Hibernia Mills’ at Kilmainham, probably the same mills under a slightly different name, was making woollen cloth, with a water wheel, carding engines and looms, when the machinery was put up for sale. Local historian Francis Thackaberry counts four mills on this stretch of the Camac in the 18th and 19th centuries, including Guinness’s flour mills and one of Ireland’s largest woollen mills. " + src("hibernia", "thack"),
+   ]),
+   ("Kearn’s Bridge", [
+    "Kearn’s Bridge was once called the Town Bridge. The first bridge here was built around the 13th century, the present one around 1950, and it was refurbished in 2023. " + src("plaque_kearns"),
    ]),
    ("Bow Bridge", [
     "Below the mill the river passes under Bow Bridge, where Bow Lane West crosses it on its way to Heuston. Much of it here is culverted. " + src("wiki", "wiki_inch"),
@@ -239,11 +256,17 @@ STOPS = [
     "The river is about 55 km long if its tributaries are counted. Two thirds of it is in South Dublin and the rest in the city. " + src("inq_fas"),
    ]),
   ],
-  flag="A photo of the outfall on the Liffey wall would help here."),
+  ),
 ]
+PHOTO_CREDIT = "Photo: Mark Finegan, December 2026."
+PHOTOS = json.load(open(os.path.join(RIVER_DIR, "photos.json"), encoding="utf-8"))   # Mark's walk, 30 Dec 2026
 for _i, _s in enumerate(STOPS):
     _s["n"] = _i + 1
-    _s.setdefault("images", [])
+    _ph = PHOTOS.get(_s["slug"], [])
+    _s["images"] = [(f"camac/photos/{_ph[0][0]}", f"{_ph[0][1]}. {PHOTO_CREDIT}")] if _ph else []
+    if len(_ph) > 1:
+        _s["gallery"] = [(f"camac/photos/{f}", c + ".") for f, c in _ph[1:]]
+        _s["gallery_credit"] = PHOTO_CREDIT
 
 
 OUT_DIR = os.path.normpath(os.path.join(RIVER_DIR, "..", ".."))
@@ -258,7 +281,7 @@ def _stop_li(s):
 WALK = f'''<div class="wrap page"><header class="page-head"><p class="kicker">The river walk · Draft</p><h1>Mount Seskin to the Liffey, stop by stop</h1>
 <p class="dek">The Camac rises on Mount Seskin in the Dublin Mountains and runs about 23 km to the Liffey at Heuston. Here it is as a single line, from the hills through Saggart and Clondalkin to the city, in twelve stops. The <a href="map.html">map</a> shows the same stops on today’s streets, with old maps underneath, and <a href="planning.html">the planning files</a> add facts about the river today.</p></header>
 <div class="walk-grid"><ol class="line">{"".join(_stop_li(s) for s in STOPS)}</ol>
-<div class="walk-maps"><p class="note">Pictures of the river along the walk are to come. Solid line: the river in the open. Dotted: underground.</p>
+<div class="walk-maps"><p class="note">Solid line: the river in the open. Dotted: underground.</p>
 <p class="xlink"><a href="map.html">Open the map →</a></p></div></div></div>'''
 
 # ---- home
@@ -406,6 +429,9 @@ PEOPLE = [
  _p("grattan", "Henry Grattan", "1746 to 1820", "Politician",
     ["The park at Grattan Crescent, once the mill pond for Kilmainham Mill, is named after Grattan, who campaigned for the independence of the Irish parliament. " + src("grattan")],
     [("richmond-park.html", "Richmond Park and Grattan Crescent")]),
+ _p("hartnett", "Michael Hartnett", "1941 to 1999", "Poet",
+    ["Hartnett stayed in Inchicore when he wrote ‘Inchicore Haiku’ (1984). " + src("plaque_hartnett")],
+    [("richmond-park.html", "Richmond Park and Grattan Crescent")]),
  _p("mcgill", "Monica McGill", "today", "Local historian",
     ["McGill’s local history columns in The Echo tell the story of the Camac in Clondalkin, from the monastery to the mills and floods, and are among the main sources for these pages. " + src("mcgill1", "mcgill2")],
     [("clondalkin.html", "Clondalkin village"), ("floods.html", "Floods")]),
@@ -426,12 +452,14 @@ PORTRAITS = {
     caption="No photograph of Kit Brady has been found. This is Swiftbrook Upper Mill, Saggart, where he worked, in an undated photograph from the Mason collection, National Library of Ireland",
     credit="Wikimedia Commons", source_url="https://commons.wikimedia.org/wiki/File:No_41-_Swiftbrook_Upper_Mill,_with_shaft_(33759071911).jpg", licence="no known copyright restrictions"),
 }
+PORTRAITS["hartnett"] = dict(src="img/camac/photos/hartnett-plaque.jpg", w=240, h=320, alt="Round plaque to the poet Michael Hartnett on a red brick house",
+    caption="No photograph of Hartnett is used here. This is the plaque on the house in Inchicore where he stayed", credit="Photo: Mark Finegan", source_url="", licence="December 2026")
 def _portrait(pp):
     f = PORTRAITS.get(pp["id"])
     if not f:
         return ""
     return (f'<figure class="portrait"><img src="{f["src"]}" alt="{esc(f["alt"])}" width="{f["w"]}" height="{f["h"]}" loading="lazy" decoding="async">'
-            f'<figcaption>{esc(f["caption"])}. <a href="{esc(f["source_url"])}">{esc(f["credit"])}</a>, {esc(f["licence"])}.</figcaption></figure>')
+            f'<figcaption>{esc(f["caption"])}. {f'<a href="{esc(f["source_url"])}">{esc(f["credit"])}</a>' if f["source_url"] else esc(f["credit"])}, {esc(f["licence"])}.</figcaption></figure>')
 PEOPLE = [pp for pp in PEOPLE if pp["id"] in PORTRAITS] + [pp for pp in PEOPLE if pp["id"] not in PORTRAITS]
 PEOPLE_PAGE = ('<div class="wrap page"><header class="page-head"><p class="kicker">People · Draft</p><h1>Camac People</h1>'
   '<p class="dek">Saints and powder makers, paper makers and millers, and the people who remember the river: lives that ran alongside the Camac. Each links to the places where their story is told.</p></header>'
@@ -464,11 +492,18 @@ WILDLIFE = [
    "Friends of the Camac, a local group, worked with the artists Anne Cleary and Denis Connolly and the fisheries scientist Ken Whelan on a short film about the river’s wildlife and heritage west of Clondalkin, ‘Ripples on the Camac’, first shown in Clondalkin in November 2026. " + src("ripples"),
  ]),
 ]
+_WILD_FIG = {"Fish": "richmond-heron", "White-clawed crayfish": "crayfish-plague-sign"}
+def _wild_fig(h):
+    for f, c in PHOTOS["wildlife"]:
+        if _WILD_FIG.get(h) == f:
+            return (f'<figure class="fig"><img src="img/camac/photos/{f}.jpg" alt="{esc(c)}" loading="lazy">'
+                    f'<figcaption>{esc(c)}. {PHOTO_CREDIT}</figcaption></figure>')
+    return ""
 WILDLIFE_PAGE = (f'<article class="wrap page"><header class="page-head"><p class="kicker">Nature · Draft</p><h1>Wildlife of the Camac</h1>'
   f'<p class="dek">Brown trout from Baldonnel to Drimnagh, lampreys in Corkagh Park, and a crayfish under threat.</p></header>'
   f'<aside class="brief"><strong>In brief</strong><p>For a river that worked so hard, the Camac is still full of life. Brown trout live along it, the councils are working to improve its water, and local people have formed a group to look after it.</p></aside>'
   f'<div class="page-grid solo"><div class="text">'
-  + "".join(f'<section id="w-{i}"><h2>{esc(h)}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in ps) + '</section>' for i, (h, ps) in enumerate(WILDLIFE))
+  + "".join(f'<section id="w-{i}"><h2>{esc(h)}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in ps) + _wild_fig(h) + '</section>' for i, (h, ps) in enumerate(WILDLIFE))
   + '<aside class="flag"><strong>To check</strong> Birds, bats and plants along the Camac still need a source, for example the flood scheme’s ecology surveys when they are published.</aside>'
   + '</div></div></article>')
 
@@ -554,15 +589,17 @@ _ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan",
 _HERITAGE = ["ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
 _NEWS = ["mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
+_SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
-    return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' for k in keys) + '</ul>'
-assert set(_ONLINE + _HERITAGE + _NEWS + _REPORTS) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _NEWS + _REPORTS)
+    return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
+assert set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS)
 SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Sources · Draft</p><h1>Sources</h1>
 <p class="dek">Maps, reports and articles about the River Camac, and the books still to read.</p></header>
 <section><h2>Reference and encyclopedia</h2>{_ul(_ONLINE)}</section>
 <section><h2>Heritage records and local studies</h2>{_ul(_HERITAGE)}</section>
 <section><h2>Newspapers and news</h2>{_ul(_NEWS)}</section>
 <section><h2>Reports and surveys</h2>{_ul(_REPORTS)}</section>
+<section><h2>Plaques and signs on the river</h2>{_ul(_SIGNS)}</section>
 <section><h2>Maps</h2><ul class="links plain"><li>River line: © OpenStreetMap contributors.</li>
 <li>Old maps on the <a href="map.html">map</a> and the <a href="history.html">history page</a>: copies of maps from <a href="https://www.dublinhistoricmaps.ie/">Dublin Historic Maps</a>, compiled by Brian Hollinshead, with the courtesy lines given there.</li></ul></section>
 <section><h2>Planning files</h2><p>National planning applications map (Department of Housing, Local Government and Heritage) and inspectors’ reports from An Coimisiún Pleanála, listed on the <a href="planning.html">planning page</a>.</p></section>
