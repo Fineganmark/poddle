@@ -36,7 +36,7 @@ for _r in sorted(os.listdir(os.path.join(OUT, "rivers"))):
         continue
     _cfg = {}
     exec(open(os.path.join(_dir, "config.py"), encoding="utf-8").read(), _cfg)
-    _con = {"esc": esc, "ASSET_V": ASSET_V, "RIVER_DIR": _dir, "json": json, "os": os, "article": article,
+    _con = {"esc": esc, "re": re, "ASSET_V": ASSET_V, "RIVER_DIR": _dir, "json": json, "os": os, "article": article,
             "DHMAPS": DHMAPS, "DHM_LINK": DHM_LINK, "OLDMAPS": OLDMAPS}
     exec(open(os.path.join(_dir, "content.py"), encoding="utf-8").read(), _con)
     globals().update({k: _cfg[k] for k in _RIVER_KEYS})

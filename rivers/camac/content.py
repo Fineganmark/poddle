@@ -6,7 +6,8 @@
 # below and on sources.html). No pictures yet: Mark's own photos to come. Anything thin or
 # unconfirmed carries a "To check" flag, as on the Poddle pages.
 
-# ---- sources (key -> (title, url)); cited in the text as "(Source: ...)" and listed on sources.html
+# ---- sources (key -> (title, url)); cited in the text with src(), shown as numbered footnotes
+# (see footnotes() at the end of this file), and listed on sources.html
 SOURCES = {
  "wiki": ("River Camac, Wikipedia", "https://en.wikipedia.org/wiki/River_Camac"),
  "brittas": ("Brittas Pond, Wikipedia", "https://en.wikipedia.org/wiki/Brittas_Pond"),
@@ -52,9 +53,24 @@ SOURCES = {
  "otters": ("Study of Dublin’s waterways finds 200 signs of otters, The Echo", "https://www.echo.ie/?p=119981"),
  "sweeney": ("Clair L. Sweeney, The Rivers of Dublin, revised edition (Irish Academic Press, 2017)", ""),
  "camacfas": ("River Camac Flood Alleviation Scheme (South Dublin County Council and Dublin City Council)", "https://camacfas.ie/"),
+ # added 31 Dec 2026
+ "lewis_drim": ("Samuel Lewis, A Topographical Dictionary of Ireland (1837): Drimnagh, via A Vision of Britain through Time", "https://visionofbritain.org/descriptions/4013970"),
+ "lewis_clon": ("Samuel Lewis, A Topographical Dictionary of Ireland (1837): Clondalkin, via A Vision of Britain through Time", "https://test.visionofbritain.org.uk/descriptions/4009950"),
+ "lewis_kil": ("Samuel Lewis, A Topographical Dictionary of Ireland (1837): Kilmainham, via A Vision of Britain through Time", "https://test.visionofbritain.org.uk/place/29336"),
+ "lewis_sag": ("Samuel Lewis, A Topographical Dictionary of Ireland (1837): Saggard or Tassaggard, via A Vision of Britain through Time", "https://test.visionofbritain.org.uk/descriptions/4034940"),
+ "niah_holly": ("Hollybrook House, 55 Naas Road, National Inventory of Architectural Heritage, reg. 50080441", "https://www.buildingsofireland.ie/buildings-search/building/50080441/hollybrook-house-55-naas-road-bluebell-dublin-12-dublin"),
+ "exc_drim": ("Eoin Sullivan, Drimnagh Castle, Drimnagh, excavation report 04E1673, excavations.ie", "https://excavations.ie/report/2006/Dublin/0015340/"),
+ "echo_heritage": ("William O’Connor, ‘River heritage: a living thing with a past, present and future’, The Echo", "https://www.echo.ie/?p=111106"),
+ "map_os1937": ("Ordnance Survey six-inch map, 1937 edition, on Dublin Historic Maps (courtesy OpenStreetMap Ireland and Brian Hollinshead)", "https://www.dublinhistoricmaps.ie/"),
+ "map_os1912": ("Ordnance Survey six-inch map of the city, 1912, on Dublin Historic Maps (courtesy Morrough Lacey)", "https://www.dublinhistoricmaps.ie/"),
+ "map_rocque": ("John Rocque, An Actual Survey of the County of Dublin, 1760, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
+ "map_taylor": ("John Taylor, Map of the Environs of Dublin, 1816, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
 }
 def src(*keys):
-    return "Source: " + "; ".join(SOURCES[k][0] for k in keys) + "."
+    """A citation marker, turned into numbered footnotes for the page by footnotes() below."""
+    for k in keys:
+        assert k in SOURCES, k
+    return "[[fn:" + ",".join(keys) + "]]"
 
 # ---- the 12 walk stops, source to Liffey.
 # Pins sit on the river line nearest the place (OpenStreetMap, 27 Dec 2026); Kilmateed is approximate
@@ -322,6 +338,91 @@ for _s in STOPS:
 
 
 OUT_DIR = os.path.normpath(os.path.join(RIVER_DIR, "..", ".."))
+# ---- On the old maps (31 Dec 2026): extracts cut from our own copies of the Dublin Historic Maps tiles by the
+# script in project files camac/stop-maps.py (north up, as the maps were fitted). Each extract opens full size.
+# What a map shows is read from the map itself; where we read more into it than it says, the text says so.
+_MAPCREDIT = {
+ "1937": "Ordnance Survey six-inch map, 1937 edition. From Dublin Historic Maps, courtesy OpenStreetMap Ireland and Brian Hollinshead",
+ "1912": "Ordnance Survey six-inch map of the city, 1912. From Dublin Historic Maps, courtesy Morrough Lacey",
+ "1760": "John Rocque, An Actual Survey of the County of Dublin, 1760. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
+ "1816": "John Taylor, Map of the Environs of Dublin, 1816. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
+}
+def _mapfig(f, cap):
+    year = f.rsplit("-", 1)[1]
+    from PIL import Image as _I   # build machines have Pillow (the watermark step needs it)
+    w, h = _I.open(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg")).size
+    return (f'<figure class="fig diagram oldmap"><a href="img/camac/maps/{f}.jpg"><img src="img/camac/maps/{f}.jpg" alt="{esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
+            f'<figcaption>{esc(cap)}. North is at the top. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
+def _photofig(f, cap):
+    return (f'<figure class="fig diagram"><a href="img/camac/photos/{f}.jpg"><img src="img/camac/photos/{f}.jpg" alt="{esc(cap)}" width="1600" height="1200" loading="lazy" decoding="async"></a>'
+            f'<figcaption>{esc(cap)}. {PHOTO_CREDIT}</figcaption></figure>')
+OLD_MAPS = {
+ "mount-seskin": [("On the old maps", [
+    _mapfig("mount-seskin-1937", "Mount Seskin on the 1937 Ordnance Survey map, with the word ‘Rises’ where the stream begins, just right of centre"),
+    "The 1937 Ordnance Survey map marks the start of the stream on the open slope of Mount Seskin with the word ‘Rises’, close to where the line on our map begins. From there a thin stream runs down the hill to the south-west, towards Brittas. " + src("map_os1937"),
+   ])],
+ "saggart": [("On the old maps", [
+    _mapfig("saggart-1937", "Swiftbrook Mills at Saggart on the 1937 Ordnance Survey map, with its two mill ponds, weir and sluice"),
+    "In 1937 the paper works still filled the valley below Saggart village. The map labels them ‘Swiftbrook Mills (Paper)’ and shows two mill ponds: one beside the river just upstream of the works, and a long one on the east side, by the Mill House, with a sluice. A weir on the river fed them. " + src("map_os1937"),
+    "A hundred years earlier Samuel Lewis’s Topographical Dictionary (1837) already named the paper mills of ‘Mr. McDonnell’ at Swift’s Brook as Saggart’s industry. " + src("lewis_sag"),
+    "Some of the mill ponds and races taken off the Camac here still hold water. Some of the mill buildings survive, others are gone, and the chimney has been restored. " + src("echo_heritage"),
+   ])],
+ "kilmateed": [("On the old maps", [
+    _mapfig("kilmateed-1760", "‘Powder Mills’ beside the Camac at Corkagh and Kilmateed on John Rocque’s map of County Dublin, 1760"),
+    "John Rocque’s survey of County Dublin, made in 1760 while the gunpowder trade was at its height, writes ‘Powder Mills’ along the river just below the walled gardens of Corkagh. " + src("map_rocque"),
+    "Samuel Lewis wrote in 1837 that the gunpowder mills in the demesne of Little Corkagh, set up about a century before, had stood idle since 1815, and that one of them had been turned into a mill for threshing and cleaning corn, able to handle 100 barrels a day. " + src("lewis_clon"),
+   ])],
+ "corkagh": [("On the old maps", [
+    _mapfig("corkagh-1937", "Corkagh and Fairview on the 1937 Ordnance Survey map. The red ring marks where the Oilmills building stands today"),
+    "On the 1937 map the Oilmills site, marked here with a red ring, sits on a narrow channel north of the main river, which the map names the ‘Cammock River’. Reading the map, that channel looks like a mill race taken off the river to drive the mill, but no written source found so far says so. " + src("map_os1937"),
+    "Lewis in 1837 mentions an oil mill in Clondalkin parish, and calls the river the ‘Camma’. " + src("lewis_clon"),
+   ])],
+ "clondalkin": [("On the old maps", [
+    _mapfig("clondalkin-1937", "Clondalkin on the 1937 Ordnance Survey map, with two paper mills, a pond and weir by the village, and mill ponds to the south"),
+    "The 1937 map marks two paper mills at Clondalkin. The big one, its buildings shaded, stands by the Ninth Lock Road where the Mill Shopping Centre is now, with a pond and a weir on the river beside it. A second ‘Paper Mill’ stands a short way south-west, below Sallypark House, with a string of mill ponds beside it. " + src("map_os1937"),
+   ])],
+ "bluebell": [("On the old maps", [
+    _mapfig("bluebell-1937", "Bluebell on the 1937 Ordnance Survey map: mill ponds, the polish factory, weirs, and the old church and graveyard"),
+    "In 1937 Bluebell was still mostly fields. The map shows the ‘Cammock River’ winding past ‘Mill Ponds’ beside the polish factory, weirs above and below, and the old church, in ruins, inside its graveyard on a bend of the river. " + src("map_os1937"),
+    "In 1837 Samuel Lewis noted a woollen factory near the Blue Bell, making coarse cloths. It may have stood on the same water, but that is a guess. " + src("lewis_drim"),
+   ])],
+ "drimnagh": [("Mills in the valley", [
+    "There has been a mill in this valley for at least 370 years. The Civil Survey of 1654 records a mill at Drimnagh, and one is drawn on the Down Survey map of 1655. The paper mill on later Ordnance Survey maps, just north of Drimnagh Castle, probably stands on the same site. When the old industrial estate there was rebuilt, test trenches found only modern ground. " + src("exc_drim"),
+    "Samuel Lewis in 1837 lists ‘a paper-mill at Lansdowne Valley’, and says Drimnagh Castle then belonged to the Marquess of Lansdowne. The valley’s name very likely comes from him, though no source found so far says so outright. " + src("lewis_drim"),
+    "Further down, a house called Hollybrook is on the first Ordnance Survey map of 1844, and Griffith’s Valuation of about 1850 records a house, offices, mill and land there, leased to George Pim. The house on the Naas Road now called Hollybrook is later, about 1900. " + src("niah_holly"),
+    _mapfig("drimnagh-1816", "Lansdowne Valley on John Taylor’s map of 1816: ‘Mills’, a pond and ‘Lansdown Valley’ by the Camac, with Drimnagh Castle and its mill below"),
+    "John Taylor’s map of 1816 already shows the pattern: ‘Lansdown Valley’ written across the river, ponds, ‘Mills’ on both banks, and another mill just above Drimnagh Castle. " + src("map_taylor"),
+   ]),
+  ("The weir in the park", [
+    _mapfig("drimnagh-1937", "The Camac through Drimnagh on the 1937 Ordnance Survey map, from Drimnagh Castle and the paper mill (bottom) to the weir by the Naas Road (top)"),
+    "By 1937 the map shows the whole system: the Drimnagh Paper Mill beside the castle, a mill pond, a mill race, and weirs along the river. Just north of the Naas Road a weir is marked on the river, and from there a dotted line runs north along the east bank. " + src("map_os1937"),
+    _mapfig("drimnagh-weir-1937", "Close-up of the 1937 Ordnance Survey map: the weir on the Camac just north of the Naas Road. The red ring marks where Mark Finegan took his photographs in December 2026"),
+    _photofig("lansdowne-weir-stones", "Dressed stone blocks at the weir in Lansdowne Valley Park, where the river drops over the old weir"),
+    "Mark Finegan’s photographs of the weir and the cut stone blocks beside it, taken in December 2026, were taken at almost exactly the spot where the 1937 map marks this weir. " + src("map_os1937") + " Sweeney describes a long mill race that followed the Camac down the east side of the valley, under Davitt Road and the Grand Canal. " + src("sweeney") + " So the stones are very probably what is left of the weir and sluice that turned water into that race. That is our reading of the map and the photographs, not something a source states.",
+   ])],
+ "inchicore": [("On the old maps", [
+    _mapfig("inchicore-1937", "Inchicore and Goldenbridge on the 1937 Ordnance Survey map, with the saw mills, the Golden Bridge, and the aqueducts under the Grand Canal at Blackhorse Bridge"),
+    "The 1937 map marks ‘Aqueducts’, in the plural, where the Camac goes under the Grand Canal by Blackhorse Bridge: one for the river and, it seems, one for its mill race. Further down it marks ‘Saw Mills’ by Goldenbridge House, probably the Brassington’s Saw Mills that Sweeney places opposite the Oblate church. " + src("map_os1937", "sweeney"),
+   ])],
+ "richmond-park": [("On the old maps", [
+    _mapfig("richmond-park-1912", "Grattan Crescent and Kilmainham on the 1912 Ordnance Survey map: the ‘Mill Pond’ on the left, with the ‘Mill Race’ running east above the ‘Cammock River’"),
+    "The 1912 map shows the mill pond at what is now Grattan Crescent Park, and the mill race leaving it and running east, north of the river, towards Kilmainham. A weir is marked on the river just upstream. " + src("map_os1912"),
+   ])],
+ "kilmainham-mill": [("On the old maps", [
+    _mapfig("kilmainham-mill-1912", "Kilmainham on the 1912 Ordnance Survey map: the mill race on the left, Kilmainham Gaol and the court house, Kilmainham Bridge, and a weir below it"),
+    "On the 1912 map the mill race runs along the north side of the valley past the gaol, while the river passes under Kilmainham Bridge. A weir is marked a short way downstream, near the Royal Hospital’s burial grounds. " + src("map_os1912"),
+   ])],
+ "kilmainham": [("Another account of the Hibernian Mills", [
+    "Samuel Lewis, writing in 1837, gives a different story. He says the Hibernian mills were set up in 1812 by Messrs. Willans to make the finest woollen cloth, gave work to nearly 500 people, and that the owners built houses for their workers and a chapel for the Independent church. That fits the woollen ‘Hibernia Mills’ sold in 1852, but not the 1782 flour mills of Arthur Guinness. " + src("lewis_kil", "hibernia", "guinness2"),
+   ])],
+ "heuston": [("On the old maps", [
+    _mapfig("heuston-1912", "Kingsbridge (now Heuston) Station on the 1912 Ordnance Survey map, with Steevens’ Hospital and the Royal Hospital"),
+    "By 1912 this was all railway and hospital ground: the map shows the station, its goods sheds and Steevens’ Hospital, with the river already hidden in its culvert beneath. " + src("map_os1912"),
+   ])],
+}
+for _s in STOPS:
+    _s["sections"] = list(_s["sections"]) + OLD_MAPS.get(_s["slug"], [])
+
 UNDER = {"heuston"}   # stops where the river runs underground (dotted line on the walk)
 
 # ---- the river walk, in the same form as the Poddle's walk page
@@ -620,17 +721,17 @@ FLOODS_LIST = [
  ("October 2011", "The Camac burst its banks in Kilmainham, flooding Lady’s Lane, Kearn’s Place and Shannon Terrace.", "inq_fas"),
  ("2021", "Flooding in the Clondalkin area.", "mcgill1"),
 ]
-_fl = "".join(f'<li><strong>{esc(d)}</strong> {esc(t)} <span class="note">({esc(SOURCES[k][0])})</span></li>' for d, t, k in FLOODS_LIST)
+_fl = "".join(f'<li><strong>{esc(d)}</strong> {esc(t)} {src(k)}</li>' for d, t, k in FLOODS_LIST)
 FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>Floods on the Camac</h1>
 <p class="dek">A fast river squeezed into pipes and culverts, and the scheme to protect nearly a thousand homes.</p></header>
 <h2>Why it floods</h2>
-<p>The Camac falls quickly from the hills, and in many places it has been forced into pipes and culverts that are too small, and under bridges whose headroom was lowered. In heavy rain debris catches in these narrow openings and the water backs up. ({esc(src("mcgill2"))})</p>
+<p>The Camac falls quickly from the hills, and in many places it has been forced into pipes and culverts that are too small, and under bridges whose headroom was lowered. In heavy rain debris catches in these narrow openings and the water backs up. {src("mcgill2")}</p>
 <h2>Known floods</h2>
 <ul>{_fl}</ul>
 <h2>The flood scheme</h2>
-<p>South Dublin County Council and Dublin City Council are working on a flood scheme for the whole river, from Mount Seskin to the Liffey. In April 2024 the council’s engineers said a 1 in 100 year flood would put 841 homes and 141 other buildings at risk today, and 1,352 homes and 200 other buildings if rainfall rises by a fifth by 2100. ({esc(src("inq_fas"))})</p>
-<p>The options shown then were: flood storage in Corkagh Park and Yellow Meadows and two dams in Lansdowne Valley Park; the same with flood walls at Labre Park, Bluebell Avenue, Turvey Park and Old Kilmainham; or storage at the Saggart lakes with walls at Ballymount, Gallanstown and Goldenbridge. The councils hoped to apply for planning in 2025. ({esc(src("inq_fas"))})</p>
-<p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. ({esc(src("ardagh"))})</p>
+<p>South Dublin County Council and Dublin City Council are working on a flood scheme for the whole river, from Mount Seskin to the Liffey. In April 2024 the council’s engineers said a 1 in 100 year flood would put 841 homes and 141 other buildings at risk today, and 1,352 homes and 200 other buildings if rainfall rises by a fifth by 2100. {src("inq_fas")}</p>
+<p>The options shown then were: flood storage in Corkagh Park and Yellow Meadows and two dams in Lansdowne Valley Park; the same with flood walls at Labre Park, Bluebell Avenue, Turvey Park and Old Kilmainham; or storage at the Saggart lakes with walls at Ballymount, Gallanstown and Goldenbridge. The councils hoped to apply for planning in 2025. {src("inq_fas")}</p>
+<p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. {src("ardagh")}</p>
 <p><a href="https://camacfas.ie/">The scheme’s own website</a> has the latest news. Several planning applications by the river have been refused until the scheme is built: see <a href="planning.html">what the planning files say</a>.</p>
 <aside class="flag"><strong>To check</strong> The 2024 risk figures (841 homes) and the 2025 figure (413 properties) count different things; camacfas.ie may explain. How badly Hurricane Charley (25 August 1986) flooded homes along the Camac, beyond the bridge damaged in Corkagh Park, still needs a source.</aside>
 </div>'''
@@ -638,14 +739,15 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 # ---- sources
 
 # ---- sources, laid out as on the Poddle's sources page
+_MAPSRC = ["map_rocque", "map_taylor", "map_os1912", "map_os1937"]
 _ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas", "drimcastle", "bowlane", "guinness2", "hibernia", "logainm_robin"]
-_HERITAGE = ["sweeney", "niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
-_NEWS = ["echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
+_HERITAGE = ["lewis_drim", "lewis_clon", "lewis_kil", "lewis_sag", "niah_holly", "exc_drim", "sweeney", "niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
+_NEWS = ["echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
     return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
-assert set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS)
+assert set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS + _MAPSRC) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS + _MAPSRC)
 SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Sources · Draft</p><h1>Sources</h1>
 <p class="dek">Maps, reports and articles about the River Camac, and the books still to read.</p></header>
 <section><h2>Reference and encyclopedia</h2>{_ul(_ONLINE)}</section>
@@ -653,7 +755,7 @@ SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p cl
 <section><h2>Newspapers and news</h2>{_ul(_NEWS)}</section>
 <section><h2>Reports and surveys</h2>{_ul(_REPORTS)}</section>
 <section><h2>Plaques and signs on the river</h2>{_ul(_SIGNS)}</section>
-<section><h2>Maps</h2><ul class="links plain"><li>River line: © OpenStreetMap contributors.</li>
+<section><h2>Maps</h2>{_ul(_MAPSRC)}<ul class="links plain"><li>River line: © OpenStreetMap contributors.</li>
 <li>Old maps on the <a href="map.html">map</a> and the <a href="history.html">history page</a>: copies of maps from <a href="https://www.dublinhistoricmaps.ie/">Dublin Historic Maps</a>, compiled by Brian Hollinshead, with the courtesy lines given there.</li></ul></section>
 <section><h2>Planning files</h2><p>National planning applications map (Department of Housing, Local Government and Heritage) and inspectors’ reports from An Coimisiún Pleanála, listed on the <a href="planning.html">planning page</a>.</p></section>
 <section><h2>Still to read</h2><ul class="links plain"><li>Joseph W. Doyle, Ten Dozen Waters: The Rivers and Streams of County Dublin, and P. G. Hoare (1976) on the Slade meltwater channel, as cited by Wikipedia</li>
@@ -740,3 +842,36 @@ for _i, _h in enumerate(HISTORY):
     _body = article(_h, f'History <span>·</span> {esc(_h["when"])} <span>·</span> Draft', _prev, _next, ("history.html", "History"))
     _body = _body.replace("<span>Upstream</span>", "<span>Earlier</span>").replace("<span>Downstream</span>", "<span>Later</span>")
     PAGES.append((_h["slug"], f'{_h["name"]} · River Camac (draft)', _h["teaser"], _body))
+
+
+# ---- footnotes (31 Dec 2026): each src() marker becomes a small raised number linking to a
+# numbered list of sources at the foot of the page, each with its link. Numbers go by first use on
+# the page, so a source cited three times keeps one number.
+_FN = re.compile(r"\s*\[\[fn:([a-z0-9_,]+)\]\]")
+def footnotes(body):
+    order, seen = [], {}
+    def sup(m):
+        out = []
+        for k in m.group(1).split(","):
+            if k not in seen:
+                order.append(k); seen[k] = len(order)
+            n = seen[k]
+            out.append(f'<a href="#fn-{n}" title="{esc(SOURCES[k][0])}">{n}</a>')
+        return '<sup class="fn">' + '<span class="fn-sep">,</span>'.join(out) + '</sup>'
+    body = _FN.sub(sup, body)
+    if not order:
+        return body
+    def item(n, k):
+        t, u = SOURCES[k]
+        t = f'<a href="{u}" rel="noopener">{esc(t)}</a>' if u else esc(t)
+        return f'<li id="fn-{n}">{t}</li>'
+    notes = ('<section class="fn-notes" aria-labelledby="fn-h"><h2 id="fn-h">Sources</h2><ol>'
+             + "".join(item(i + 1, k) for i, k in enumerate(order))
+             + '</ol><p class="note">All sources for the Camac pages are on the <a href="sources.html">sources page</a>.</p></section>')
+    if "<!--NOTES-->" in body:
+        return body.replace("<!--NOTES-->", notes)
+    i = body.rfind('<nav class="pn"')
+    if i < 0:
+        i = max(body.rfind("</article>"), body.rfind("</div>"))
+    return body[:i] + notes + body[i:]
+PAGES = [(a, b, c, footnotes(d)) for a, b, c, d in PAGES]
