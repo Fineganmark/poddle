@@ -347,10 +347,20 @@ _MAPCREDIT = {
  "1760": "John Rocque, An Actual Survey of the County of Dublin, 1760. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
  "1816": "John Taylor, Map of the Environs of Dublin, 1816. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
 }
+def _jpeg_size(path):
+    """Width and height of a JPEG, read from its header (the build runs before Pillow is installed)."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    i = 2
+    while i < len(data):
+        marker, seg = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + seg
+    raise ValueError(path)
 def _mapfig(f, cap):
     year = f.rsplit("-", 1)[1]
-    from PIL import Image as _I   # build machines have Pillow (the watermark step needs it)
-    w, h = _I.open(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg")).size
+    w, h = _jpeg_size(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg"))
     return (f'<figure class="fig diagram oldmap"><a href="img/camac/maps/{f}.jpg"><img src="img/camac/maps/{f}.jpg" alt="{esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
             f'<figcaption>{esc(cap)}. North is at the top. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
 def _photofig(f, cap):
