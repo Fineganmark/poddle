@@ -59,6 +59,8 @@ SOURCES = {
  "lewis_kil": ("Samuel Lewis, A Topographical Dictionary of Ireland (1837): Kilmainham, via A Vision of Britain through Time", "https://test.visionofbritain.org.uk/place/29336"),
  "lewis_sag": ("Samuel Lewis, A Topographical Dictionary of Ireland (1837): Saggard or Tassaggard, via A Vision of Britain through Time", "https://test.visionofbritain.org.uk/descriptions/4034940"),
  "niah_holly": ("Hollybrook House, 55 Naas Road, National Inventory of Architectural Heritage, reg. 50080441", "https://www.buildingsofireland.ie/buildings-search/building/50080441/hollybrook-house-55-naas-road-bluebell-dublin-12-dublin"),
+ "day_fruitfield": ("Stephen Day, ‘Fruitfield Jam Factory, Richhill’, History Armagh no. 19 (January 2024)", "http://www.history-armagh.org/dox/historyarmagh2024.pdf"),
+ "boards_lambs": ("‘Fruitfield & Lambs’, memories of the factory posted on boards.ie", "https://www.boards.ie/discussion/2055671873/fruitfield-lambs"),
  "exc_drim": ("Eoin Sullivan, Drimnagh Castle, Drimnagh, excavation report 04E1673, excavations.ie", "https://excavations.ie/report/2006/Dublin/0015340/"),
  "echo_heritage": ("William O’Connor, ‘River heritage: a living thing with a past, present and future’, The Echo", "https://www.echo.ie/?p=111106"),
  "map_os1937": ("Ordnance Survey six-inch map, 1937 edition, on Dublin Historic Maps (courtesy OpenStreetMap Ireland and Brian Hollinshead)", "https://www.dublinhistoricmaps.ie/"),
@@ -409,6 +411,14 @@ OLD_MAPS = {
     _mapfig("drimnagh-weir-1937", "Close-up of the 1937 Ordnance Survey map: the weir on the Camac just north of the Naas Road. The red ring marks where the photographs below were taken in December 2026"),
     _photofig("lansdowne-weir-stones", "Dressed stone blocks at the weir in Lansdowne Valley Park, where the river drops over the old weir"),
     "Photographs of the weir and the cut stone blocks beside it, taken on a visit in December 2026, were taken at almost exactly the spot where the 1937 map marks this weir. " + src("map_os1937") + " Sweeney describes a long mill race that followed the Camac down the east side of the valley, under Davitt Road and the Grand Canal. " + src("sweeney") + " So the stones are very probably what is left of the weir and sluice that turned water into that race. That is our reading of the map and the photographs, not something a source states.",
+   ]),
+  ("The jam factory", [
+    _mapfig("drimnagh-jam-1937", "The ‘Jam Factory’ on the 1937 Ordnance Survey map, in the bend of the Camac just south of the Naas Road. The red ring marks the main building"),
+    "The 1937 Ordnance Survey map marks a ‘Jam Factory’ on the west bank of the Camac, in the bend of the river just south of the Naas Road, at the head of Lansdowne Valley. " + src("map_os1937"),
+    _mapfig("drimnagh-jam-1912", "The same spot on the 1912 Ordnance Survey map: an open field between the Naas Road and the river. The red ring is at the same point as on the 1937 map"),
+    "On the 1912 map the same ground is an open field, so the factory was built some time between the two surveys. " + src("map_os1912"),
+    "The map does not name the firm. The best match found so far is Lamb Brothers, the jam makers of Fruitfield in Richhill, County Armagh. In 1917 Wilfred Lamb was sent to Dublin to set up a branch of the family business, and the firm went on to make a large range of jams and preserves ‘from a 12-acre site at Inchicore’. It stayed independent until Nestlé bought it in 1980. " + src("day_fruitfield") + " People who worked there remember it as Lamb’s jam factory ‘at Bluebell/Inchicore’, open until about 1980. " + src("boards_lambs"),
+    "That the ‘Jam Factory’ on the map is Lamb’s is our reading, not something a source states: it stands on the Naas Road between Inchicore and Bluebell, and the dates fit. A trade directory of the 1920s or 1930s, such as Thom’s, would settle it.",
    ])],
  "inchicore": [("On the old maps", [
     _mapfig("inchicore-1937", "Inchicore and Goldenbridge on the 1937 Ordnance Survey map, with the saw mills, the Golden Bridge, and the aqueducts under the Grand Canal at Blackhorse Bridge"),
@@ -751,8 +761,8 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 # ---- sources, laid out as on the Poddle's sources page
 _MAPSRC = ["map_rocque", "map_taylor", "map_os1912", "map_os1937"]
 _ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas", "drimcastle", "bowlane", "guinness2", "hibernia", "logainm_robin"]
-_HERITAGE = ["lewis_drim", "lewis_clon", "lewis_kil", "lewis_sag", "niah_holly", "exc_drim", "sweeney", "niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
-_NEWS = ["echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
+_HERITAGE = ["day_fruitfield", "lewis_drim", "lewis_clon", "lewis_kil", "lewis_sag", "niah_holly", "exc_drim", "sweeney", "niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
+_NEWS = ["boards_lambs", "echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
@@ -791,12 +801,8 @@ for i, m in enumerate(DHMAPS):
             tiles.append(dict(url="../" + d + "/{z}/{x}/{y}.webp", minNativeZoom=zs[0], maxNativeZoom=zs[-1]))
     if tiles:
         _dh.append(dict(name=m["name"], short=m["short"], tiles=tiles))
-# Only the maps that actually show the Camac (31 Dec 2026, share of the river line with tiles at full zoom):
-# the whole river first, then the two that cover the city end. The Poddle's city plans (1756, 1776, 1797,
-# 1838-47, 1914) reach the Camac only for a few hundred metres at Heuston, so they are left out here.
-_DH_KEEP = ["1760 Rocque, County Dublin", "1816 Taylor, Environs of Dublin", "1937 OS six-inch",   # whole river
-            "1948 OS 1:25,000", "1912 OS six-inch, city", "1831 Plan of the City of Dublin"]         # part of it
-_dh = sorted((m for m in _dh if m["name"] in _DH_KEEP), key=lambda m: _DH_KEEP.index(m["name"]))
+# All the Dublin Historic Maps layers are offered (Mark, 31 Dec 2026); map.js sorts them by year.
+
 # Mill sites (simple pins, as on the Poddle map): positions approximate unless said otherwise.
 MILLS = [
  ("Swift Brook paper mill, Saggart", 53.280046, -6.450323, "Paper mill from the mid-1700s to 1971, making paper for banknotes and stamps. Pin at the centre of the Millrace estate built on the mill lands, so approximate.", "saggart"),
