@@ -128,7 +128,7 @@ STOPS = [
     "A small corn mill at Fairview, on the Corkagh estate, ground local grain. It was already recorded as ruinous in 1663. An oil mill making linseed oil is listed in Griffith’s Valuation in the 1850s, held by Peter McNally and Joseph Henry. By the Ordnance Survey plan of 1870 both are marked ‘Old’. " + src("clonmills"),
     "The oil mill building, known locally as the Oilmills, still stands near the Cherrywood entrance to the park. Besides linseed and rape oil it is said to have made bricks and linen. The Kavanagh family lived in the house from about 1954 until about 2004; it has stood empty since and is decaying. In the 1980s granite millstones were found on the site. A local group, the Friends of Clondalkin Oil Mills, wants it saved. " + src("echo_oil"),
     "The National Inventory of Architectural Heritage records the building as Fairview Oil Mills, a two-storey water mill of about 1875, built of coursed limestone with brick-dressed openings, with a ruined single-arch bridge to the south-west. Another account says it opened about 1850 under Joseph Henry and Peter McNally, made linseed oil with power from the Camac, and ran until 1890. " + src("niah_oil", "ruins_oil"),
-    "Funding for further work at the site was to come from South Dublin County Council’s 2026 capital budget. " + src("echo_oilfund") + " In December 2026 the building stood behind a fence with scaffolding, protective sheeting and works under way (Mark Finegan’s visit).",
+    "Funding for further work at the site was to come from South Dublin County Council’s 2026 capital budget. " + src("echo_oilfund") + " In December 2026 the building stood behind a fence with scaffolding, protective sheeting and works under way (seen on a visit in December 2026).",
     "Another gunpowder mill and mill pond lie at the southern edge of the park, beside Kilmateed. " + src("corkagh"),
    ]),
    ("Ponds and floods", [
@@ -339,7 +339,7 @@ for _s in STOPS:
 
 OUT_DIR = os.path.normpath(os.path.join(RIVER_DIR, "..", ".."))
 # ---- On the old maps (31 Dec 2026): extracts cut from our own copies of the Dublin Historic Maps tiles by the
-# script in project files camac/stop-maps.py (north up, as the maps were fitted). Each extract opens full size.
+# script in project files camac/stop-maps.py (north up, as the maps were fitted, today's river line in light blue). Each extract opens full size.
 # What a map shows is read from the map itself; where we read more into it than it says, the text says so.
 _MAPCREDIT = {
  "1937": "Ordnance Survey six-inch map, 1937 edition. From Dublin Historic Maps, courtesy OpenStreetMap Ireland and Brian Hollinshead",
@@ -362,7 +362,7 @@ def _mapfig(f, cap):
     year = f.rsplit("-", 1)[1]
     w, h = _jpeg_size(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg"))
     return (f'<figure class="fig diagram oldmap"><a href="img/camac/maps/{f}.jpg"><img src="img/camac/maps/{f}.jpg" alt="{esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
-            f'<figcaption>{esc(cap)}. North is at the top. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
+            f'<figcaption>{esc(cap)}. North is at the top. The river’s line today is drawn in light blue{", which can sit off the river on this older, less accurate map" if year in ("1760", "1816") else ""}. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
 def _photofig(f, cap):
     return (f'<figure class="fig diagram"><a href="img/camac/photos/{f}.jpg"><img src="img/camac/photos/{f}.jpg" alt="{esc(cap)}" width="1600" height="1200" loading="lazy" decoding="async"></a>'
             f'<figcaption>{esc(cap)}. {PHOTO_CREDIT}</figcaption></figure>')
@@ -406,9 +406,9 @@ OLD_MAPS = {
   ("The weir in the park", [
     _mapfig("drimnagh-1937", "The Camac through Drimnagh on the 1937 Ordnance Survey map, from Drimnagh Castle and the paper mill (bottom) to the weir by the Naas Road (top)"),
     "By 1937 the map shows the whole system: the Drimnagh Paper Mill beside the castle, a mill pond, a mill race, and weirs along the river. Just north of the Naas Road a weir is marked on the river, and from there a dotted line runs north along the east bank. " + src("map_os1937"),
-    _mapfig("drimnagh-weir-1937", "Close-up of the 1937 Ordnance Survey map: the weir on the Camac just north of the Naas Road. The red ring marks where Mark Finegan took his photographs in December 2026"),
+    _mapfig("drimnagh-weir-1937", "Close-up of the 1937 Ordnance Survey map: the weir on the Camac just north of the Naas Road. The red ring marks where the photographs below were taken in December 2026"),
     _photofig("lansdowne-weir-stones", "Dressed stone blocks at the weir in Lansdowne Valley Park, where the river drops over the old weir"),
-    "Mark Finegan’s photographs of the weir and the cut stone blocks beside it, taken in December 2026, were taken at almost exactly the spot where the 1937 map marks this weir. " + src("map_os1937") + " Sweeney describes a long mill race that followed the Camac down the east side of the valley, under Davitt Road and the Grand Canal. " + src("sweeney") + " So the stones are very probably what is left of the weir and sluice that turned water into that race. That is our reading of the map and the photographs, not something a source states.",
+    "Photographs of the weir and the cut stone blocks beside it, taken on a visit in December 2026, were taken at almost exactly the spot where the 1937 map marks this weir. " + src("map_os1937") + " Sweeney describes a long mill race that followed the Camac down the east side of the valley, under Davitt Road and the Grand Canal. " + src("sweeney") + " So the stones are very probably what is left of the weir and sluice that turned water into that race. That is our reading of the map and the photographs, not something a source states.",
    ])],
  "inchicore": [("On the old maps", [
     _mapfig("inchicore-1937", "Inchicore and Goldenbridge on the 1937 Ordnance Survey map, with the saw mills, the Golden Bridge, and the aqueducts under the Grand Canal at Blackhorse Bridge"),
