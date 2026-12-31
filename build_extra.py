@@ -284,7 +284,7 @@ live_body = '''<div class="wrap page"><header class="page-head"><p class="kicker
 <p class="dek">What the water is doing now, and where to explore the flood models behind the scheme.</p></header>
 <div class="page-grid solo"><div class="text">
 <section><h2>Is there a gauge on the Poddle?</h2>
-<p>Not one that publishes live readings. The Office of Public Works runs Ireland’s network of river gauges, and none of its public stations is on the Poddle. The nearest are on the Dodder, the river the monks borrowed water from at Balrothery, and the one the Lakelands Overflow still sends flood water back to. When the Dodder is high after heavy rain on the Dublin Mountains, the Poddle is usually rising too.</p></section>
+<p>Not one that publishes live readings. The Office of Public Works runs Ireland’s network of river gauges, and none of its public stations is on the Poddle; nor is any of the council gauges that the EPA publishes on its HydroNet site. The nearest are on the Dodder, the river the monks borrowed water from at Balrothery, and the one the Lakelands Overflow still sends flood water back to. When the Dodder is high after heavy rain on the Dublin Mountains, the Poddle is usually rising too.</p></section>
 <section><h2>The Dodder and the Liffey now</h2>
 <p>The Poddle ends in the Liffey at Wellington Quay, where the river is tidal. The Office of Public Works has no live gauge on the Liffey in the city, so the Liffey reading here is the Marine Institute’s tide gauge at Dublin Port, a few kilometres downstream, which shows the tide the Poddle’s outfall meets.</p>
 <div id="gauges" class="gauges"><p class="muted">Loading the latest readings…</p></div>
@@ -299,6 +299,7 @@ live_body = '''<div class="wrap page"><header class="page-head"><p class="kicker
 <li><a href="https://www.poddlefas.ie/" rel="noopener">poddlefas.ie</a>: the flood alleviation scheme’s own site, with the project background and updates.</li>
 <li><a href="https://data.gov.ie/dataset/wfd-river-waterbody-status-2016-2021" rel="noopener">River water quality status, 2016 to 2021</a>: the EPA’s ecological status for every river, the Poddle included.</li>
 <li><a href="https://waterlevel.ie/" rel="noopener">waterlevel.ie</a>: all the Office of Public Works’ live gauges, with downloads.</li>
+<li><a href="https://epawebapp.epa.ie/Hydronet/#09009" rel="noopener">EPA HydroNet: Willbrook Road</a>: the council gauge on the Owendoher in Rathfarnham, a Dodder tributary under 2 km east of the Poddle at Templeogue. HydroNet also has the other council gauges in the Dodder and Liffey catchments.</li>
 </ul>
 <p>A 1-in-100-year flood is a flood with a 1% chance of happening in any one year. It is the standard the Poddle scheme is built to.</p></section>
 </div></div></div>
