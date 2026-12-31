@@ -787,9 +787,16 @@ for i, m in enumerate(DHMAPS):
         d = f"img/dhm-camac/{i}-{j}"
         if os.path.isdir(os.path.join(OUT_DIR, d)):
             zs = sorted(int(z) for z in os.listdir(os.path.join(OUT_DIR, d)))
-            tiles.append(dict(url=d + "/{z}/{x}/{y}.webp", minNativeZoom=zs[0], maxNativeZoom=zs[-1]))
+            # "../": map.js loads these from /camac/map.html, and in_folder() only fixes HTML attributes, not DATA
+            tiles.append(dict(url="../" + d + "/{z}/{x}/{y}.webp", minNativeZoom=zs[0], maxNativeZoom=zs[-1]))
     if tiles:
         _dh.append(dict(name=m["name"], short=m["short"], tiles=tiles))
+# Only the maps that actually show the Camac (31 Dec 2026, share of the river line with tiles at full zoom):
+# the whole river first, then the two that cover the city end. The Poddle's city plans (1756, 1776, 1797,
+# 1838-47, 1914) reach the Camac only for a few hundred metres at Heuston, so they are left out here.
+_DH_KEEP = ["1760 Rocque, County Dublin", "1816 Taylor, Environs of Dublin", "1937 OS six-inch",   # whole river
+            "1948 OS 1:25,000", "1912 OS six-inch, city", "1831 Plan of the City of Dublin"]         # part of it
+_dh = sorted((m for m in _dh if m["name"] in _DH_KEEP), key=lambda m: _DH_KEEP.index(m["name"]))
 # Mill sites (simple pins, as on the Poddle map): positions approximate unless said otherwise.
 MILLS = [
  ("Swift Brook paper mill, Saggart", 53.280046, -6.450323, "Paper mill from the mid-1700s to 1971, making paper for banknotes and stamps. Pin at the centre of the Millrace estate built on the mill lands, so approximate.", "saggart"),
@@ -800,7 +807,7 @@ MILLS = [
 ]
 # Our own Ordnance Survey overlays (the Poddle map's year buttons). Fitted from photographs of the Poddle's sheets,
 # so for now they reach the Camac only at Kilmainham and Heuston; more sheets would come from a library visit.
-_OLD = [m for m in OLDMAPS if m["name"] in ("c.1890", "1907–11")]
+_OLD = [dict(m, img=[["../" + f, b] for f, b in m["img"]]) for m in OLDMAPS if m["name"] in ("c.1890", "1907–11")]
 _PLAN_JS = [{k: f[k] for k in ("id", "ref", "council", "name", "addr", "lat", "lon", "date", "what", "why", "page", "outline", "approx", "acp")} for f in PLANNING]
 MAPDATA = json.dumps(dict(river=RIVER_LINE, riverName="The Camac", trimPanel=True, fitRiver=True, stops=STOPS_JS, oldmaps=_OLD, dhmaps=_dh, planning=_PLAN_JS,
                           portals=dict(DCC="https://planning.agileapplications.ie/dublincity", SDCC="https://sdcc.ie/en/services/planning-building-control/online-planning/", ACP="https://www.pleanala.ie/en-ie/case/"),
