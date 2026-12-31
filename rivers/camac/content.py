@@ -6,7 +6,8 @@
 # below and on sources.html). No pictures yet: Mark's own photos to come. Anything thin or
 # unconfirmed carries a "To check" flag, as on the Poddle pages.
 
-# ---- sources (key -> (title, url)); cited in the text as "(Source: ...)" and listed on sources.html
+# ---- sources (key -> (title, url)); cited in the text with src(), shown as numbered footnotes
+# (see footnotes() at the end of this file), and listed on sources.html
 SOURCES = {
  "wiki": ("River Camac, Wikipedia", "https://en.wikipedia.org/wiki/River_Camac"),
  "brittas": ("Brittas Pond, Wikipedia", "https://en.wikipedia.org/wiki/Brittas_Pond"),
@@ -54,7 +55,10 @@ SOURCES = {
  "camacfas": ("River Camac Flood Alleviation Scheme (South Dublin County Council and Dublin City Council)", "https://camacfas.ie/"),
 }
 def src(*keys):
-    return "Source: " + "; ".join(SOURCES[k][0] for k in keys) + "."
+    """A citation marker, turned into numbered footnotes for the page by footnotes() below."""
+    for k in keys:
+        assert k in SOURCES, k
+    return "[[fn:" + ",".join(keys) + "]]"
 
 # ---- the 12 walk stops, source to Liffey.
 # Pins sit on the river line nearest the place (OpenStreetMap, 27 Dec 2026); Kilmateed is approximate
@@ -620,17 +624,17 @@ FLOODS_LIST = [
  ("October 2011", "The Camac burst its banks in Kilmainham, flooding Lady’s Lane, Kearn’s Place and Shannon Terrace.", "inq_fas"),
  ("2021", "Flooding in the Clondalkin area.", "mcgill1"),
 ]
-_fl = "".join(f'<li><strong>{esc(d)}</strong> {esc(t)} <span class="note">({esc(SOURCES[k][0])})</span></li>' for d, t, k in FLOODS_LIST)
+_fl = "".join(f'<li><strong>{esc(d)}</strong> {esc(t)} {src(k)}</li>' for d, t, k in FLOODS_LIST)
 FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>Floods on the Camac</h1>
 <p class="dek">A fast river squeezed into pipes and culverts, and the scheme to protect nearly a thousand homes.</p></header>
 <h2>Why it floods</h2>
-<p>The Camac falls quickly from the hills, and in many places it has been forced into pipes and culverts that are too small, and under bridges whose headroom was lowered. In heavy rain debris catches in these narrow openings and the water backs up. ({esc(src("mcgill2"))})</p>
+<p>The Camac falls quickly from the hills, and in many places it has been forced into pipes and culverts that are too small, and under bridges whose headroom was lowered. In heavy rain debris catches in these narrow openings and the water backs up. {src("mcgill2")}</p>
 <h2>Known floods</h2>
 <ul>{_fl}</ul>
 <h2>The flood scheme</h2>
-<p>South Dublin County Council and Dublin City Council are working on a flood scheme for the whole river, from Mount Seskin to the Liffey. In April 2024 the council’s engineers said a 1 in 100 year flood would put 841 homes and 141 other buildings at risk today, and 1,352 homes and 200 other buildings if rainfall rises by a fifth by 2100. ({esc(src("inq_fas"))})</p>
-<p>The options shown then were: flood storage in Corkagh Park and Yellow Meadows and two dams in Lansdowne Valley Park; the same with flood walls at Labre Park, Bluebell Avenue, Turvey Park and Old Kilmainham; or storage at the Saggart lakes with walls at Ballymount, Gallanstown and Goldenbridge. The councils hoped to apply for planning in 2025. ({esc(src("inq_fas"))})</p>
-<p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. ({esc(src("ardagh"))})</p>
+<p>South Dublin County Council and Dublin City Council are working on a flood scheme for the whole river, from Mount Seskin to the Liffey. In April 2024 the council’s engineers said a 1 in 100 year flood would put 841 homes and 141 other buildings at risk today, and 1,352 homes and 200 other buildings if rainfall rises by a fifth by 2100. {src("inq_fas")}</p>
+<p>The options shown then were: flood storage in Corkagh Park and Yellow Meadows and two dams in Lansdowne Valley Park; the same with flood walls at Labre Park, Bluebell Avenue, Turvey Park and Old Kilmainham; or storage at the Saggart lakes with walls at Ballymount, Gallanstown and Goldenbridge. The councils hoped to apply for planning in 2025. {src("inq_fas")}</p>
+<p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. {src("ardagh")}</p>
 <p><a href="https://camacfas.ie/">The scheme’s own website</a> has the latest news. Several planning applications by the river have been refused until the scheme is built: see <a href="planning.html">what the planning files say</a>.</p>
 <aside class="flag"><strong>To check</strong> The 2024 risk figures (841 homes) and the 2025 figure (413 properties) count different things; camacfas.ie may explain. How badly Hurricane Charley (25 August 1986) flooded homes along the Camac, beyond the bridge damaged in Corkagh Park, still needs a source.</aside>
 </div>'''
@@ -740,3 +744,36 @@ for _i, _h in enumerate(HISTORY):
     _body = article(_h, f'History <span>·</span> {esc(_h["when"])} <span>·</span> Draft', _prev, _next, ("history.html", "History"))
     _body = _body.replace("<span>Upstream</span>", "<span>Earlier</span>").replace("<span>Downstream</span>", "<span>Later</span>")
     PAGES.append((_h["slug"], f'{_h["name"]} · River Camac (draft)', _h["teaser"], _body))
+
+
+# ---- footnotes (31 Dec 2026): each src() marker becomes a small raised number linking to a
+# numbered list of sources at the foot of the page, each with its link. Numbers go by first use on
+# the page, so a source cited three times keeps one number.
+_FN = re.compile(r"\s*\[\[fn:([a-z0-9_,]+)\]\]")
+def footnotes(body):
+    order, seen = [], {}
+    def sup(m):
+        out = []
+        for k in m.group(1).split(","):
+            if k not in seen:
+                order.append(k); seen[k] = len(order)
+            n = seen[k]
+            out.append(f'<a href="#fn-{n}" title="{esc(SOURCES[k][0])}">{n}</a>')
+        return '<sup class="fn">' + '<span class="fn-sep">,</span>'.join(out) + '</sup>'
+    body = _FN.sub(sup, body)
+    if not order:
+        return body
+    def item(n, k):
+        t, u = SOURCES[k]
+        t = f'<a href="{u}" rel="noopener">{esc(t)}</a>' if u else esc(t)
+        return f'<li id="fn-{n}">{t}</li>'
+    notes = ('<section class="fn-notes" aria-labelledby="fn-h"><h2 id="fn-h">Sources</h2><ol>'
+             + "".join(item(i + 1, k) for i, k in enumerate(order))
+             + '</ol><p class="note">All sources for the Camac pages are on the <a href="sources.html">sources page</a>.</p></section>')
+    if "<!--NOTES-->" in body:
+        return body.replace("<!--NOTES-->", notes)
+    i = body.rfind('<nav class="pn"')
+    if i < 0:
+        i = max(body.rfind("</article>"), body.rfind("</div>"))
+    return body[:i] + notes + body[i:]
+PAGES = [(a, b, c, footnotes(d)) for a, b, c, d in PAGES]
