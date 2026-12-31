@@ -305,6 +305,7 @@ def stop_li(i, s):
 SCHOOL_WALK_CARDS = [
  ("walk-tymon", "Tymon Park", "About 1.6 km · 1 to 1½ hours", "The lake, the flood gate and the wetland, on park paths away from traffic."),
  ("walk-kimmage-harolds-cross", "Kimmage to Harold’s Cross", "About 3 km · 2 to 2½ hours", "The old mill road, the Stone Boat and Mount Argus, to where the river dives under the Grand Canal."),
+ ("walk-liberties-liffey", "Blackpitts to the Liffey", "About 2 km · 1½ to 2 hours", "St Patrick’s Cathedral, Dublin Castle and the black pool, to where the river meets the Liffey."),
 ]
 walk = "\n".join(stop_li(i, s) for i, s in enumerate(STOPS))
 QUOTES_HTML = "\n".join(f'<figure class="q{" on" if i == 0 else ""}"><blockquote>“{esc(t)}”</blockquote><figcaption>{esc(a)}</figcaption></figure>' for i, (t, a) in enumerate(QUOTES))
@@ -685,7 +686,9 @@ def wb_card(n, img, d):
     pack = buy_btn(codes.get("pack", ""), "All three levels", SHOP["price_pack"], "buy pack")
     return (f'<li><span class="cover"><img src="img/shop/{img}.jpg" alt="Cover of {esc(n)}" loading="lazy" width="520" height="736"></span>'
             f'<span class="wb-t"><strong>{esc(n)}</strong><span class="wb-d">{esc(d)}</span></span>'
-            f'<span class="buys" role="group" aria-label="Buy {esc(n)}">{btns}{pack}</span></li>')
+            f'<span class="buys" role="group" aria-label="Buy {esc(n)}">{btns}{pack}</span>'
+            + (f'<span class="small"><a href="{WB_WALKS[img]}.html">See the walk</a>: route map, stops and safety notes.</span>' if img in WB_WALKS else '') + '</li>')
+WB_WALKS = {"walking-tour": "walk-liberties-liffey"}
 
 # Free walk workbooks (Mark, 28 Dec 2026): the two school-walk workbooks are free PDFs on
 # this site, no sign-up. Files in workbooks/ carry a "Free edition" copyright line.
