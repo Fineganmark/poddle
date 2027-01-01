@@ -30,6 +30,17 @@ SOURCES = {
  "ardagh": ("‘Ardagh calls on government to speed up Camac flood alleviation scheme’, Dublin People (December 2025)", "https://dublinpeople.com/news/southside/articles/2025/12/10/aradagh-flood-scheme"),
  "ifi2017": ("Fish stock survey of the Camac, 2017, Inland Fisheries Ireland", "https://www.fisheriesireland.ie/sites/default/files/2019-03/ERBD_Camac_2017.pdf"),
  "crayfish": ("Outbreak of plague affecting crayfish confirmed at River Camac, South Dublin County Council (June 2026)", "https://sdcc.ie/en/news/outbreak-of-plague-affecting-crayfish-confirmed-at-river-camac.html"),
+ "ripples_film": ("Anne Cleary and Denis Connolly (School of Looking), Ripples on the Camac, film, about 15 minutes (2026), on Vimeo", "https://vimeo.com/1229483549"),
+ "sol_camac": ("School of Looking, Catchments: the River Camac (project page, 2026)", "https://www.schooloflooking.org/CATCHMENTS/Camac.html"),
+ "ccc_film": ("Clondalkin Camera Club, The River Camac, film, about 6 minutes (2025), on YouTube", "https://www.youtube.com/watch?v=6tGN8wOPD8c"),
+ "cleancoasts": ("Clean Coasts, Instagram post on the Friends of the Camac film evening (24 November 2026)", "https://www.instagram.com/p/DgH59iXF6Jd/"),
+ "anglers_event": ("Remembering the Clondalkin Anglers Association, film evening, South Dublin County Council (August 2026)", "https://www.sdcc.ie/en/events/popular-events/remembering-the-clondalkin-anglers-association.html"),
+ "arcade_mill": ("Arcade Film for Dublin City Council Culture Company, Industry by the River: Kilmainham Mills Dublin, documentary of about 25 minutes", "https://arcadefilm.com/work/documentary/kilmainham"),
+ "dfh_mill": ("Dublin Festival of History: Kilmainham Mill film screening (2 October 2025)", "https://dublinfestivalofhistory.ie/event/dublin-festival-of-history-kilmainham-mill-film-screening/"),
+ "tcb_mill": ("Three Castles Burning (Donal Fallon), Instagram post on the Kilmainham Mills film (15 September 2026)", "https://www.instagram.com/p/DdTnEKPorVe/"),
+ "houlihan": ("Con Houlihan on Inchicore, Kilmainham and the Camac, as quoted by Three Castles Burning (Donal Fallon), Instagram (18 October 2025)", "https://www.instagram.com/p/DP9ljedDOB9/"),
+ "fallon_pub": ("Donal Fallon, The Dublin Pub (New Island Books, 2025); extract in The Irish Times, 19 October 2025", "https://www.irishtimes.com/food/drink/2025/10/19/dublin-pubs-book-donal-fallon-con-houlihan-john-b-keane-palace-bar-grogans-flowing-tide/"),
+ "ucd_exhib": ("Sophie von Maltzan, River Camac exhibition by UCD landscape architecture students, Small Changes, Inchicore (5 March to 5 April 2026), Instagram", "https://www.instagram.com/p/DVPGhh4DN-e/"),
  "ripples": ("Screening of the documentary film ‘Ripples on the Camac’, South Dublin County Council (November 2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html"),
  "ball": ("F. Elrington Ball, A History of the County Dublin, part 4 (1906): the parish of Clondalkin", "https://chaptersofdublin.ie/ball1-6/Ball4/ball4.11.htm"),
  "echo_swift": ("‘Rewind: Swiftbrook Paper Mills’, The Echo", "https://www.echo.ie/?p=119532"),
@@ -384,6 +395,29 @@ LOCAL_HISTORY = {
 }
 for _s in STOPS:
     _s["sections"] = list(_s["sections"]) + LOCAL_HISTORY.get(_s["slug"], [])
+
+# Films, writing and an exhibition about the Camac (from four Instagram posts Mark sent, 1 Jan 2027; films found online).
+ON_FILM = {
+ "corkagh": [("On film", [
+    "The artists Anne Cleary and Denis Connolly, who work as the School of Looking, followed the Camac through Corkagh Park for their 2026 Catchments project. They describe the river splitting into a maze of channels and ponds that once fed the gunpowder mills, in a landscape that still carries the marks of 18th-century industry, before it drops into Clondalkin over the weir known as Sandy Hole. " + src("sol_camac"),
+   ])],
+ "clondalkin": [("On film", [
+    "Clondalkin Camera Club’s six-minute film The River Camac won best photography at the Irish Photographic Federation’s national audio-visual competition in 2025. It follows the river from near Mount Seskin to the Liffey at Heuston (24 km, by the film’s count), gives the monks of Clondalkin credit for first diverting it into ponds and mills, and remembers it as a famous trout stream that held salmon until recent times. It says the river is recovering after years of pollution and neglect, thanks to the Clondalkin Anglers’ Association, Friends of the Camac and local volunteers. " + src("ccc_film"),
+    "Ripples on the Camac (2026), made by Cleary and Connolly with the fisheries scientist Ken Whelan and Friends of the Camac, looks at the river’s wildlife and heritage in Clondalkin Park, past the sediment ponds of the old paper mill, now so overgrown that it is hard to tell the engineering from nature. The makers note that older people in Clondalkin called the river ‘the Drinker’. The two films were shown together at Áras Chrónáin in November 2026, where Whelan spoke about the river’s importance for trout. " + src("ripples_film", "sol_camac", "ripples", "cleancoasts"),
+    "An older film of the Clondalkin Anglers’ Association, shot by Joe O’Connor and Vincent Hart in the late 1950s and early 1960s, was shown by Friends of the Camac at Orchard Lodge in August 2026. " + src("anglers_event"),
+   ])],
+ "inchicore": [("Students and the river", [
+    "In March 2026 landscape architecture students from University College Dublin showed a month of work on the Camac at Small Changes on Emmet Road: plans, installations, films, music, photographs and paintings. They worked with Inchicore Environmental, a community group that works on the river at every scale, from picking up litter to helping make a new park, and that wants the Camac’s city stretch to get much more attention. " + src("ucd_exhib"),
+   ])],
+ "richmond-park": [("Con Houlihan’s walk", [
+    "The writer Con Houlihan (who died in 2012) wrote of his love for Inchicore and Kilmainham and his walks to and from Richmond Park. He found the Camac a remarkable river, running so wild and free that it was hard to believe people had partly shaped it. His favourite spot was the little lane behind Kilmainham Gaol, like a piece of the country in the city, with hedges, trees and birdsong, and the Old Royal Oak pub, which from outside looks like a private house. Donal Fallon quotes the piece in his book The Dublin Pub (2025); where and when Houlihan first published it is not yet known. " + src("houlihan", "fallon_pub"),
+   ])],
+ "kilmainham-mill": [("On film", [
+    "Dublin City Council Culture Company commissioned Arcade Film to make a documentary about the mill, Industry by the River: Kilmainham Mills Dublin. It runs about 25 minutes and is built around oral history interviews with people who worked in or were close to the mill, with archive material and footage from inside the building; the makers say family and community became its central thread. It was first shown inside the mill during the Dublin Festival of History on 2 October 2025, and the historian Donal Fallon, who worked on it, showed it at the Glen of Aherlow pub beside the Camac in September 2026. The full film is not online; a short trailer is on the makers’ page. " + src("arcade_mill", "dfh_mill", "tcb_mill"),
+   ])],
+}
+for _s in STOPS:
+    _s["sections"] = list(_s["sections"]) + ON_FILM.get(_s["slug"], [])
 
 PHOTO_CREDIT = "Photo: Mark Finegan, December 2026."
 PHOTOS = json.load(open(os.path.join(RIVER_DIR, "photos.json"), encoding="utf-8"))   # Mark's walk, 30 Dec 2026
@@ -788,7 +822,10 @@ WILDLIFE_PAGE = (f'<article class="wrap page"><header class="page-head"><p class
 # ---- media
 MEDIA = [
  ("Films and radio", [
-  ("Ripples on the Camac (2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html", "A 15-minute film about the river’s wildlife and heritage, by Anne Cleary and Denis Connolly with Ken Whelan and Friends of the Camac, shown with Clondalkin Camera Club’s film The River Camac."),
+  ("Ripples on the Camac (2026), watch on Vimeo", "https://vimeo.com/1229483549", "A 15-minute film about the river’s wildlife and heritage in Clondalkin, by Anne Cleary and Denis Connolly (School of Looking) with the fisheries scientist Ken Whelan and Friends of the Camac."),
+  ("The River Camac (2025), watch on YouTube", "https://www.youtube.com/watch?v=6tGN8wOPD8c", "Clondalkin Camera Club’s 6-minute film on the river’s history and its place in Clondalkin; best photography, Irish Photographic Federation national audio-visual competition 2025."),
+  ("Industry by the River: Kilmainham Mills Dublin", "https://arcadefilm.com/work/documentary/kilmainham", "A 25-minute documentary by Arcade Film for Dublin City Council Culture Company, built on oral histories of the mill. Shown at screenings only; the makers’ page has a short trailer."),
+  ("Clondalkin Anglers Association film (late 1950s to early 1960s)", "https://www.sdcc.ie/en/events/popular-events/remembering-the-clondalkin-anglers-association.html", "Heritage film by Joe O’Connor and Vincent Hart, shown by Friends of the Camac in August 2026. Not online."),
   ("Is there any future for Clondalkin Paper Mills? (RTÉ Archives)", "https://www.rte.ie/archives/2016/1222/840693-clondalkin-paper-mills-under-threat", "Television report on the threatened paper mill."),
   ("Clondalkin mill sit-in (RTÉ Archives)", "https://www.rte.ie/archives/2017/0124/847281-clondalkin-mill-sit-in", "News report on the workers’ occupation of the paper mill in 1982."),
  ]),
@@ -804,6 +841,12 @@ MEDIA = [
   ("This week in 1982: Clondalkin Paper Mill occupation (The Echo)", "https://www.echo.ie/?p=96071", ""),
   ("Rewind: Swiftbrook Paper Mills (The Echo)", "https://www.echo.ie/?p=119532", ""),
   ("Ardagh calls on government to speed up Camac flood alleviation scheme (Dublin People, December 2025)", "https://dublinpeople.com/news/southside/articles/2025/12/10/aradagh-flood-scheme", ""),
+ ]),
+ ("Writing and exhibitions", [
+  ("Con Houlihan on the Camac and Kilmainham Lane (Three Castles Burning, Instagram)", "https://www.instagram.com/p/DP9ljedDOB9/", "Donal Fallon quotes Houlihan on his walks to Richmond Park, the Camac and the Old Royal Oak."),
+  ("The Dublin Pub by Donal Fallon (The Irish Times extract, October 2025)", "https://www.irishtimes.com/food/drink/2025/10/19/dublin-pubs-book-donal-fallon-con-houlihan-john-b-keane-palace-bar-grogans-flowing-tide/", ""),
+  ("River Camac exhibition, Small Changes, Inchicore (March 2026)", "https://www.instagram.com/p/DVPGhh4DN-e/", "Work by UCD landscape architecture students with Inchicore Environmental."),
+  ("School of Looking: Catchments, the River Camac", "https://www.schooloflooking.org/CATCHMENTS/Camac.html", "The artists’ project page: film, field trips with Clonburris NS and a writing walk with the poet Colm Keegan."),
  ]),
  ("Libraries and archives", [
   ("South Dublin Libraries local studies (Source)", "https://source.southdublinlibraries.ie/", "Photographs and documents on the Clondalkin and Saggart mills."),
@@ -929,16 +972,18 @@ _LOCALHIST = ["joyce20", "joyce21", "joyce22", "joyce33", "ball_drim", "jackson1
 _HERITAGE += ["niah_kilbr", "exc_kearns"]
 _NEWS += ["mcnally_well"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
+_FILMS = ["ripples_film", "sol_camac", "ccc_film", "cleancoasts", "anglers_event", "arcade_mill", "dfh_mill", "tcb_mill", "houlihan", "fallon_pub", "ucd_exhib"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
     return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
-assert set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC)
+assert set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC + _FILMS) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC + _FILMS)
 SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Sources · Draft</p><h1>Sources</h1>
 <p class="dek">Maps, reports and articles about the River Camac, and the books still to read.</p></header>
 <section><h2>Reference and encyclopedia</h2>{_ul(_ONLINE)}</section>
 <section><h2>Heritage records and local studies</h2>{_ul(_HERITAGE)}</section>
 <section><h2>Local history books, journals and groups</h2>{_ul(_LOCALHIST)}</section>
 <section><h2>Newspapers and news</h2>{_ul(_NEWS)}</section>
+<section><h2>Films, social media and exhibitions</h2>{_ul(_FILMS)}</section>
 <section><h2>Reports and surveys</h2>{_ul(_REPORTS)}</section>
 <section><h2>Plaques and signs on the river</h2>{_ul(_SIGNS)}</section>
 <section><h2>Maps</h2>{_ul(_MAPSRC)}<ul class="links plain"><li>River line: © OpenStreetMap contributors.</li>
