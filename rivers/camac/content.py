@@ -285,7 +285,7 @@ STOPS = [
     "In October 2011 the Camac burst its banks and flooded the streets between the river and Old Kilmainham, including Lady’s Lane, Kearn’s Place and Shannon Terrace. Some people nearly lost their lives. " + src("inq_fas"),
    ]),
   ],
-  flag="When Bow Bridge was first built is still not known. Exactly where the Hibernian Mills stood on the river, and whether any part survives, also needs a source, as does whether the 1852 Hibernia Mills were the same business. They were not Kilmainham Mill, which dates from about 1800 to 1820."),
+  flag="When Bow Bridge itself was built is still not known. Exactly where the Hibernian Mills stood on the river, and whether any part survives, also needs a source, as does whether the 1852 Hibernia Mills were the same business. They were not Kilmainham Mill, which dates from about 1800 to 1820."),
  dict(slug="heuston", name="Heuston and the Liffey", place="Heuston", lat=53.347, lon=-6.29261,
   teaser="The Camac’s last stretch runs in a culvert under Heuston Station into the Liffey.",
   brief="Under the station and into the Liffey.",
@@ -344,7 +344,7 @@ LOCAL_HISTORY = {
     "The same history gives the name Brittas as the Irish Briotás, borrowed from Old French: a timber palisade, the kind once built round a motte or castle. " + src("brittas_hist"),
     "It says John McDonnell bought 47 acres at Brittas from the Dowling family in 1847, during the Famine, lined the banks of his new ponds with granite from Ballyknockan and fitted sluice gates to send water to his mill. The old name of the ground was the Bog Larkin, and the small island in the pond is said, on the word of the archaeologist Geraldine Stout, to be the only crannog in County Dublin. " + src("brittas_hist"),
     "It also says the name Camac first turns up in the records in an 1836 lawsuit against a Mr Bennett of Aughfarrell, when the Slade Mór was dug, and tells a story that the diggers were paid in ‘Cammack halfpence’. Since Sweeney finds the Camoke as early as 1488, that can only be the first time the name appears in the local papers, not its first use. " + src("brittas_hist", "sweeney"),
-    "The Brittas history places Brian Boru’s victory over the Norse of Dublin and the men of Leinster in 999, at Glen Mama, in the Slade of Saggart, and says Fiach Mac Hugh O’Byrne raided down the Slade in the 1590s, burning outposts at Saggart, Tallaght and Crumlin. " + src("brittas_hist"),
+    "The Brittas history places Brian Boru’s victory over the Norse of Dublin and the men of Leinster in 999, at Glen Mama, in the Slade of Saggart (where Glen Mama was fought is argued over by historians), and says Fiach Mac Hugh O’Byrne raided down the Slade in the 1590s, burning outposts at Saggart, Tallaght and Crumlin. " + src("brittas_hist"),
    ])],
  "saggart": [("Saint Moshacra’s house", [
     "Joyce gives the story of the name. Saint Moshacra founded a monastery here about the end of the 7th century, called Teach Sacra, Moshacra’s house; over time that became Tassaggard and then Saggart. The Martyrology of Tallaght keeps his feast on 3 March. " + src("joyce22"),
@@ -355,13 +355,13 @@ LOCAL_HISTORY = {
     "Joyce also mentions a fight in January 1642, in the war of the 1640s, where the Naas road crossed ‘the Slade river’ half a mile north-east of Rathcoole. He uses the name Slade river for the Camac, but that crossing lies west of where the Camac meets today’s Naas Road, so he may mean a different stream. " + src("joyce22", "joyce21"),
    ])],
  "kilmateed": [("Huguenots, charcoal and rent in gunpowder", [
-    "A local blog on Corkagh tells how the powder mills began. Lewis Chaigneau, a merchant from a French Huguenot family, bought the land that became the Corkagh estate in 1703, and leased its south-western corner to the Gruebers, another Huguenot family who had powder mills in England. Building began in 1716. Part of the yearly rent, the blog says, was paid in gunpowder, and the hazel and alder on the wet ground gave the charcoal. " + src("corkagh_blog"),
+    "A local blog on Corkagh tells how the powder mills began. Lewis Chaigneau, a merchant from a French Huguenot family, bought the land that became the Corkagh estate in 1703, and leased its south-western corner to the Gruebers, another Huguenot family who had powder mills in England. Building began in 1716. Part of the yearly rent, the blog says, was paid in gunpowder, and the hazel and alder on the wet ground gave the charcoal. The blog gives no sources for these details. " + src("corkagh_blog"),
     "After the mills stopped in 1815 the land went back to the Finlays of Corkagh, and the family turned one mill to threshing and cleaning corn; one account has its wheel still turning in the 1940s. When the Colleys sold Corkagh in 1959 they kept the Kilmateed lands. " + src("corkagh_blog") + " The threshing mill fits what Samuel Lewis saw in 1837. " + src("lewis_clon"),
-    "In Joyce’s time the ruins covered 15 to 20 acres, and some of the old mill buildings were in use as hay sheds and cattle shelters. He dates a set of nine mills to 1783. " + src("joyce21"),
+    "In Joyce’s time the ruins covered 15 to 20 acres, and some of the old mill buildings were in use as hay sheds and cattle shelters. He dates a set of nine mills to 1783, perhaps a rebuilding, since the other sources have powder made here from 1716. " + src("joyce21"),
    ])],
  "clondalkin": [("The explosion of 1787", [
     "Joyce gives the fullest account of the explosion. In April 1787 at least 260 barrels of powder went up. The mill was torn from its foundations, blocks of masonry weighing tons were thrown five or six fields, one of them landing near the village, and the fish in the mill ponds were killed. " + src("joyce21"),
-    "Exshaw’s Magazine reported on 25 April 1787 that two men were killed and many houses damaged, and that the shock brought down a stack of chimneys on Usher’s Quay in the city. It named the owner as Councillor Caldbeck. " + src("joyce21"),
+    "Exshaw’s Magazine reported on 25 April 1787 that two men were killed and many houses damaged, and that the shock brought down a stack of chimneys on Usher’s Quay in the city. It named the owner as Councillor Caldbeck. Joyce places the explosion at the Corkagh mills, while Ball and South Dublin Libraries put Caldbeck’s mill near the village, where the Mill Shopping Centre is now. " + src("joyce21", "clonmills"),
     "An earlier explosion, in 1733, had hurt several people, and Joyce says a third set of mills was built around 1800. " + src("joyce21"),
    ])],
  "drimnagh": [("The castle, its moat and its mills", [
@@ -375,7 +375,7 @@ LOCAL_HISTORY = {
     "A test dig at Kearn’s Place on the north bank in 2003 found about 1.4 m of river silt holding 18th- or early 19th-century pottery, a sign of how often the Camac spread over this ground. A bridge at Kearn’s Place is shown on maps of 1655 to 1656, though the bridge there now is modern. Nothing medieval has yet been found in the old village. " + src("exc_kearns"),
    ]),
   ("Bow Bridge on the Down Survey", [
-    "A bridge labelled ‘Bowe bridge’ is on the Down Survey map of 1655 to 1656 and again on Taylor’s survey of Kilmainham of 1671, where the city boundary crossed the Camac, according to a site listing on IrishHistory.com. The bridge there now is modern. " + src("ih_bow"),
+    "A bridge labelled ‘Bowe bridge’ is on the Down Survey map of 1655 to 1656 and again on Taylor’s survey of Kilmainham of 1671, where the city boundary crossed the Camac, according to a site listing on IrishHistory.com; we have not yet checked this on the Down Survey map itself. The bridge there now is modern. " + src("ih_bow"),
    ]),
   ("St John’s Well and Bully’s Acre", [
     "On the ridge above the river, beside the Royal Hospital, lay Bully’s Acre, once Dublin’s main burial ground. It was closed after the cholera of 1832, when about 3,200 people were buried there in six months. " + src("joyce33"),
@@ -391,18 +391,6 @@ LOCAL_HISTORY = {
 }
 for _s in STOPS:
     _s["sections"] = list(_s["sections"]) + LOCAL_HISTORY.get(_s["slug"], [])
-_EXTRA_FLAGS = {
- "mount-seskin": " Much of the Brittas detail (the crannog, the 1836 lawsuit, the ‘Cammack halfpence’, Glen Mama in the Slade) is from the Brittas community history, which gives few sources; where Glen Mama was fought is argued over by historians.",
- "saggart": " Whether Joyce’s 1642 fight on ‘the Slade river’ was on the Camac is not clear. The Upper Mill wheel details are from the Brittas community history, not yet checked.",
- "kilmateed": " The Chaigneau lease, the rent paid in gunpowder and the 1940s wheel come from a local blog that cites no sources. Joyce’s 1783 for nine mills differs from the 1716 start in the other sources: he may mean a rebuilding.",
- "clondalkin": " Joyce puts the 1787 explosion at the Corkagh mills; Ball and South Dublin Libraries put Caldbeck’s mill near the village, where the Mill Shopping Centre is now.",
- "drimnagh": " That the Lansdowne name came through the Shelburne purchase is our reading of Ball and Lewis, not stated by either.",
- "kilmainham": " The Down Survey ‘Bowe bridge’ is from an IrishHistory.com listing and has not been checked on the Down Survey map itself.",
- "heuston": " Jackson’s Camac origin for Colman’s Brook is his argument, not proven.",
-}
-for _s in STOPS:
-    if _s["slug"] in _EXTRA_FLAGS:
-        _s["flag"] = ((_s.get("flag") or "").strip() + _EXTRA_FLAGS[_s["slug"]]).strip()
 
 PHOTO_CREDIT = "Photo: Mark Finegan, December 2026."
 PHOTOS = json.load(open(os.path.join(RIVER_DIR, "photos.json"), encoding="utf-8"))   # Mark's walk, 30 Dec 2026
