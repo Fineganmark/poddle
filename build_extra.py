@@ -219,10 +219,10 @@ OLDMAPS = [
                          ["img/oldmaps/1888-dolphins-barn.webp", [[53.331514, -6.300023], [53.337286, -6.285342]]]],
       short="c.1890 maps: Courtesy of Dublin City Library &amp; Archive; UCD Library, CC BY-NC-SA",
       credit="City sheets revised or reprinted c.1886–94, from Wellington Quay and Trinity south to the canal: " + _DCLA.format(ref="WW/12/17–18") + ". 1888 city sheet XVIII.75, 2nd edition (Dolphin’s Barn): " + _UCD),
- dict(name="1907–11", title="1907–11 OS city and county sheets", img=[["img/oldmaps/1907-11.webp", [[53.304246, -6.32], [53.345739, -6.255245]]],
+ dict(name="1907–11", title="1907–11 OS city and county sheets", img=[["img/oldmaps/1907-11.webp", [[53.304240, -6.320006], [53.349191, -6.255236]]],
                           ["img/oldmaps/1909-wellington-quay.webp", [[53.34419857312723, -6.267626353790614], [53.345787395957196, -6.264059115523466]]]],
       short="1907–11 maps: Courtesy of Dublin City Library &amp; Archive",
-      credit="City sheets revised 1907–09 and county sheets XVIII.15 and XXII.2, published 1911: " + _DCLA.format(ref="WW/12/17–19")),
+      credit="City sheets revised 1907–09 (Kingsbridge and Steevens’ Lane, sheet XVIII.55, added January 2027) and county sheets XVIII.15 and XXII.2, published 1911: " + _DCLA.format(ref="WW/12/17–19")),
 ]
 # More old maps as tile layers loaded from Dublin Historic Maps (dublinhistoricmaps.ie, compiled by Brian Hollinshead),
 # added 21 Dec 2026. The site states no licence; Mark chose to show them with full credit and a link back. Tiles come
