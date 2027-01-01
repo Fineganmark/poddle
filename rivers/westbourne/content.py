@@ -1,6 +1,6 @@
 # The River Westbourne, London: pages for build_rivers.py (29 Dec 2026). DRAFT, hidden (see config.py).
 # First draft, written from published sources only (SOURCES below, listed on sources.html). Anything thin or
-# unconfirmed carries a "To check" flag. Stop pins and the river line are approximate (drawn by hand from the
+# unconfirmed is hedged in the text (open questions: ACTION-LOG.md). Stop pins and the river line are approximate (drawn by hand from the
 # sources; most of the Westbourne is in sewers and not in OpenStreetMap). The page layout is in ../london_common.py.
 
 RIVER = "Westbourne"
@@ -38,8 +38,7 @@ STOPS = [
     "The Westbourne rises in Hampstead and Brondesbury Park, from streams west of Hampstead Heath, and flows south towards Kilburn. " + src("wiki", "talling"),
     "Until the 1800s the land it ran through was mostly rural, known for watercress fields, springs and reservoirs. " + src("lm"),
    ]),
-  ],
-  flag="The exact springs (Branch Hill, Frognal, West End) need checking against old maps. A second stream, the Kilbourne, comes down from Frognal."),
+  ]),
  dict(slug="kilburn-priory", name="Kilburn Priory and Kilburn Wells", place="Kilburn", lat=51.5395, lon=-0.1925,
   teaser="Two streams met at Kilburn, where a priory took fish and water from the river and a later spa sold its salty spring.",
   brief="A medieval priory, then a Georgian spa.",
@@ -51,8 +50,7 @@ STOPS = [
     "A spring with medicinal water was found near Kilburn in the late 1500s. In 1714 Kilburn Wells was enclosed and became a spa with music and entertainment, and in 1773 the Public Advertiser praised its rural setting and its waters. " + src("lm", "talling"),
     "Before the 1800s the upper river was itself called the Kilburn, after the places it passed. " + src("lm"),
    ]),
-  ],
-  flag="The priory site (around Belsize Road and Kilburn High Road) and the spa’s position should be pinned from an old map."),
+  ]),
  dict(slug="westbourne-green", name="Westbourne Green and Westbourne Park", place="Maida Vale and Westbourne Park", lat=51.5205, lon=-0.1900,
   teaser="The river gave its later name to Westbourne Green, Westbourne Park and Westbourne Grove.",
   brief="Where the river’s name lives on in street names.",
@@ -61,8 +59,7 @@ STOPS = [
     "The name Westbourne does not appear before the 19th century. A London map of 1824 calls the river Bayswater Brook. " + src("talling"),
     "From Kilburn the river runs south past Kilburn Park Road and Shirland Road to the west end of Paddington and the edge of Westbourne Grove. " + src("wiki"),
    ]),
-  ],
-  flag="What Westbourne Green looked like before the railway and the Grand Junction Canal’s Paddington arm needs a source; Survey of London (Paddington) is the next to read."),
+  ]),
  dict(slug="bayswater", name="Bayswater: Bayard’s Watering", place="Bayswater Road", lat=51.5115, lon=-0.1770,
   teaser="Bayswater may take its name from a watering place where the river crossed the road west out of London.",
   brief="A watering place for horses, and water piped to the City.",
@@ -72,11 +69,10 @@ STOPS = [
     "Passing under Bishops Bridge Road, Craven Terrace and Gloucester Terrace, the river reaches Bayswater Road and enters Hyde Park. " + src("wiki"),
    ]),
    ("Water for the City", [
-    "From the 1430s, conduits carried spring water from beside the Westbourne into the City of London through underground pipes. " + src("lm", "wiki"),
+    "Conduits carried spring water from beside the Westbourne into the City of London through underground pipes. The sources differ on when they began: the 1430s (London Museum), 1437 and 1439 (Wikipedia) or as early as the 13th century (Talling). " + src("lm", "wiki", "talling"),
     "Paul Sandby painted the fields at Bayswater about 1793, and the Bayswater turnpike, with the stream running under the road, about 1807. " + src("lm"),
    ]),
-  ],
-  flag="Sources differ on when the conduits began: Talling says the 13th century, the London Museum the 1430s, Wikipedia 1437 and 1439."),
+  ]),
  dict(slug="long-water", name="The Long Water and the Italian Gardens", place="Kensington Gardens", lat=51.5085, lon=-0.1750,
   teaser="In 1730 the Westbourne was dammed to make the Long Water and the Serpentine, the lake that still holds its valley.",
   brief="A royal lake made from the river.",
@@ -88,8 +84,7 @@ STOPS = [
    ("Cut off from its river", [
     "By 1834 the Westbourne was too polluted, and it stopped supplying the lake. Water was pumped from the Thames for some years. Today three boreholes feed it, the third drilled in 2012, and a borehole feeds the fountains of the Italian Gardens at the head of the Long Water. " + src("serp"),
    ]),
-  ],
-  flag="Pictures: Mark’s own photos of the Long Water and the Italian Gardens."),
+  ]),
  dict(slug="serpentine", name="The Serpentine", place="Hyde Park", lat=51.5050, lon=-0.1680,
   teaser="The Serpentine is the part of the Westbourne you can still see: swum in, rowed on and skated on for three centuries.",
   brief="The river’s valley, still full of water.",
@@ -102,8 +97,7 @@ STOPS = [
     "Thomas Rowlandson drew ‘Skating on the Serpentine’ in 1786. In December 1816 Harriet Westbrook, Percy Bysshe Shelley’s pregnant wife, was found drowned in the lake. The Serpentine Swimming Club’s Christmas morning race began in 1864. " + src("lm", "serp"),
     "The Diana, Princess of Wales Memorial Fountain opened on the southern shore in 2004. " + src("serp"),
    ]),
-  ],
-  flag="Where exactly the culvert leaves the lake’s east end (the Dell) should be checked."),
+  ]),
  dict(slug="knightsbridge", name="Knightsbridge", place="Knightsbridge", lat=51.5020, lon=-0.1590,
   teaser="Knightsbridge is named for the bridge that carried the road west over the Westbourne below Hyde Park.",
   brief="A bridge, an empress and highwaymen.",
@@ -115,8 +109,7 @@ STOPS = [
     "The river was put in a culvert between Hyde Park and Sloane Square in 1827, and parts north of Hyde Park stayed open until 1871. " + src("talling"),
     "As new housing went up in Belgravia and Bayswater, its sewage increasingly polluted the river. " + src("lm"),
    ]),
-  ],
-  flag="Where the bridge stood (near Albert Gate?) needs a source."),
+  ]),
  dict(slug="sloane-square", name="Sloane Square: the pipe over the platforms", place="Sloane Square", lat=51.4925, lon=-0.1565,
   teaser="At Sloane Square station the Westbourne crosses over the tracks in a great iron pipe.",
   brief="The river you can see from a Tube platform.",
@@ -128,8 +121,7 @@ STOPS = [
     "A 19th-century riveted iron pipe carries the river across the station, above the platforms of Sloane Square Tube station. It survived when the station was bombed in 1940. " + src("wiki", "talling"),
     "The noise of the river in its culvert has been blamed for hauntings in cellars near Sloane Square. " + src("talling"),
    ]),
-  ],
-  flag="A photo of the pipe from the platform would make this stop."),
+  ]),
  dict(slug="ranelagh", name="Ranelagh Gardens and the Royal Hospital", place="Chelsea", lat=51.4870, lon=-0.1535,
   teaser="Below Sloane Square the river ran through Ranelagh pleasure gardens, beside the Royal Hospital Chelsea.",
   brief="Pleasure gardens and a waterworks.",
@@ -140,8 +132,7 @@ STOPS = [
    ("Chelsea Waterworks", [
     "The Chelsea Waterworks Company was set up in 1723 to supply drinking water to the West End, partly from the Westbourne. " + src("lm"),
    ]),
-  ],
-  flag="The Chelsea Flower Show is held in the Royal Hospital grounds; whether the river’s line can be traced there needs a source."),
+  ]),
  dict(slug="chelsea-outfall", name="The Ranelagh outfall", place="Chelsea Embankment", lat=51.4852, lon=-0.1535,
   teaser="The Westbourne reaches the Thames just west of Chelsea Bridge, where its outfall shows at low tide.",
   brief="Where the river meets the Thames.",
@@ -153,8 +144,7 @@ STOPS = [
    ("The Tideway tunnel", [
     "The Thames Tideway Tunnel was built to catch overflows like this one, so that they no longer foul the Thames. " + src("wiki"),
    ]),
-  ],
-  flag="Check whether the Tideway tunnel now intercepts the Ranelagh overflow, and how often it still spills."),
+  ]),
 ]
 UNDER = {"hampstead-source", "kilburn-priory", "westbourne-green", "bayswater", "knightsbridge", "sloane-square", "ranelagh", "chelsea-outfall"}
 

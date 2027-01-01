@@ -4,7 +4,7 @@
 #
 # First full draft, 27-28 Dec 2026, written from published sources only (listed in SOURCES
 # below and on sources.html). No pictures yet: Mark's own photos to come. Anything thin or
-# unconfirmed carries a "To check" flag, as on the Poddle pages.
+# unconfirmed is hedged in the text; open questions live in ACTION-LOG.md (Mark, 1 Jan 2027).
 
 # ---- sources (key -> (title, url)); cited in the text with src(), shown as numbered footnotes
 # (see footnotes() at the end of this file), and listed on sources.html
@@ -110,8 +110,7 @@ STOPS = [
     "The Slade is a deep valley cut into the rock, far bigger than the small river in it now. It was probably carved at the end of the last Ice Age by meltwater pouring off a melting ice cap on Slievethoul, the hill above it (the geologist P. G. Hoare, 1976). The county’s landscape study calls it a glaciated valley, with steep sides now covered in planted trees, and proposes it for protection with nearby Crooksling. " + src("wiki", "lca"),
     "The hummocks and low hills around Brittas are sands and gravels dropped at the edge of the ice. Under them, the hills here are old Ordovician and Silurian rocks; the flat land the Camac runs out onto lower down is limestone. " + src("lca"),
    ]),
-  ],
-  flag="The meltwater explanation is the geologists’ best guess (‘possibly’ in the sources), not proven. Exact source point on Mount Seskin taken from OpenStreetMap."),
+  ]),
  dict(slug="saggart", name="Saggart and the Swift Brook mill", place="Saggart and Kingswood", lat=53.27851, lon=-6.45197,
   teaser="For two hundred years the Camac turned the wheels of the Swift Brook paper mill at Saggart, which made paper for banknotes and stamps.",
   brief="A paper mill that worked from the mid-1700s until 1971.",
@@ -119,14 +118,13 @@ STOPS = [
    ("Swift Brook paper mill", [
     "The Swift Brook mill at Saggart was set up in the middle of the 18th century and worked for more than two hundred years. It made high-quality paper, including paper for banknotes and stamps. It is shown on John Taylor’s map of 1816. " + src("swift"),
     "The Brittas ponds upstream were built to keep the mill supplied. The Saggart mills ran from about 1760 until they closed in 1971. " + src("brittas"),
-    "The Echo’s local history column says paper making began here around 1785, when John McDonnell bought an existing flour mill and turned it into a paper mill. The mill’s brands included Ancient Irish Vellum and Erin, and its paper went into stamps, envelopes, banknotes and government documents. " + src("echo_swift"),
+    "The Echo’s local history column says paper making began here around 1785, when John McDonnell bought an existing flour mill and turned it into a paper mill, and gives 1972 for the closing. The mill’s brands included Ancient Irish Vellum and Erin, and its paper went into stamps, envelopes, banknotes and government documents. " + src("echo_swift"),
     "Kit Brady, who started at the mill in 1947 and was a machine man there for eleven years, remembered its closing in 1971. " + src("swift"),
    ]),
    ("Down to Kingswood", [
     "From Saggart the river turns north-east, under the Naas Road (N7) near Kingswood, towards Kilmateed and Corkagh. The Camac flood scheme has looked at holding back flood water at the Saggart lakes. " + src("wiki", "inq_fas"),
    ]),
-  ],
-  flag="The sources disagree on the start: ‘mid-18th century’ (South Dublin Libraries), ‘about 1760’ (Brittas Pond article) and ‘around 1785’ under John McDonnell (The Echo). The John McDonnell who built the Brittas ponds in 1836 to 1847 may be a son of the same name. The Echo gives 1972 for the closing; Kit Brady remembered 1971. South Dublin Libraries’ Swiftbrook book should settle both."),
+  ]),
  dict(slug="kilmateed", name="Kilmateed", place="Kilmateed, near the Naas Road", lat=53.30527, lon=-6.42275,
   teaser="Below the Naas Road the Camac fed a string of gunpowder mills and mill ponds, whose remains still survive at Kilmateed.",
   brief="Gunpowder country: four mill remains and two mill ponds.",
@@ -136,8 +134,7 @@ STOPS = [
     "Nicholas Grueber ran mills here from 1716 to 1733, when an explosion stopped production for a while. The Arabin family were making powder in the 1790s. " + src("clonmills"),
     "Monica McGill writes that Clondalkin gunpowder was used by British forces in the American War of Independence (1775 to 1783). " + src("mcgill1"),
    ]),
-  ],
-  flag="The pin is approximate: the mill sites at Kilmateed are not marked on OpenStreetMap. A walk with photos would fix the place."),
+  ]),
  dict(slug="corkagh", name="Corkagh Park", place="Clondalkin", lat=53.3115, lon=-6.41955,
   teaser="Corkagh Park was once an estate with gunpowder, oil and corn mills on the Camac. Its ponds are now part of the plan to hold back flood water.",
   brief="An old estate with mills, now a public park and a place to store flood water.",
@@ -195,8 +192,7 @@ STOPS = [
    ("Flood walls", [
     "The second option in the Camac flood scheme adds flood walls at Labre Park and Bluebell Avenue to the storage areas upstream. " + src("inq_fas"),
    ]),
-  ],
-  flag="Sweeney names a mill at Bluebell Lane and one on the Nugget polish factory site, but no other source found so far gives dates or owners for either. Where the name Robinhood came from is not known. Local memories of the river here would help."),
+  ]),
  dict(slug="drimnagh", name="Lansdowne Valley, Drimnagh", place="Drimnagh", lat=53.33147, lon=-6.32879,
   teaser="In Drimnagh the Camac runs through Lansdowne Valley Park, where the flood scheme would build two low dams.",
   brief="A river valley park, chosen to hold back flood water.",
@@ -208,8 +204,7 @@ STOPS = [
     "From here the river runs north-east into Inchicore. " + src("wiki_inch"),
     "Under the flood scheme’s first option, two dams about 30 m wide and 4 m high would be built in the park to hold back flood water. " + src("inq_fas"),
    ]),
-  ],
-  flag="The year the park was laid out is still not known."),
+  ]),
  dict(slug="inchicore", name="Inchicore and Goldenbridge", place="Inchicore", lat=53.33657, lon=-6.32467,
   teaser="At Inchicore the Camac passes under the Grand Canal and the railway works, then under the old Golden Bridge on Emmet Road.",
   brief="A river tunnelled under a canal, and the bridge that named Goldenbridge.",
@@ -238,8 +233,7 @@ STOPS = [
    ("Grattan Crescent Park", [
     "Grattan Crescent Park, a small council park on the Camac, was once a mill pond. An early 20th-century Ordnance Survey map shows a mill race carrying its water down to Kilmainham Mill. It is named after Henry Grattan (1746 to 1820), and since 2013 it has had allotments. " + src("grattan"),
    ]),
-  ],
-  flag="A 1900s Ordnance Survey map of the mill pond and race would be a good picture here (Dublin City Library and Archive)."),
+  ]),
  dict(slug="kilmainham-mill", name="Kilmainham Mill", place="Kilmainham", lat=53.34136, lon=-6.30658,
   teaser="The last of the Camac’s working mills: a flour mill, then a textile mill, that stopped in 2000 and is now owned by Dublin City Council.",
   brief="A mill built around 1800 to 1820 that worked until 2000.",
@@ -257,8 +251,7 @@ STOPS = [
    ("Saving the mill", [
     "Plans to turn it into apartments in the 2000s were opposed and never started. After a long campaign by the Save Kilmainham Mill group, Dublin City Council bought the mill in 2018 to restore it for heritage use, and essential repairs were done by 2023. The mill race and surviving machinery are described as technically significant. " + src("wiki_mill", "niah_mill"),
    ]),
-  ],
-  flag="Dublin City Council (about 1800) and the National Inventory (about 1820) differ on the date of the building. The sources also differ on when work stopped: 1994 on the mill’s plaque, 2000 in the National Inventory and Wikipedia."),
+  ]),
  dict(slug="kilmainham", name="Kilmainham", place="Kilmainham", lat=53.34226, lon=-6.29676,
   teaser="Kilmainham grew where the Camac meets the Liffey: an early monastery, Viking graves, the Knights Hospitaller, the Royal Hospital and the Gaol.",
   brief="Fourteen hundred years of history on the ridge above the river.",
@@ -284,8 +277,7 @@ STOPS = [
    ("Floods in 2011", [
     "In October 2011 the Camac burst its banks and flooded the streets between the river and Old Kilmainham, including Lady’s Lane, Kearn’s Place and Shannon Terrace. Some people nearly lost their lives. " + src("inq_fas"),
    ]),
-  ],
-  flag="When Bow Bridge itself was built is still not known. Exactly where the Hibernian Mills stood on the river, and whether any part survives, also needs a source, as does whether the 1852 Hibernia Mills were the same business. They were not Kilmainham Mill, which dates from about 1800 to 1820."),
+  ]),
  dict(slug="heuston", name="Heuston and the Liffey", place="Heuston", lat=53.347, lon=-6.29261,
   teaser="The Camac’s last stretch runs in a culvert under Heuston Station into the Liffey.",
   brief="Under the station and into the Liffey.",
@@ -779,7 +771,6 @@ WILDLIFE_PAGE = (f'<article class="wrap page"><header class="page-head"><p class
   f'<aside class="brief"><strong>In brief</strong><p>For a river that worked so hard, the Camac is still full of life. Brown trout live along it, the councils are working to improve its water, and local people have formed a group to look after it.</p></aside>'
   f'<div class="page-grid solo"><div class="text">'
   + "".join(f'<section id="w-{i}"><h2>{esc(h)}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in ps) + _wild_fig(h) + '</section>' for i, (h, ps) in enumerate(WILDLIFE))
-  + '<aside class="flag"><strong>To check</strong> Birds, bats and plants along the Camac still need a source, for example the flood scheme’s ecology surveys when they are published.</aside>'
   + '</div></div></article>')
 
 # ---- media
@@ -913,7 +904,6 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 <p>The options shown then were: flood storage in Corkagh Park and Yellow Meadows and two dams in Lansdowne Valley Park; the same with flood walls at Labre Park, Bluebell Avenue, Turvey Park and Old Kilmainham; or storage at the Saggart lakes with walls at Ballymount, Gallanstown and Goldenbridge. The councils hoped to apply for planning in 2025. {src("inq_fas")}</p>
 <p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. {src("ardagh")}</p>
 <p><a href="https://camacfas.ie/">The scheme’s own website</a> has the latest news. Several planning applications by the river have been refused until the scheme is built: see <a href="planning.html">what the planning files say</a>.</p>
-<aside class="flag"><strong>To check</strong> The 2024 risk figures (841 homes) and the 2025 figure (413 properties) count different things; camacfas.ie may explain. How badly Hurricane Charley (25 August 1986) flooded homes along the Camac, beyond the bridge damaged in Corkagh Park, still needs a source.</aside>
 </div>'''
 
 # ---- sources
