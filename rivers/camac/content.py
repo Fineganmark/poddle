@@ -79,6 +79,7 @@ SOURCES = {
  "obrennan1940": ("Lily M. O’Brennan, ‘Little Rivers of Dublin’, Dublin Historical Record, vol. 3, no. 1 (1940), pp. 19 to 25 (Old Dublin Society)", "https://www.jstor.org/stable/30083879"),
  "ehd_thack": ("‘The Camac in Inchicore-Kilmainham: Small Stream, Mighty River’, walk listing for Heritage Week 2025, European Heritage Days", "https://www.europeanheritagedays.com/fr/node/432408"),
  "thack_talk": ("‘Kilmainham-Inchicore: the routes and networks of Dublin’s south-western suburb’, talk by Francis Thackaberry, Richmond Barracks (August 2024)", "https://www.richmondbarracks.ie/news/kilmainham-inchicore-heritage-group-present-a-talk-for-national-heritage-week/"),
+ "plan_4392": ("Planning file 4392/24, Goldenbridge Walk, Inchicore (Dublin City Council), and appeal ACP-323439-25 (An Coimisiún Pleanála, December 2026): Waterways Ireland letter of 9 May 2025, CS Consulting topographical survey and flood risk assessment (2024), Roger Goodwillie ecology screening (2024)", "https://www.pleanala.ie/en-ie/case/323439"),
  "map_os1937": ("Ordnance Survey six-inch map, 1937 edition, on Dublin Historic Maps (courtesy OpenStreetMap Ireland and Brian Hollinshead)", "https://www.dublinhistoricmaps.ie/"),
  "map_dcla1908": ("Ordnance Survey 1:1056 city sheets XVIII.55 (1909) and XVIII.65 (1908), surveyed 1837, revised 1907, annotated by the Dublin Corporation Waterworks Department. Dublin City Library and Archive, WW/12/18 (photographed December 2026)", ""),
  "map_os1912": ("Ordnance Survey six-inch map of the city, 1912, on Dublin Historic Maps (courtesy Morrough Lacey)", "https://www.dublinhistoricmaps.ie/"),
@@ -498,6 +499,12 @@ OLD_MAPS = {
  "inchicore": [("On the old maps", [
     _mapfig("inchicore-1937", "Inchicore and Goldenbridge on the 1937 Ordnance Survey map, with the saw mills, the Golden Bridge, and the aqueducts under the Grand Canal at Blackhorse Bridge"),
     "The 1937 map marks ‘Aqueducts’, in the plural, where the Camac goes under the Grand Canal by Blackhorse Bridge: one for the river and, it seems, one for its mill race. Further down it marks ‘Saw Mills’ by Goldenbridge House, probably the Brassington’s Saw Mills that Sweeney places opposite the Oblate church. " + src("map_os1937", "sweeney"),
+   ]),
+  ("The Cammoch Aqueduct", [
+    "The passage that carries the Camac under the Grand Canal had a name of its own. In February 1939 the Grand Canal Company gave the ESB a licence to lay electric cables ‘through the culvert or aqueduct known as Cammoch Aqueduct under the Grand Canal’, beside Blackhorse Bridge. Waterways Ireland, which now owns the canal, listed the licence in a 2025 letter on a planning application for the land next to it, and sent with it a hand-coloured plan drawn for the cables. The plan marks the ‘Cammock River’ and the ‘Aqueduct’, with two 40 kV cables, a 10 kV cable, a pilot cable and a telephone line running through it. " + src("plan_4392"),
+    "On the north side of the canal the river comes out into the open for a short stretch, along the west and north sides of the overgrown plot behind the Blackhorse Inn, and then goes back underground beneath Goldenbridge Industrial Estate. A survey of the plot made in 2024 puts the river bed at about 21 metres above sea level and the canal towpath at about 29 metres, so here the Camac runs in a cutting 7 to 8 metres below the canal. A retaining wall holds up its west bank. " + src("plan_4392"),
+    "The same application’s ecology report found fool’s watercress in the channel, with water figwort, marsh ragwort, sycamore and willow on the banks. It found no sign of otters on the plot, though they use the canal, and notes that pipistrelle bats have been recorded here. It also says, quoting an earlier council drainage report, that salmon and trout occur in the Camac. " + src("plan_4392"),
+    "In December 2026 An Coimisiún Pleanála granted permission for two open-air padel courts and a small café on the plot, keeping a 10-metre strip of trees and wild planting along the river. " + src("plan_4392"),
    ])],
  "richmond-park": [("On the old maps", [
     _mapfig("richmond-park-1912", "Grattan Crescent and Kilmainham on the 1912 Ordnance Survey map: the ‘Mill Pond’ on the left, with the ‘Mill Race’ running east above the ‘Cammock River’"),
@@ -844,6 +851,7 @@ FLOODS_LIST = [
  ("August 1986", "Hurricane Charley damaged the old stone bridge by the Oilmills in Corkagh Park.", "echo_oil"),
  ("October 2011", "The Camac burst its banks in Kilmainham, flooding Lady’s Lane, Kearn’s Place and Shannon Terrace.", "inq_fas"),
  ("2021", "Flooding in the Clondalkin area.", "mcgill1"),
+ ("Recurring", "The Office of Public Works’ flood records list recurring flooding from the Camac at Goldenbridge, in Inchicore (record 668, no date given).", "plan_4392"),
 ]
 # Killeen Road daily means, 1996 to 2026, saved by hand from EPA HydroNet (see scripts/camac_daymean.py).
 # Drawn here as a static SVG: the highest daily mean in each week, with a break wherever days are missing.
@@ -928,7 +936,7 @@ _NEWS = ["boards_lambs", "echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", 
 _LOCALHIST = ["joyce20", "joyce21", "joyce22", "joyce33", "ball_drim", "jackson1950", "obrennan1940", "brittas_hist", "corkagh_blog", "thack_talk", "ehd_thack", "ih_bow"]
 _HERITAGE += ["niah_kilbr", "exc_kearns"]
 _NEWS += ["mcnally_well"]
-_REPORTS = ["ifi2017", "camacfas", "lca"]
+_REPORTS = ["ifi2017", "camacfas", "lca", "plan_4392"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
     return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
