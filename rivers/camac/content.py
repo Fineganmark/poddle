@@ -104,10 +104,21 @@ SOURCES = {
  "obrennan1940": ("Lily M. O’Brennan, ‘Little Rivers of Dublin’, Dublin Historical Record, vol. 3, no. 1 (1940), pp. 19 to 25 (Old Dublin Society)", "https://www.jstor.org/stable/30083879"),
  "ehd_thack": ("‘The Camac in Inchicore-Kilmainham: Small Stream, Mighty River’, walk listing for Heritage Week 2025, European Heritage Days", "https://www.europeanheritagedays.com/fr/node/432408"),
  "thack_talk": ("‘Kilmainham-Inchicore: the routes and networks of Dublin’s south-western suburb’, talk by Francis Thackaberry, Richmond Barracks (August 2024)", "https://www.richmondbarracks.ie/news/kilmainham-inchicore-heritage-group-present-a-talk-for-national-heritage-week/"),
+ "plan_4392": ("Planning file 4392/24, Goldenbridge Walk, Inchicore (Dublin City Council), and appeal ACP-323439-25 (An Coimisiún Pleanála, December 2026): Waterways Ireland letter of 9 May 2025, CS Consulting topographical survey and flood risk assessment (2024), Roger Goodwillie ecology screening (2024)", "https://www.pleanala.ie/en-ie/case/323439"),
  "map_os1937": ("Ordnance Survey six-inch map, 1937 edition, on Dublin Historic Maps (courtesy OpenStreetMap Ireland and Brian Hollinshead)", "https://www.dublinhistoricmaps.ie/"),
  "map_dcla1908": ("Ordnance Survey 1:1056 city sheets XVIII.55 (1909) and XVIII.65 (1908), surveyed 1837, revised 1907, annotated by the Dublin Corporation Waterworks Department. Dublin City Library and Archive, WW/12/18 (photographed December 2026)", ""),
  "map_os1912": ("Ordnance Survey six-inch map of the city, 1912, on Dublin Historic Maps (courtesy Morrough Lacey)", "https://www.dublinhistoricmaps.ie/"),
  "map_rocque": ("John Rocque, An Actual Survey of the County of Dublin, 1760, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
+ "map_rocque1756": ("John Rocque, An Exact Survey of the City and Suburbs of Dublin, 1756, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
+ # added 1 Jan 2027: building Kingsbridge (Heuston) station
+ "wiki_heuston": ("Heuston station, Wikipedia (dates from W. J. Jacob, ‘Kingsbridge Terminus’, Dublin Historical Record, vol. 6 no. 3, 1944, and the Registry of Deeds)", "https://en.wikipedia.org/wiki/Heuston_station"),
+ "jacob1944": ("W. J. Jacob, ‘Kingsbridge Terminus’, Dublin Historical Record, vol. 6, no. 3 (1944), pp. 107 to 120 (Old Dublin Society)", "https://www.jstor.org/stable/30105471"),
+ "dia_wood": ("Sancton Wood, Dictionary of Irish Architects 1720 to 1940 (Irish Architectural Archive)", "https://www.dia.ie/architects/view/5712/wood,+sancton+"),
+ "ballyknockan": ("‘Ballyknockan granite and Dublin’s mid-nineteenth century railway stations’, Blessington heritage pages, Wicklow Heritage", "https://blessington.wicklowheritage.org/places/ballyknockan-granite-and-dublins-mid-nineteenth-century-railway-stations-draft"),
+ "niah_heuston": ("Heuston Station train shed, St John’s Road West, National Inventory of Architectural Heritage, reg. 50080031", "https://www.buildingsofireland.ie/buildings-search/building/50080031/heuston-station-saint-johns-road-west-dublin-8-dublin"),
+ "niah_quay": ("Quay wall at Heuston Station, National Inventory of Architectural Heritage, reg. 50080032, as quoted in ‘Architectural Heritage Designations within the Rail Corridor’, DART+ Programme heritage memo (January 2021)", "https://www.dartplus.ie/getattachment/e26f32cf-7def-4212-96e1-a41db6605ac5/Appendix-B-Heritage-Memo.pdf"),
+ "courtney_parkgate": ("Lisa Courtney and Edmond O’Donovan, Archaeological Assessment Report: No. 42A Parkgate Street (former Hickey’s Fabric Factory), licence 19E0781 (March 2020), An Bord Pleanála case 310567", "https://www.pleanala.ie/publicaccess/EIAR-NIS/310567/EIAR/Volume%203/Appendix%2011.4-%20Archaeological%20Assessment%20Report.pdf"),
+ "dart_fra": ("DART+ South West, Site Specific Flood Risk Assessment (Iarnród Éireann, An Bord Pleanála case 316119, 2023), section 5 (Heuston)", "https://www.pleanala.ie/publicaccess/EIAR-NIS/316119/7%20Flood%20Risk%20Assessment%20Report/Site%20Specific%20Flood%20Risk%20Assessment.pdf"),
  "map_taylor": ("John Taylor, Map of the Environs of Dublin, 1816, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
 }
 def src(*keys):
@@ -312,6 +323,17 @@ STOPS = [
     "When the railway terminus at Kingsbridge, now Heuston, was built in 1846, the Camac was put in a culvert under it. It joins the Liffey just beside the station. " + src("wiki", "mcgill2"),
     "The river is about 55 km long if its tributaries are counted. Two thirds of it is in South Dublin and the rest in the city. " + src("inq_fas"),
    ]),
+   ("Building the station", [
+    "The Great Southern and Western Railway was set up by Act of Parliament in 1844, the year carved on the front of the station. The Act let the line begin in a field near King’s Bridge, between the Military Road and the Liffey, a site picked by the company’s engineer, Sir John MacNeill. The company bought the ground in October 1845, asked for tenders for the terminus that December, and ran its first trains from Kingsbridge to Carlow on 4 August 1846. " + src("jacob1944", "wiki_heuston"),
+    "The London architect Sancton Wood designed the station building, and MacNeill designed the train shed behind it, an early use of cast iron. The line itself was built by the contractors McCormack and Dargan; the terminus, according to W. J. Jacob’s 1944 history, was built by two Dublin firms, Gilbert Cockburn and Arthur Williams and Sons. " + src("jacob1944", "dia_wood", "niah_heuston", "ballyknockan"),
+    "The Royal Hospital did not welcome its new neighbour. In July 1846 the Irish Railway Gazette blamed the hospital’s ‘hostile spirit’ for holding up the last stretch of line into Kingsbridge, because the railway was taking some of its ground. The list of lands taken under the 1844 Act includes two entries described simply as a ‘stream’, one of them on Royal Hospital land; these are probably the Camac or its millrace, though the list does not name them. " + src("jacob1944"),
+    "Jacob writes that the Camac flows immediately beneath the station and reaches the Liffey at the very spot where the terminus was built, and that by 1944 most of its course below Bow Bridge had been arched over. He describes the Riding of the Franchises of 1488, when the Lord Mayor’s party rode through an arch of Bow Bridge and along the water of the Camac, and then crossed it westward, because the Liffey had once come up that far. " + src("jacob1944"),
+    "Before the railway the Camac ran in the open here. Rocque’s map of 1756 shows it coming down from Bow Bridge along the foot of the Royal Hospital’s gardens and past the west side of Steevens’ Hospital to the Liffey. At high tide, an archaeological report for the old Hickey’s factory across the river says, the meeting of the two rivers was a broad sheet of water, as seen in eighteenth-century views from the Phoenix Park. The station was built over the Camac’s channel, burying it in the culvert it still runs through. " + src("map_rocque1756", "courtney_parkgate"),
+    "The company built on land that had belonged to the Royal Hospital, between the Master’s Garden and the Liffey. Within a month of the first trains the extra traffic was jamming the hospital’s gateway on Watling Street, so Francis Johnston’s Richmond Tower was taken down there and rebuilt at the end of the hospital’s west avenue, where it still stands. The hospital’s governors agreed in September 1846, the railway company accepted a tender of £540 for the work in January 1847, and the tower was going up at its new site that summer. " + src("sweeney", "jacob1944"),
+    "The station changed the roads around it too. An Act of 1874 moved Long Lane, which had run north-west across the railway towards Island Bridge, onto a new line beside the railway; that new road is today’s St John’s Road, under which the Camac now runs. " + src("jacob1944"),
+    "The river comes out under a round granite arch in the quay wall beside the station. The wall is not on the first Ordnance Survey map and was probably built with the station, around 1850; the National Inventory puts the culverting of the Camac at the same time. " + src("niah_quay"),
+    "The culvert is still the main flood risk here. Flood studies for the DART+ South West rail project in 2023 modelled the Camac and the Liffey together at Heuston, and in their most extreme case, a 1-in-1,000-year flood with climate change, water from the Camac reached the station’s terminal building. " + src("dart_fra"),
+   ]),
   ],
   ),
 ]
@@ -474,6 +496,7 @@ _MAPCREDIT = {
  "1912": "Ordnance Survey six-inch map of the city, 1912. From Dublin Historic Maps, courtesy Morrough Lacey",
  "1760": "John Rocque, An Actual Survey of the County of Dublin, 1760. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
  "1816": "John Taylor, Map of the Environs of Dublin, 1816. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
+ "1756": "John Rocque, An Exact Survey of the City and Suburbs of Dublin, 1756. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
 }
 def _jpeg_size(path):
     """Width and height of a JPEG, read from its header (the build runs before Pillow is installed)."""
@@ -490,7 +513,7 @@ def _mapfig(f, cap):
     year = f.rsplit("-", 1)[1]
     w, h = _jpeg_size(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg"))
     return (f'<figure class="fig diagram oldmap"><a href="img/camac/maps/{f}.jpg"><img src="img/camac/maps/{f}.jpg" alt="{esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
-            f'<figcaption>{esc(cap)}. North is at the top. The river’s line today is drawn in light blue{", which can sit off the river on this older, less accurate map" if year in ("1760", "1816") else ""}. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
+            f'<figcaption>{esc(cap)}. North is at the top. The river’s line today is drawn in light blue{", which can sit off the river on this older, less accurate map" if year in ("1756", "1760", "1816") else ""}. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
 _DCLA_CREDIT = "Ordnance Survey 1:1056 city sheet {sheet}, annotated by the Dublin Corporation Waterworks Department. WW/12/18. Courtesy of Dublin City Library &amp; Archive"
 def _archfig(f, cap, sheet):
     w, h = _jpeg_size(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg"))
@@ -553,6 +576,12 @@ OLD_MAPS = {
  "inchicore": [("On the old maps", [
     _mapfig("inchicore-1937", "Inchicore and Goldenbridge on the 1937 Ordnance Survey map, with the saw mills, the Golden Bridge, and the aqueducts under the Grand Canal at Blackhorse Bridge"),
     "The 1937 map marks ‘Aqueducts’, in the plural, where the Camac goes under the Grand Canal by Blackhorse Bridge: one for the river and, it seems, one for its mill race. Further down it marks ‘Saw Mills’ by Goldenbridge House, probably the Brassington’s Saw Mills that Sweeney places opposite the Oblate church. " + src("map_os1937", "sweeney"),
+   ]),
+  ("The Cammoch Aqueduct", [
+    "The passage that carries the Camac under the Grand Canal had a name of its own. In February 1939 the Grand Canal Company gave the ESB a licence to lay electric cables ‘through the culvert or aqueduct known as Cammoch Aqueduct under the Grand Canal’, beside Blackhorse Bridge. Waterways Ireland, which now owns the canal, listed the licence in a 2025 letter on a planning application for the land next to it, and sent with it a hand-coloured plan drawn for the cables. The plan marks the ‘Cammock River’ and the ‘Aqueduct’, with two 40 kV cables, a 10 kV cable, a pilot cable and a telephone line running through it. " + src("plan_4392"),
+    "On the north side of the canal the river comes out into the open for a short stretch, along the west and north sides of the overgrown plot behind the Blackhorse Inn, and then goes back underground beneath Goldenbridge Industrial Estate. A survey of the plot made in 2024 puts the river bed at about 21 metres above sea level and the canal towpath at about 29 metres, so here the Camac runs in a cutting 7 to 8 metres below the canal. A retaining wall holds up its west bank. " + src("plan_4392"),
+    "The same application’s ecology report found fool’s watercress in the channel, with water figwort, marsh ragwort, sycamore and willow on the banks. It found no sign of otters on the plot, though they use the canal, and notes that pipistrelle bats have been recorded here. It also says, quoting an earlier council drainage report, that salmon and trout occur in the Camac. " + src("plan_4392"),
+    "In December 2026 An Coimisiún Pleanála granted permission for two open-air padel courts and a small café on the plot, keeping a 10-metre strip of trees and wild planting along the river. " + src("plan_4392"),
    ])],
  "richmond-park": [("On the old maps", [
     _mapfig("richmond-park-1912", "Grattan Crescent and Kilmainham on the 1912 Ordnance Survey map: the ‘Mill Pond’ on the left, with the ‘Mill Race’ running east above the ‘Cammock River’"),
@@ -570,6 +599,8 @@ OLD_MAPS = {
     "Samuel Lewis, writing in 1837, gives a different story. He says the Hibernian mills were set up in 1812 by Messrs. Willans to make the finest woollen cloth, gave work to nearly 500 people, and that the owners built houses for their workers and a chapel for the Independent church. That fits the woollen ‘Hibernia Mills’ sold in 1852, but not the 1782 flour mills of Arthur Guinness. " + src("lewis_kil", "hibernia", "guinness2"),
    ])],
  "heuston": [("On the old maps", [
+    _mapfig("heuston-1756", "The Camac in the open before the railway, on John Rocque’s map of the city, 1756: it runs from Bow Bridge (bottom left) along the foot of the Royal Hospital’s gardens and past Steevens’ Hospital (top centre) towards the Liffey, beyond the top edge of the sheet"),
+    "Rocque’s map of 1756 shows the ground before the station: the river open in a small valley between the Royal Hospital’s sloping gardens and Steevens’ Hospital, close to the line it follows in its culvert today. " + src("map_rocque1756"),
     _mapfig("heuston-1912", "Kingsbridge (now Heuston) Station on the 1912 Ordnance Survey map, with Steevens’ Hospital and the Royal Hospital"),
     "By 1912 this was all railway and hospital ground: the map shows the station, its goods sheds and Steevens’ Hospital, with the river already hidden in its culvert beneath. " + src("map_os1912"),
     _archfig("heuston-1909", "The 1909 Ordnance Survey city sheet from Bow Lane (bottom) up to Military Road and St John’s Road: Kennedy’s Villas, St Patrick’s and Steevens’ Hospitals, and the steep-sided valley of the Camac running north beside the book’s spine", "XVIII.55, 1909 edition"),
@@ -952,6 +983,7 @@ FLOODS_LIST = [
  ("August 1986", "Hurricane Charley damaged the old stone bridge by the Oilmills in Corkagh Park.", "echo_oil"),
  ("October 2011", "The Camac burst its banks in Kilmainham, flooding Lady’s Lane, Kearn’s Place and Shannon Terrace.", "inq_fas"),
  ("2021", "Flooding in the Clondalkin area.", "mcgill1"),
+ ("Recurring", "The Office of Public Works’ flood records list recurring flooding from the Camac at Goldenbridge, in Inchicore (record 668, no date given).", "plan_4392"),
 ]
 # Killeen Road daily means, 1996 to 2026, saved by hand from EPA HydroNet (see scripts/camac_daymean.py).
 # Drawn here as a static SVG: the highest daily mean in each week, with a break wherever days are missing.
@@ -1036,7 +1068,11 @@ _NEWS = ["boards_lambs", "echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", 
 _LOCALHIST = ["joyce20", "joyce21", "joyce22", "joyce33", "ball_drim", "jackson1950", "obrennan1940", "brittas_hist", "corkagh_blog", "thack_talk", "ehd_thack", "ih_bow"]
 _HERITAGE += ["niah_kilbr", "exc_kearns"]
 _NEWS += ["mcnally_well"]
-_REPORTS = ["ifi2017", "camacfas", "lca"]
+_ONLINE += ["wiki_heuston"]
+_HERITAGE += ["dia_wood", "niah_heuston", "niah_quay", "ballyknockan"]
+_MAPSRC += ["map_rocque1756"]
+_LOCALHIST += ["jacob1944"]
+_REPORTS = ["ifi2017", "camacfas", "lca", "plan_4392", "courtney_parkgate", "dart_fra"]
 _HERITAGE += ["aai_corkagh_house", "aai_corkagh_people", "archiseek_corkagh", "wiki_corkagh"]
 _NEWS += ["echo_corkagh", "newsgroup_downshire"]
 _LOCALHIST += ["porter1912"]
