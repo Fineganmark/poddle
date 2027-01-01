@@ -1,6 +1,6 @@
 # The River Fleet, London: pages for build_rivers.py (29 Dec 2026). DRAFT, hidden (see config.py).
 # First draft, written from published sources only (SOURCES below, listed on sources.html). Anything thin or
-# unconfirmed carries a "To check" flag. Stop pins and the river line are approximate (drawn by hand from the
+# unconfirmed is hedged in the text (open questions: ACTION-LOG.md). Stop pins and the river line are approximate (drawn by hand from the
 # sources; the Fleet below the Heath ponds is in sewers). The page layout is in ../london_common.py.
 
 RIVER = "Fleet"
@@ -43,8 +43,7 @@ STOPS = [
    ("Looking after it", [
     "The Heath Hands charity runs a River Fleet project, funded by Thames Water, with research, public walks, school visits and work on habitats along the watercourse. " + src("hh"),
    ]),
-  ],
-  flag="Pictures: Mark’s photos of the ponds. Heath Hands would be a natural partner to contact."),
+  ]),
  dict(slug="kentish-town", name="Kentish Town and Camden", place="Kentish Town and Camden Town", lat=51.5420, lon=-0.1430,
   teaser="Below the Heath the two streams go underground and meet at Kentish Town, then run on under Camden.",
   brief="Where the two headwaters join.",
@@ -56,8 +55,7 @@ STOPS = [
    ("Covered over", [
     "From 1812 the building of the Regent’s Canal covered the river at Camden and King’s Cross, and the last open stretch upstream was covered in the 1870s as Hampstead grew. " + src("wiki", "lm"),
    ]),
-  ],
-  flag="Where the Fleet crosses the Regent’s Canal (in a pipe under or over it?) needs a source."),
+  ]),
  dict(slug="st-pancras", name="St Pancras Old Church", place="St Pancras", lat=51.5345, lon=-0.1295,
   teaser="St Pancras Old Church stood on the bank of the Fleet, where people bathed in the river as late as 1827.",
   brief="An old church on the river bank, and Thomas Hardy’s tree.",
@@ -68,8 +66,7 @@ STOPS = [
    ("The Hardy Tree", [
     "In 1865 the young Thomas Hardy oversaw the removal of bodies and tombs from the churchyard for the Midland Railway. The headstones were set round an ash tree, the Hardy Tree, which fell in December 2022. " + src("talling"),
    ]),
-  ],
-  flag="Check whether the Hardy Tree story says Hardy placed the headstones himself."),
+  ]),
  dict(slug="kings-cross", name="King’s Cross: Battle Bridge", place="King’s Cross", lat=51.5310, lon=-0.1225,
   teaser="King’s Cross was once called Battle Bridge, after an old crossing of the Fleet.",
   brief="A ford, a bridge and a short-lived statue.",
@@ -78,8 +75,7 @@ STOPS = [
     "King’s Cross was first called Battle Bridge, probably a corruption of ‘Broad Ford Bridge’, an old crossing of the Fleet. The name changed in the 19th century after a statue of George IV put up in 1830; the statue went after fifteen years but the name stayed. " + src("wiki"),
     "Stories that Boudica fought her last battle here, or lies under a station platform, rest on weak evidence. " + src("wiki", "talling"),
    ]),
-  ],
-  flag="A reader’s letter on Talling’s site says the Fleet flooded the St Pancras hotel basement in the 1980s; it needs a second source."),
+  ]),
  dict(slug="bagnigge-wells", name="Bagnigge Wells and St Chad’s Well", place="King’s Cross Road", lat=51.5262, lon=-0.1150,
   teaser="Along King’s Cross Road, wells on the Fleet’s banks became fashionable spas in the 1700s.",
   brief="The ‘River of Wells’ and its spas.",
@@ -90,8 +86,7 @@ STOPS = [
    ("Spas", [
     "In the 1700s St Chad’s Well and Bagnigge Wells became spas. Both had closed by the mid-1800s. " + src("lm", "talling"),
    ]),
-  ],
-  flag="Positions of the two wells are approximate."),
+  ]),
  dict(slug="clerkenwell", name="Clerkenwell and the Ray Street grating", place="Clerkenwell", lat=51.5225, lon=-0.1095,
   teaser="In Ray Street, outside The Coach pub, a grating lets you see and hear the Fleet running below.",
   brief="The place to hear the river.",
@@ -104,8 +99,7 @@ STOPS = [
     "Dickens set Fagin’s den on Saffron Hill in Oliver Twist. From the late 1400s to the 1600s the Fleet valley from Clerkenwell to the Thames was a centre of metalworking. " + src("lm"),
     "A tributary from Mount Pleasant fed Lamb’s Conduit, and the Fagswell Brook joined from the east near Charterhouse Street. " + src("wiki"),
    ]),
-  ],
-  flag="Cholera reached Clerkenwell prison in 1832, blamed at the time on the Fleet (Talling); a second source would help."),
+  ]),
  dict(slug="farringdon", name="Farringdon and Holborn Viaduct", place="Farringdon", lat=51.5185, lon=-0.1055,
   teaser="At Farringdon the valley widens, crossed high above by Holborn Viaduct, and the first Underground line runs beside the buried river.",
   brief="Smithfield, the railway and a burst sewer.",
@@ -117,8 +111,7 @@ STOPS = [
     "The Metropolitan Railway, the first Underground line, was built beside the river along Farringdon Road in 1862. That year the sewer burst and part of the tunnel works collapsed. " + src("talling", "lm"),
     "Holborn Viaduct, opened by Queen Victoria in 1869, carries the road across the Fleet valley. " + src("talling"),
    ]),
-  ],
-  flag="A picture of the 1862 burst (Illustrated London News?) would help; check licence."),
+  ]),
  dict(slug="fleet-prison", name="Fleet Prison and Fleet Market", place="Farringdon Street", lat=51.5152, lon=-0.1048,
   teaser="A prison on an island in the river, Wren’s canal, and a market built over it.",
   brief="Prison, canal and market.",
@@ -195,7 +188,6 @@ FLOODS_LIST = [
  ("1862", "The Fleet sewer burst into the Metropolitan Railway works along Farringdon Road, and part of the tunnel collapsed.", "talling"),
  ("14 August 1975", "The Hampstead storm: almost 180 mm of rain in about two hours, the largest daily total recorded in London. The Heath ponds overflowed towards Gospel Oak, water stood nearly 7 feet deep near South End Green, and one person died in a flooded basement.", "storm"),
 ]
-FLOODS_FLAG = "Camden’s own flood pages and the 2021 London floods (12 and 25 July 2021) should be checked for Fleet streets."
 
 HERO_H1 = "The river that gave Fleet Street its name"
 HERO_LEDE = [
