@@ -53,6 +53,7 @@ SOURCES = {
  "nli_morgan_clond": ("Alexander Campbell Morgan, aerial photographs of Clondalkin Paper Mills (April and June 1956), National Library of Ireland", "https://catalogue.nli.ie/Record/vtls000737238"),
  "bfa_clond": ("Aerofilms, Clondalkin Paper Mills, 1933 (ten oblique aerial photographs), Britain from Above", "https://www.britainfromabove.org.uk/image/XPW042272"),
  "newsgroup_downshire": ("Downshire Bridge in the Slade of Saggart, Newsgroup (South Dublin local news)", "https://www.newsgroup.ie/?p=5450"),
+ "wiki_arabin": ("Arabin (family), Wikipedia", "https://en.wikipedia.org/wiki/Arabin"),
  "fallon_pub": ("Donal Fallon, The Dublin Pub (New Island Books, 2025); extract in The Irish Times, 19 October 2025", "https://www.irishtimes.com/food/drink/2025/10/19/dublin-pubs-book-donal-fallon-con-houlihan-john-b-keane-palace-bar-grogans-flowing-tide/"),
  "ucd_exhib": ("Sophie von Maltzan, River Camac exhibition by UCD landscape architecture students, Small Changes, Inchicore (5 March to 5 April 2026), Instagram", "https://www.instagram.com/p/DVPGhh4DN-e/"),
  "ripples": ("Screening of the documentary film ‘Ripples on the Camac’, South Dublin County Council (November 2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html"),
@@ -174,7 +175,7 @@ STOPS = [
   sections=[
    ("The powder mills", [
     "Gunpowder was made along the Camac near Clondalkin from 1716 until the end of the Napoleonic Wars in 1815. The remains of four gunpowder mills and two mill ponds survive at Kilmateed, and there may have been about nine powder mills in the area in all. " + src("clonmills"),
-    "Nicholas Grueber ran mills here from 1716 to 1733, when an explosion stopped production for a while. The Arabin family were making powder in the 1790s. " + src("clonmills"),
+    "Nicholas Grueber ran mills here from 1716 to 1733, when an explosion stopped production for a while. The Arabin family were making powder in the 1790s. " + src("clonmills") + " The Arabins were Huguenots, French Protestants: Bartholomew d’Arabin left France after 1685, fought for William III at the Boyne and settled in Ireland, and his descendants became Dublin lawyers, soldiers and landowners. Henry Arabin (about 1751 to 1841), a Dublin lawyer and a friend of Daniel O’Connell, ran the powder mills here, and John Ladeveze Arabin was Lord Mayor of Dublin in 1845. " + src("wiki_arabin"),
     "Monica McGill writes that Clondalkin gunpowder was used by British forces in the American War of Independence (1775 to 1783). " + src("mcgill1"),
    ]),
   ]),
@@ -661,7 +662,7 @@ MORE_HISTORY = {
     "The house was built into the river’s water. Channels taken off the Camac run round the back and the front of the farm buildings, the site of the house and the lawn, almost like a moat, with several stone bridges over the rear channel. " + src("aai_corkagh_house") + " Clondalkin Camera Club’s film says simply that Corkagh House was built on the Camac, and that its trees, lakes and ponds are its legacy to the park. " + src("ccc_film"),
     "William Trundell lived at Corkagh after 1660. In 1703 Lewis Chaigneau, a Huguenot merchant in Dublin, acquired forfeited land here. Thomas Finlay rented the house in 1716 and bought it at auction in Dick’s Coffee House in Skinner’s Row in 1750, and his descendants were linked to it for over two hundred years. " + src("ball", "aai_corkagh_people", "echo_corkagh"),
     "His son, Colonel John Finlay, was MP for the county from 1776 to 1797 and commanded local militia. In 1803, during Emmet’s rising, he asked the Government to protect the powder mills near Clondalkin. " + src("ball", "echo_corkagh"),
-    "One of the gunpowder makers, Arabin, lived in Corkagh House, and Joyce says that for some years it was the scene of a lot of gaiety. " + src("joyce21") + " South Dublin Libraries’ history of the owners records a sale by John Ladaveze Arabin to Philip Grierson in 1853, through the Incumbered Estates Court, which sits awkwardly with the family story that the house was never sold between 1750 and 1959. " + src("aai_corkagh_people"),
+    "One of the gunpowder makers, Arabin, lived in Corkagh House. The Arabins were a Huguenot family, French Protestants who settled in Dublin after 1685, and Henry Arabin, a Dublin lawyer, ran the powder mills, so he is the likeliest. " + src("wiki_arabin") + " Joyce says that for some years the house was the scene of a lot of gaiety. " + src("joyce21") + " South Dublin Libraries’ history of the owners records a sale by John Ladaveze Arabin to Philip Grierson in 1853, through the Incumbered Estates Court, which sits awkwardly with the family story that the house was never sold between 1750 and 1959. " + src("aai_corkagh_people"),
     "In the 20th century the house passed through the Finlays to the Colleys: Edith Colley had it from 1936 or 1939, and Dudley Colley lived there in the 1950s. It was sold in 1959 or 1960, passed to Captain Cyril Harty and then in 1961 to a stud company, and was pulled down in the 1960s. " + src("aai_corkagh_people", "echo_corkagh", "archiseek_corkagh"),
     "Dublin County Council bought the demesne in the 1980s (1983, by one account) and opened Corkagh Park in 1986; South Dublin County Council has run it since 1994. " + src("wiki_corkagh", "echo_corkagh"),
     "Photographs of the house are held by South Dublin Libraries; they are not free to reuse, so none is shown here. " + src("echo_corkagh"),
@@ -753,7 +754,7 @@ HISTORY = [
  _h("h-gunpowder", "Gunpowder", "1716 to 1815",
    "For a hundred years the Camac powered gunpowder mills around Clondalkin.",
    [("Powder mills", [
-     "Gunpowder was made along the Camac near Clondalkin from 1716 until the end of the Napoleonic Wars in 1815, in perhaps nine mills. Nicholas Grueber ran mills from 1716 until an explosion in 1733 stopped work for a while; the Arabin family were making powder in the 1790s, and William Caldbeck had a powder mill near today’s Mill Shopping Centre. " + src("clonmills"),
+     "Gunpowder was made along the Camac near Clondalkin from 1716 until the end of the Napoleonic Wars in 1815, in perhaps nine mills. Nicholas Grueber ran mills from 1716 until an explosion in 1733 stopped work for a while; the Arabin family, Dublin Huguenots, were making powder in the 1790s, and William Caldbeck had a powder mill near today’s Mill Shopping Centre. " + src("clonmills"),
      "Caldbeck’s mills were begun in 1782, when the Earl of Charlemont laid the foundation stone, and blew up in 1787, killing two people. By 1803 new powder mills had gone up near Clondalkin. " + src("ball"),
      "Remains of four powder mills and two mill ponds survive at Kilmateed. Monica McGill writes that Clondalkin powder was used by British forces in the American War of Independence. " + src("clonmills", "mcgill1"),
     ])]),
@@ -1101,7 +1102,7 @@ _NEWS = ["boards_lambs", "echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", 
 _LOCALHIST = ["joyce20", "joyce21", "joyce22", "joyce33", "ball_drim", "jackson1950", "obrennan1940", "brittas_hist", "corkagh_blog", "thack_talk", "ehd_thack", "ih_bow"]
 _HERITAGE += ["niah_kilbr", "exc_kearns"]
 _NEWS += ["mcnally_well"]
-_ONLINE += ["wiki_heuston"]
+_ONLINE += ["wiki_heuston", "wiki_arabin"]
 _HERITAGE += ["dia_wood", "niah_heuston", "niah_quay", "ballyknockan"]
 _MAPSRC += ["map_rocque1756"]
 _LOCALHIST += ["jacob1944"]
