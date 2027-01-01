@@ -19,21 +19,31 @@
       "<div class=\"range\"><span>Low " + min.toFixed(2) + " m</span><span>High " + max.toFixed(2) + " m</span></div>";
   }
 
-  fetch("data/levels.json", { cache: "no-store" })
+  var river = box.getAttribute("data-river") || "";
+  fetch(box.getAttribute("data-src") || "data/levels.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
-      var html = data.stations.map(function (s) {
+      var list = data.stations.filter(function (s) { return (s.river || "") === river; });
+      if (!list.length) throw new Error("none");
+      var html = list.map(function (s) {
         var last = s.points[s.points.length - 1];
         var when = new Date(last[0] + "Z").toLocaleString("en-IE", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Dublin" });
         return "<article class=\"gauge\"><header><h3>" + esc(s.name) + "</h3><p class=\"now\"><strong>" + last[1].toFixed(2) +
           " m</strong> at " + esc(when) + "</p></header>" + chart(s.points) +
           (s.tide
             ? "<p class=\"src\">Rises and falls with the tide twice a day; metres above Ordnance Datum (Malin). <a href=\"" + esc(s.page) + "\" target=\"_blank\" rel=\"noopener\">Marine Institute tide gauge →</a></p></article>"
+            : s.hydronet
+            ? "<p class=\"src\">Metres above the gauge’s staff zero; the EPA updates these readings about once a day. <a href=\"" + esc(s.page) + "\" target=\"_blank\" rel=\"noopener\">Station " + esc(s.ref) + " on EPA HydroNet →</a></p></article>"
             : "<p class=\"src\"><a href=\"https://waterlevel.ie/00000" + s.ref + "/0001/\" target=\"_blank\" rel=\"noopener\">Station " + esc(s.ref) + " on waterlevel.ie →</a></p></article>");
       }).join("");
       box.innerHTML = html + "<p class=\"note\">Updated " + esc(new Date(data.updated).toLocaleString("en-IE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Dublin" })) + ".</p>";
     })
     .catch(function () {
+      if (river === "camac") {
+        box.innerHTML = "<p class=\"muted\">Live readings aren’t available here right now. See the gauge directly on " +
+          "<a href=\"https://epawebapp.epa.ie/Hydronet/#09035\" target=\"_blank\" rel=\"noopener\">EPA HydroNet</a>.</p>";
+        return;
+      }
       box.innerHTML = "<p class=\"muted\">Live readings aren’t available here right now. See the gauges directly on " +
         "<a href=\"https://waterlevel.ie/0000009010/0001/\" target=\"_blank\" rel=\"noopener\">Waldron’s Bridge</a> and " +
         "<a href=\"https://waterlevel.ie/0000009369/0001/\" target=\"_blank\" rel=\"noopener\">Anglesea Road</a>.</p>";
