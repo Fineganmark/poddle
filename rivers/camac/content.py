@@ -40,6 +40,7 @@ SOURCES = {
  "tcb_mill": ("Three Castles Burning (Donal Fallon), Instagram post on the Kilmainham Mills film (15 September 2026)", "https://www.instagram.com/p/DdTnEKPorVe/"),
  "houlihan": ("Con Houlihan on Inchicore, Kilmainham and the Camac, as quoted by Three Castles Burning (Donal Fallon), Instagram (18 October 2025)", "https://www.instagram.com/p/DP9ljedDOB9/"),
  "tcb_con": ("Three Castles Burning (Donal Fallon), podcast: ‘The Press, The Pubs, The Camac: The Dublin of Con Houlihan’ (1 July 2021)", "https://threecastlesburning.libsyn.com/the-press-the-pubs-the-camac-the-dublin-of-con-houlihan"),
+ "tcb_colossus": ("Three Castles Burning, ‘Castle Island Colossus: Remembering Con (With Roy Curtis and Brendan Conroy)’ (30 September 2025), on YouTube", "https://www.youtube.com/watch?v=EEM7QIxviS0"),
  "fallon_pub": ("Donal Fallon, The Dublin Pub (New Island Books, 2025); extract in The Irish Times, 19 October 2025", "https://www.irishtimes.com/food/drink/2025/10/19/dublin-pubs-book-donal-fallon-con-houlihan-john-b-keane-palace-bar-grogans-flowing-tide/"),
  "ucd_exhib": ("Sophie von Maltzan, River Camac exhibition by UCD landscape architecture students, Small Changes, Inchicore (5 March to 5 April 2026), Instagram", "https://www.instagram.com/p/DVPGhh4DN-e/"),
  "ripples": ("Screening of the documentary film ‘Ripples on the Camac’, South Dublin County Council (November 2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html"),
@@ -412,6 +413,7 @@ ON_FILM = {
    ])],
  "richmond-park": [("Con Houlihan’s walk", [
     "The writer Con Houlihan (who died in 2012) wrote of his love for Inchicore and Kilmainham and his walks to and from Richmond Park. He found the Camac a remarkable river, running so wild and free that it was hard to believe people had partly shaped it. His favourite spot was the little lane behind Kilmainham Gaol, like a piece of the country in the city, with hedges, trees and birdsong, and the Old Royal Oak pub, which from outside looks like a private house. Donal Fallon quotes the piece in his book The Dublin Pub (2025); where and when Houlihan first published it is not yet known. Fallon’s Three Castles Burning podcast gave a whole episode to Houlihan’s Dublin in 2021, taking in the Evening Press, St Patrick’s Athletic and the Camac. " + src("houlihan", "fallon_pub", "tcb_con"),
+    "At Richmond Park, which Houlihan once called the ‘Palace of Varieties’ of Emmet Road, people remember him standing a little apart from the crowd on the ground’s Camac Terrace, watching the supporters as much as the match. Fallon and the sportswriter Roy Curtis recalled this in a 2025 episode marking Houlihan’s centenary, along with his early piece on the young Paul McGrath at St Pat’s. " + src("tcb_colossus"),
    ])],
  "kilmainham-mill": [("On film", [
     "Dublin City Council Culture Company commissioned Arcade Film to make a documentary about the mill, Industry by the River: Kilmainham Mills Dublin. It runs about 25 minutes and is built around oral history interviews with people who worked in or were close to the mill, with archive material and footage from inside the building; the makers say family and community became its central thread. It was first shown inside the mill during the Dublin Festival of History on 2 October 2025, and the historian Donal Fallon, who worked on it, showed it at the Glen of Aherlow pub beside the Camac in September 2026. The full film is not online; a short trailer is on the makers’ page. " + src("arcade_mill", "dfh_mill", "tcb_mill"),
@@ -827,6 +829,7 @@ MEDIA = [
   ("The River Camac (2025), watch on YouTube", "https://www.youtube.com/watch?v=6tGN8wOPD8c", "Clondalkin Camera Club’s 6-minute film on the river’s history and its place in Clondalkin; best photography, Irish Photographic Federation national audio-visual competition 2025."),
   ("Industry by the River: Kilmainham Mills Dublin", "https://arcadefilm.com/work/documentary/kilmainham", "A 25-minute documentary by Arcade Film for Dublin City Council Culture Company, built on oral histories of the mill. Shown at screenings only; the makers’ page has a short trailer."),
   ("The Press, The Pubs, The Camac: The Dublin of Con Houlihan (Three Castles Burning podcast, 2021)", "https://threecastlesburning.libsyn.com/the-press-the-pubs-the-camac-the-dublin-of-con-houlihan", "Donal Fallon on Houlihan’s Dublin: the Evening Press, St Patrick’s Athletic, his pubs and the Camac."),
+  ("Castle Island Colossus: Remembering Con (Three Castles Burning, 2025), watch on YouTube", "https://www.youtube.com/watch?v=EEM7QIxviS0", "Recorded at the Mansion House. Includes Houlihan’s walk down Kilmainham Lane and his spot on the Camac Terrace at Richmond Park."),
   ("Clondalkin Anglers Association film (late 1950s to early 1960s)", "https://www.sdcc.ie/en/events/popular-events/remembering-the-clondalkin-anglers-association.html", "Heritage film by Joe O’Connor and Vincent Hart, shown by Friends of the Camac in August 2026. Not online."),
   ("Is there any future for Clondalkin Paper Mills? (RTÉ Archives)", "https://www.rte.ie/archives/2016/1222/840693-clondalkin-paper-mills-under-threat", "Television report on the threatened paper mill."),
   ("Clondalkin mill sit-in (RTÉ Archives)", "https://www.rte.ie/archives/2017/0124/847281-clondalkin-mill-sit-in", "News report on the workers’ occupation of the paper mill in 1982."),
@@ -974,7 +977,7 @@ _LOCALHIST = ["joyce20", "joyce21", "joyce22", "joyce33", "ball_drim", "jackson1
 _HERITAGE += ["niah_kilbr", "exc_kearns"]
 _NEWS += ["mcnally_well"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
-_FILMS = ["ripples_film", "sol_camac", "ccc_film", "cleancoasts", "anglers_event", "arcade_mill", "dfh_mill", "tcb_mill", "houlihan", "fallon_pub", "tcb_con", "ucd_exhib"]
+_FILMS = ["ripples_film", "sol_camac", "ccc_film", "cleancoasts", "anglers_event", "arcade_mill", "dfh_mill", "tcb_mill", "houlihan", "fallon_pub", "tcb_con", "tcb_colossus", "ucd_exhib"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
     return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
