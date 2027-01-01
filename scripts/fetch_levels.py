@@ -2,9 +2,8 @@
 from waterlevel.ie (Office of Public Works, provisional data), and the Liffey at
 Dublin Port from the Marine Institute's tide gauge (the Poddle enters the tidal
 Liffey at Wellington Quay; the OPW has no live Liffey gauge in the city), into data/levels.json."""
-import csv, io, json, sys, urllib.request, zipfile
-from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+import csv, io, json, sys, urllib.request
+from datetime import datetime, timezone
 
 STATIONS = [("09010", "Waldron’s Bridge, River Dodder"), ("09369", "Anglesea Road, River Dodder")]
 
@@ -44,39 +43,6 @@ def parse_erddap(text):
         pts = pts[::10] + ([pts[-1]] if (len(pts) - 1) % 10 else [])
     return pts
 
-# EPA HydroNet: council gauges that are not on waterlevel.ie. Killeen Road (09035) is the only live gauge on
-# the Camac (South Dublin County Council). The EPA refreshes its 3-month file about once a day; readings every
-# 15 minutes, "Value" = metres above the staff gauge zero, times in Irish local time (the chart feed says Europe/London).
-HYDRONET = [dict(ref="09035", area="DUB", name="Killeen Road, River Camac", river="camac",
-                 page="https://epawebapp.epa.ie/Hydronet/#09035")]
-
-def get_bytes(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "poddle-site (github.com/Fineganmark/poddle)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
-
-def parse_hydronet(data, days=7):
-    z = zipfile.ZipFile(io.BytesIO(data))
-    text = z.read(z.namelist()[0]).decode("utf-8", "replace")
-    local = ZoneInfo("Europe/Dublin")
-    pts = []
-    for line in text.splitlines():
-        if not line or line.startswith("#"):
-            continue
-        parts = line.split(";")
-        try:
-            t = datetime.strptime(parts[0], "%Y-%m-%d %H:%M:%S").replace(tzinfo=local).astimezone(timezone.utc)
-            pts.append([t, round(float(parts[1]), 3)])
-        except (IndexError, ValueError):
-            continue
-    if not pts:
-        return []
-    cut = pts[-1][0] - timedelta(days=days)
-    pts = [[t.strftime("%Y-%m-%dT%H:%M:%S"), v] for t, v in pts if t >= cut]
-    if len(pts) > 200:   # every 15 minutes; hourly is plenty for a week, but keep the latest
-        pts = pts[::4] + ([pts[-1]] if (len(pts) - 1) % 4 else [])
-    return pts
-
 def main(out):
     stations = []
     for ref, name in STATIONS:
@@ -86,13 +52,6 @@ def main(out):
                 stations.append(dict(ref=ref, name=name, points=pts))
         except Exception as e:  # keep the site building even if one gauge is down
             print("skip", ref, e, file=sys.stderr)
-    for g in HYDRONET:
-        try:
-            pts = parse_hydronet(get_bytes(f"https://epawebapp.epa.ie/Hydronet/output/internet/stations/{g['area']}/{g['ref']}/S/3_months.zip"))
-            if pts:
-                stations.append(dict(ref=g["ref"], name=g["name"], points=pts, river=g["river"], page=g["page"], hydronet=True))
-        except Exception as e:
-            print("skip", g["ref"], e, file=sys.stderr)
     try:
         pts = parse_erddap(get(TIDE["url"]))
         if pts:

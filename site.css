@@ -745,3 +745,15 @@ sup.fn .fn-sep { color: var(--muted); }
 .fn-notes ol { margin: 0; padding-left: 1.6em; }
 .fn-notes li { margin: 0 0 4px; }
 .fn-notes li:target { background: color-mix(in srgb, var(--river) 14%, transparent); }
+/* static level history (Camac, Killeen Road) */
+.history { margin: 14px 0 6px; }
+.history-chart { width: 100%; height: auto; display: block; background: var(--sheet); border: 1px solid var(--rule); }
+.history-chart .l { fill: none; stroke: var(--river); stroke-width: 1.2; stroke-linejoin: round; }
+.history-chart .g { stroke: var(--rule); stroke-width: 1; }
+.history-chart .t { stroke: var(--muted); }
+.history-chart text { font: 500 11px var(--label); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.history-chart .yl { text-anchor: end; }
+.history-chart .xl { text-anchor: middle; }
+.history-chart .pk { fill: var(--river); stroke: var(--sheet); stroke-width: 1.5; }
+.history-chart .pl { fill: var(--ink); }
+.history figcaption { margin-top: 6px; }

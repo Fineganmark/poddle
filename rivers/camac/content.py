@@ -741,6 +741,56 @@ FLOODS_LIST = [
  ("October 2011", "The Camac burst its banks in Kilmainham, flooding Lady’s Lane, Kearn’s Place and Shannon Terrace.", "inq_fas"),
  ("2021", "Flooding in the Clondalkin area.", "mcgill1"),
 ]
+# Killeen Road daily means, 1996 to 2026, saved by hand from EPA HydroNet (see scripts/camac_daymean.py).
+# Drawn here as a static SVG: the highest daily mean in each week, with a break wherever days are missing.
+KILLEEN = json.load(open(os.path.join(RIVER_DIR, "killeen-daymean.json"), encoding="utf-8"))
+
+def _killeen_svg():
+    from datetime import date
+    days = [(date.fromisoformat(d), v, q) for d, v, q in KILLEEN["days"]]
+    d0, d1 = days[0][0], days[-1][0]
+    W, H, L, R, T, B = 760, 300, 44, 12, 14, 26
+    lo, hi = 0.5, 1.4
+    span = (d1 - d0).days
+    x = lambda d: L + (W - L - R) * (d - d0).days / span
+    y = lambda v: T + (H - T - B) * (hi - v) / (hi - lo)
+    weeks = {}
+    for d, v, q in days:
+        k = (d - d0).days // 7
+        if k not in weeks or v > weeks[k][1]:
+            weeks[k] = (d, v)
+    segs, cur, prev = [], [], None
+    for k in sorted(weeks):
+        if prev is not None and k - prev > 1:
+            segs.append(cur); cur = []
+        cur.append(weeks[k]); prev = k
+    segs.append(cur)
+    line = " ".join("M" + " L".join(f"{x(d):.1f} {y(v):.1f}" for d, v in s) for s in segs if s)
+    grid = "".join(f'<line class="g" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>'
+                   f'<text class="yl" x="{L - 6}" y="{y(v) + 4:.1f}">{v:.1f}</text>' for v in (0.6, 0.8, 1.0, 1.2, 1.4))
+    yrs = "".join(f'<line class="t" x1="{x(date(yr, 1, 1)):.1f}" x2="{x(date(yr, 1, 1)):.1f}" y1="{H - B}" y2="{H - B + 4}"/>'
+                  f'<text class="xl" x="{x(date(yr, 1, 1)):.1f}" y="{H - 6}">{yr}</text>' for yr in range(2000, d1.year + 1, 5))
+    peaks = [("2015-12-26", "26 Dec 2015", -6, "end"), ("2020-02-09", "9 Feb 2020", 6, "start")]
+    byd = {d.isoformat(): v for d, v, q in days}
+    marks = "".join(f'<circle class="pk" cx="{x(date.fromisoformat(d)):.1f}" cy="{y(byd[d]):.1f}" r="3.5"/>'
+                    f'<text class="pl" text-anchor="{a}" x="{x(date.fromisoformat(d)) + dx:.1f}" y="{y(byd[d]) + 4:.1f}">{lab}: {byd[d]:.2f} m</text>'
+                    for d, lab, dx, a in peaks)
+    return (f'<svg viewBox="0 0 {W} {H}" class="history-chart" role="img" aria-label="Daily mean water level at Killeen Road '
+            f'from {d0.year} to {d1.year}, mostly between 0.6 and 0.8 metres, with the highest day, 1.33 metres, on 26 December 2015">'
+            f'{grid}{yrs}<path class="l" d="{line}"/>{marks}</svg>')
+
+def _fmt(d):
+    from datetime import date
+    d = date.fromisoformat(d)
+    return f"{d.day} {d.strftime('%B')} {d.year}"
+
+KILLEEN_FIG = (f'<figure class="history">{_killeen_svg()}<figcaption>Daily mean water level at Killeen Road, '
+               f'{_fmt(KILLEEN["first"])} to {_fmt(KILLEEN["last"])}, in metres above the gauge’s staff zero '
+               f'(44.169 m above sea level, Malin datum); each point is the highest daily mean in that week, and gaps are days with no reading. '
+               f'Data: South Dublin County Council via <a href="https://epawebapp.epa.ie/Hydronet/#09035" target="_blank" rel="noopener noreferrer">EPA HydroNet</a>, '
+               f'<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>; '
+               f'downloaded 1 January 2027. Recent readings are provisional.</figcaption></figure>')
+
 _fl = "".join(f'<li><strong>{esc(d)}</strong> {esc(t)} {src(k)}</li>' for d, t, k in FLOODS_LIST)
 FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Draft · not public yet</p><h1>Floods on the Camac</h1>
 <p class="dek">A fast river squeezed into pipes and culverts, and the scheme to protect nearly a thousand homes.</p></header>
@@ -748,10 +798,11 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 <p>The Camac falls quickly from the hills, and in many places it has been forced into pipes and culverts that are too small, and under bridges whose headroom was lowered. In heavy rain debris catches in these narrow openings and the water backs up. {src("mcgill2")}</p>
 <h2>Known floods</h2>
 <ul>{_fl}</ul>
-<h2>The river level now</h2>
-<p>There is one live gauge on the Camac: the Killeen Road station (number 09035), by the Toyota Ireland premises between Clondalkin and Bluebell. South Dublin County Council runs it and the EPA publishes its readings on HydroNet. The Office of Public Works’ waterlevel.ie has no Camac station, and an older gauge at Clondalkin stopped recording in 1984.</p>
-<div id="gauges" class="gauges" data-river="camac" data-src="../data/levels.json"><p class="muted">Loading the latest readings…</p></div>
-<p class="note">Water level in metres above the gauge’s staff zero (44.169 m above sea level, Malin datum), over the last seven days. Provisional data from South Dublin County Council via the EPA’s HydroNet, refreshed on this site every hour; the EPA updates its copy about once a day, so the latest reading can be several hours old. Not a flood warning: for warnings, check <a href="https://www.met.ie/warnings" target="_blank" rel="noopener noreferrer">Met Éireann</a>.</p>
+<h2>Thirty years of river levels</h2>
+<p>There is one gauge on the Camac: the Killeen Road station (number 09035), by the Toyota Ireland premises between Clondalkin and Bluebell. South Dublin County Council runs it and the EPA publishes its readings on HydroNet. The Office of Public Works’ waterlevel.ie has no Camac station, and an older gauge at Clondalkin stopped recording in 1984.</p>
+<p>Most of the time the river sits between about 0.6 and 0.8 metres on the gauge. The spikes are the floods: the highest day in the record is 26 December 2015, when the daily mean reached 1.33 metres. A daily mean smooths out the peak of a flood, which can last only a few hours, so the water went higher than the chart shows. Some of the gaps are floods too: in November 2000 the river rose over the recorder itself. <a href="https://epawebapp.epa.ie/Hydronet/#09035" target="_blank" rel="noopener noreferrer">EPA HydroNet, station 09035</a></p>
+{KILLEEN_FIG}
+<p class="note">For today’s level, see <a href="https://epawebapp.epa.ie/Hydronet/#09035" target="_blank" rel="noopener noreferrer">the gauge on EPA HydroNet</a>. Not a flood warning: for warnings, check <a href="https://www.met.ie/warnings" target="_blank" rel="noopener noreferrer">Met Éireann</a>.</p>
 <h3>The gauge at Killeen Road</h3>
 <p>The gauge was built in January 1996 and has recorded the river since 27 March 1996. A concrete weir, 7.1 metres wide, holds the water at a steady level so that the height over its crest gives the flow, and a recorder in the small tower on the bank logs the level. A staff gauge, a painted scale in the water, lets the readings be checked by eye. <a href="https://epawebapp.epa.ie/Hydronet/#09035" target="_blank" rel="noopener noreferrer">EPA HydroNet, station 09035</a></p>
 <p>The station’s notes record three big floods. In Hurricane Charley, in August 1986, before the gauge was built, debris marks showed the river about 1.5 metres up a temporary staff gauge by the Toyota security hut. In the floods of 9 April 1998 and 5 to 6 November 2000, debris caught on a trash screen just downstream and backed the water up; in November 2000 the river rose over the top of the recorder station. <a href="https://epawebapp.epa.ie/Hydronet/#09035" target="_blank" rel="noopener noreferrer">EPA HydroNet, station 09035</a></p>
@@ -762,8 +813,7 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 <p>By December 2025 the scheme was delayed by problems with the hydraulic model and was still being designed, with no start date. It was then costed at €50 million, to protect about 413 properties. {src("ardagh")}</p>
 <p><a href="https://camacfas.ie/">The scheme’s own website</a> has the latest news. Several planning applications by the river have been refused until the scheme is built: see <a href="planning.html">what the planning files say</a>.</p>
 <aside class="flag"><strong>To check</strong> The 2024 risk figures (841 homes) and the 2025 figure (413 properties) count different things; camacfas.ie may explain. How badly Hurricane Charley (25 August 1986) flooded homes along the Camac, beyond the bridge damaged in Corkagh Park, still needs a source.</aside>
-</div>
-<script src="levels.js?v={ASSET_V}"></script>'''
+</div>'''
 
 # ---- sources
 
