@@ -41,6 +41,18 @@ SOURCES = {
  "houlihan": ("Con Houlihan on Inchicore, Kilmainham and the Camac, as quoted by Three Castles Burning (Donal Fallon), Instagram (18 October 2025)", "https://www.instagram.com/p/DP9ljedDOB9/"),
  "tcb_con": ("Three Castles Burning (Donal Fallon), podcast: ‘The Press, The Pubs, The Camac: The Dublin of Con Houlihan’ (1 July 2021)", "https://threecastlesburning.libsyn.com/the-press-the-pubs-the-camac-the-dublin-of-con-houlihan"),
  "tcb_colossus": ("Three Castles Burning, ‘Castle Island Colossus: Remembering Con (With Roy Curtis and Brendan Conroy)’ (30 September 2025), on YouTube", "https://www.youtube.com/watch?v=EEM7QIxviS0"),
+ "aai_corkagh_house": ("Corkagh House, Ask About Ireland (South Dublin Libraries): pre-1850 houses in South Dublin", "https://www.askaboutireland.ie/reading-room/history-heritage/architecture/pre-1850-houses-in-south-/clondalkin/corkagh-house/"),
+ "aai_corkagh_people": ("People of Corkagh, Ask About Ireland (South Dublin Libraries)", "https://askaboutireland.ie/reading-room/history-heritage/big-houses-of-ireland/corkagh-house-and-estate-/people-of-corkagh/"),
+ "archiseek_corkagh": ("Paul Clerkin, ‘1714 – Corkagh House, Clondalkin, Co. Dublin’, Archiseek", "https://www.archiseek.com/?p=565159"),
+ "echo_corkagh": ("‘Rewind: Corkagh House and Gunpowder Mills’, The Echo", "https://www.echo.ie/?p=120179"),
+ "wiki_corkagh": ("Corkagh Park, Wikipedia", "https://en.wikipedia.org/wiki/Corkagh_Park"),
+ "porter1912": ("Porter’s Guide and Directory for North County Dublin (1912): Clondalkin", "https://www.dublin1850.com/porter1912/page07.html"),
+ "sdl_wheel": ("‘Mill Wheel at Swiftbrook Paper Mills, 1896’, South Dublin Libraries (Source), from Kit Brady", "https://source.southdublinlibraries.ie/handle/10599/4109"),
+ "nli_mason_wheel": ("T. H. Mason, ‘Ireland at work. Early industry, water wheel. Swiftbrook Mill, Saggart’ (c.1890–1910), National Library of Ireland", "https://catalogue.nli.ie/Record/vtls000543404"),
+ "nli_mason_saggart": ("T. H. Mason, photographs of Saggart (Swiftbrook) Paper Mills: machine house, power house, cutting department (c.1890–1910), National Library of Ireland", "https://catalogue.nli.ie/Record/vtls000519447"),
+ "nli_morgan_clond": ("Alexander Campbell Morgan, aerial photographs of Clondalkin Paper Mills (April and June 1956), National Library of Ireland", "https://catalogue.nli.ie/Record/vtls000737238"),
+ "bfa_clond": ("Aerofilms, Clondalkin Paper Mills, 1933 (ten oblique aerial photographs), Britain from Above", "https://www.britainfromabove.org.uk/image/XPW042272"),
+ "newsgroup_downshire": ("Downshire Bridge in the Slade of Saggart, Newsgroup (South Dublin local news)", "https://www.newsgroup.ie/?p=5450"),
  "fallon_pub": ("Donal Fallon, The Dublin Pub (New Island Books, 2025); extract in The Irish Times, 19 October 2025", "https://www.irishtimes.com/food/drink/2025/10/19/dublin-pubs-book-donal-fallon-con-houlihan-john-b-keane-palace-bar-grogans-flowing-tide/"),
  "ucd_exhib": ("Sophie von Maltzan, River Camac exhibition by UCD landscape architecture students, Small Changes, Inchicore (5 March to 5 April 2026), Instagram", "https://www.instagram.com/p/DVPGhh4DN-e/"),
  "ripples": ("Screening of the documentary film ‘Ripples on the Camac’, South Dublin County Council (November 2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html"),
@@ -566,6 +578,41 @@ OLD_MAPS = {
 }
 for _s in STOPS:
     _s["sections"] = list(_s["sections"]) + OLD_MAPS.get(_s["slug"], [])
+
+# Mills, a bridge and a big house (Mark, 1 Jan 2027: history and context for the places shown in the
+# camera club's film; pictures only where free to use, others linked).
+MORE_HISTORY = {
+ "mount-seskin": [("Downshire Bridge", [
+    "In the Slade of Saggart an old stone bridge carries the old road over the river. Downshire Bridge, also called the Crooked Bridge, was built about 1760 and has four stone arches; it is about 100 feet long and just over 24 feet wide. It is a protected structure and a recorded monument, and local people say it needs care. " + src("newsgroup_downshire"),
+    "It was built for the old coach road to Blessington, before the new road through the Slade was made. " + src("brittas_hist") + " A photograph of a group waving from a mossy four-arched bridge over the stream in the Slade, in Clondalkin Camera Club’s film, appears to show it. " + src("ccc_film"),
+   ])],
+ "saggart": [("The great water wheel", [
+    "Swift Brook’s great water wheel was said to be the largest mill wheel in Europe in its day. It stood 53 feet high and was taken down in 1934, when mains electricity came to the mill. South Dublin Libraries hold a photograph of it from 1896. " + src("sdl_wheel"),
+    "The photographer Thomas Holmes Mason recorded the mill in about 1890 to 1910: the wheel, the machine house, the power house and the cutting department, with the men at work. The National Library holds his photographs. One of them, of the upper mill and its chimney, is free to use and is shown with Kit Brady on the Camac People page. " + src("nli_mason_wheel", "nli_mason_saggart"),
+    "The works were still there in 1937, when the Ordnance Survey marked them as ‘Swiftbrook Mills (Paper)’ with two mill ponds. They closed in 1971. " + src("map_os1937", "brittas"),
+   ])],
+ "corkagh": [("Corkagh House", [
+    _mapfig("clondalkin-corkagh-1816", "Corkagh, Clondalkin and the Powder Mills on John Taylor’s map of 1816. The walled demesne of Corkagh is in the middle, the Powder Mills at bottom left, and Clondalkin village with its round tower top right"),
+    "Corkagh House began as a small farmhouse of about 1650. Between 1702 and 1714 a large wing of eight bays with a parapet along the roof was added, and that became the main house; a porch was added to its front door later. " + src("aai_corkagh_house", "archiseek_corkagh"),
+    "The house was built into the river’s water. Channels taken off the Camac run round the back and the front of the farm buildings, the site of the house and the lawn, almost like a moat, with several stone bridges over the rear channel. " + src("aai_corkagh_house") + " Clondalkin Camera Club’s film says simply that Corkagh House was built on the Camac, and that its trees, lakes and ponds are its legacy to the park. " + src("ccc_film"),
+    "William Trundell lived at Corkagh after 1660. In 1703 Lewis Chaigneau, a Huguenot merchant in Dublin, acquired forfeited land here. Thomas Finlay rented the house in 1716 and bought it at auction in Dick’s Coffee House in Skinner’s Row in 1750, and his descendants were linked to it for over two hundred years. " + src("ball", "aai_corkagh_people", "echo_corkagh"),
+    "His son, Colonel John Finlay, was MP for the county from 1776 to 1797 and commanded local militia. In 1803, during Emmet’s rising, he asked the Government to protect the powder mills near Clondalkin. " + src("ball", "echo_corkagh"),
+    "One of the gunpowder makers, Arabin, lived in Corkagh House, and Joyce says that for some years it was the scene of a lot of gaiety. " + src("joyce21") + " South Dublin Libraries’ history of the owners records a sale by John Ladaveze Arabin to Philip Grierson in 1853, through the Incumbered Estates Court, which sits awkwardly with the family story that the house was never sold between 1750 and 1959. " + src("aai_corkagh_people"),
+    "In the 20th century the house passed through the Finlays to the Colleys: Edith Colley had it from 1936 or 1939, and Dudley Colley lived there in the 1950s. It was sold in 1959 or 1960, passed to Captain Cyril Harty and then in 1961 to a stud company, and was pulled down in the 1960s. " + src("aai_corkagh_people", "echo_corkagh", "archiseek_corkagh"),
+    "Dublin County Council bought the demesne in the 1980s (1983, by one account) and opened Corkagh Park in 1986; South Dublin County Council has run it since 1994. " + src("wiki_corkagh", "echo_corkagh"),
+    "Photographs of the house are held by South Dublin Libraries; they are not free to reuse, so none is shown here. " + src("echo_corkagh"),
+   ])],
+ "clondalkin": [("The paper mill in pictures", [
+    "In 1912 the paper mills in Clondalkin belonged to the Birmingham firm Kynoch, which also made ammunition. They were the village’s main industry, with neat cottages built for the workers, and N. C. Simpson was the manager. " + src("porter1912", "joyce21"),
+    "The mills were photographed from the air twice. Aerofilms flew over them in 1933, when the works had two chimneys, and Alexander Campbell Morgan in April and June 1956, by which time there was one chimney, a mill pond by the road and stacks of pulp and timber in the yard. A view very like Morgan’s appears in Clondalkin Camera Club’s film. Both sets are still in copyright, so they are linked here rather than shown. " + src("bfa_clond", "nli_morgan_clond", "ccc_film"),
+   ]),
+  ("Sally Park mill", [
+    "The 1937 map shows a second paper mill a short way south-west of the big one, below Sallypark House, with a string of mill ponds beside it. " + src("map_os1937") + " Porter’s directory of 1912 lists people living at Sallypark. " + src("porter1912"),
+    "Clondalkin Camera Club’s film includes a photograph captioned ‘Sally Park Mill, Clondalkin’: a tall stone building covered in ivy, with stepped stone walls of a mill race running past it. " + src("ccc_film") + " We have not yet found a written history of this mill, or when it stopped.",
+   ])],
+}
+for _s in STOPS:
+    _s["sections"] = list(_s["sections"]) + MORE_HISTORY.get(_s["slug"], [])
 # Kilmateed has no photograph yet, so its Rocque extract goes in the picture column beside the text (Jan 2027)
 for _s in STOPS:
     if _s["slug"] == "kilmateed" and not _s["images"]:
@@ -990,7 +1037,10 @@ _LOCALHIST = ["joyce20", "joyce21", "joyce22", "joyce33", "ball_drim", "jackson1
 _HERITAGE += ["niah_kilbr", "exc_kearns"]
 _NEWS += ["mcnally_well"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
-_FILMS = ["ripples_film", "sol_camac", "ccc_film", "cleancoasts", "anglers_event", "arcade_mill", "dfh_mill", "tcb_mill", "houlihan", "fallon_pub", "tcb_con", "tcb_colossus", "ucd_exhib"]
+_HERITAGE += ["aai_corkagh_house", "aai_corkagh_people", "archiseek_corkagh", "wiki_corkagh"]
+_NEWS += ["echo_corkagh", "newsgroup_downshire"]
+_LOCALHIST += ["porter1912"]
+_FILMS = ["ripples_film", "sol_camac", "ccc_film", "cleancoasts", "anglers_event", "arcade_mill", "dfh_mill", "tcb_mill", "houlihan", "fallon_pub", "tcb_con", "tcb_colossus", "ucd_exhib", "nli_mason_wheel", "nli_mason_saggart", "nli_morgan_clond", "bfa_clond", "sdl_wheel"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
     return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
