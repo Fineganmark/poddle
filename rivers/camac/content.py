@@ -652,7 +652,7 @@ MORE_HISTORY = {
    ])],
  "saggart": [("The great water wheel", [
     "Swift Brook’s great water wheel was said to be the largest mill wheel in Europe in its day. It stood 53 feet high and was taken down in 1934, when mains electricity came to the mill. South Dublin Libraries hold a photograph of it from 1896. " + src("sdl_wheel"),
-    "The photographer Thomas Holmes Mason recorded the mill in about 1890 to 1910: the wheel, the machine house, the power house and the cutting department, with the men at work. The National Library holds his photographs. One of them, of the upper mill and its chimney, is free to use and is shown with Kit Brady on the Camac People page. " + src("nli_mason_wheel", "nli_mason_saggart"),
+    "The photographer Thomas Holmes Mason recorded the mill in about 1890 to 1910: the wheel, the machine house, the power house and the cutting department, with the men at work. The National Library holds his photographs, and one can be seen [[link:people.html#brady|here]]. " + src("nli_mason_wheel", "nli_mason_saggart"),
     "The works were still there in 1937, when the Ordnance Survey marked them as ‘Swiftbrook Mills (Paper)’ with two mill ponds. They closed in 1971. " + src("map_os1937", "brittas"),
    ])],
  "corkagh": [("Corkagh House", [
@@ -1222,6 +1222,7 @@ for _i, _h in enumerate(HISTORY):
 # numbered list of sources at the foot of the page, each with its link. Numbers go by first use on
 # the page, so a source cited three times keeps one number.
 _FN = re.compile(r"\s*\[\[fn:([a-z0-9_,]+)\]\]")
+_LINK = re.compile(r"\[\[link:([a-z0-9._#-]+)\|([^\]]+)\]\]")  # [[link:page.html#id|text]] in paragraph text
 def footnotes(body):
     order, seen = [], {}
     def sup(m):
@@ -1233,6 +1234,7 @@ def footnotes(body):
             out.append(f'<a href="#fn-{n}" title="{esc(SOURCES[k][0])}">{n}</a>')
         return '<sup class="fn">' + '<span class="fn-sep">,</span>'.join(out) + '</sup>'
     body = _FN.sub(sup, body)
+    body = _LINK.sub(lambda m: f'<a href="{m.group(1)}">{m.group(2)}</a>', body)
     if not order:
         return body
     def item(n, k):
