@@ -30,6 +30,31 @@ SOURCES = {
  "ardagh": ("‘Ardagh calls on government to speed up Camac flood alleviation scheme’, Dublin People (December 2025)", "https://dublinpeople.com/news/southside/articles/2025/12/10/aradagh-flood-scheme"),
  "ifi2017": ("Fish stock survey of the Camac, 2017, Inland Fisheries Ireland", "https://www.fisheriesireland.ie/sites/default/files/2019-03/ERBD_Camac_2017.pdf"),
  "crayfish": ("Outbreak of plague affecting crayfish confirmed at River Camac, South Dublin County Council (June 2026)", "https://sdcc.ie/en/news/outbreak-of-plague-affecting-crayfish-confirmed-at-river-camac.html"),
+ "ripples_film": ("Anne Cleary and Denis Connolly (School of Looking), Ripples on the Camac, film, about 15 minutes (2026), on Vimeo", "https://vimeo.com/1229483549"),
+ "sol_camac": ("School of Looking, Catchments: the River Camac (project page, 2026)", "https://www.schooloflooking.org/CATCHMENTS/Camac.html"),
+ "ccc_film": ("Clondalkin Camera Club, The River Camac, film, about 6 minutes (2025), on YouTube", "https://www.youtube.com/watch?v=6tGN8wOPD8c"),
+ "cleancoasts": ("Clean Coasts, Instagram post on the Friends of the Camac film evening (24 November 2026)", "https://www.instagram.com/p/DgH59iXF6Jd/"),
+ "anglers_event": ("Remembering the Clondalkin Anglers Association, film evening, South Dublin County Council (August 2026)", "https://www.sdcc.ie/en/events/popular-events/remembering-the-clondalkin-anglers-association.html"),
+ "arcade_mill": ("Arcade Film for Dublin City Council Culture Company, Industry by the River: Kilmainham Mills Dublin, documentary of about 25 minutes", "https://arcadefilm.com/work/documentary/kilmainham"),
+ "dfh_mill": ("Dublin Festival of History: Kilmainham Mill film screening (2 October 2025)", "https://dublinfestivalofhistory.ie/event/dublin-festival-of-history-kilmainham-mill-film-screening/"),
+ "tcb_mill": ("Three Castles Burning (Donal Fallon), Instagram post on the Kilmainham Mills film (15 September 2026)", "https://www.instagram.com/p/DdTnEKPorVe/"),
+ "houlihan": ("Con Houlihan on Inchicore, Kilmainham and the Camac, as quoted by Three Castles Burning (Donal Fallon), Instagram (18 October 2025)", "https://www.instagram.com/p/DP9ljedDOB9/"),
+ "tcb_con": ("Three Castles Burning (Donal Fallon), podcast: ‘The Press, The Pubs, The Camac: The Dublin of Con Houlihan’ (1 July 2021)", "https://threecastlesburning.libsyn.com/the-press-the-pubs-the-camac-the-dublin-of-con-houlihan"),
+ "tcb_colossus": ("Three Castles Burning, ‘Castle Island Colossus: Remembering Con (With Roy Curtis and Brendan Conroy)’ (30 September 2025), on YouTube", "https://www.youtube.com/watch?v=EEM7QIxviS0"),
+ "aai_corkagh_house": ("Corkagh House, Ask About Ireland (South Dublin Libraries): pre-1850 houses in South Dublin", "https://www.askaboutireland.ie/reading-room/history-heritage/architecture/pre-1850-houses-in-south-/clondalkin/corkagh-house/"),
+ "aai_corkagh_people": ("People of Corkagh, Ask About Ireland (South Dublin Libraries)", "https://askaboutireland.ie/reading-room/history-heritage/big-houses-of-ireland/corkagh-house-and-estate-/people-of-corkagh/"),
+ "archiseek_corkagh": ("Paul Clerkin, ‘1714 – Corkagh House, Clondalkin, Co. Dublin’, Archiseek", "https://www.archiseek.com/?p=565159"),
+ "echo_corkagh": ("‘Rewind: Corkagh House and Gunpowder Mills’, The Echo", "https://www.echo.ie/?p=120179"),
+ "wiki_corkagh": ("Corkagh Park, Wikipedia", "https://en.wikipedia.org/wiki/Corkagh_Park"),
+ "porter1912": ("Porter’s Guide and Directory for North County Dublin (1912): Clondalkin", "https://www.dublin1850.com/porter1912/page07.html"),
+ "sdl_wheel": ("‘Mill Wheel at Swiftbrook Paper Mills, 1896’, South Dublin Libraries (Source), from Kit Brady", "https://source.southdublinlibraries.ie/handle/10599/4109"),
+ "nli_mason_wheel": ("T. H. Mason, ‘Ireland at work. Early industry, water wheel. Swiftbrook Mill, Saggart’ (c.1890–1910), National Library of Ireland", "https://catalogue.nli.ie/Record/vtls000543404"),
+ "nli_mason_saggart": ("T. H. Mason, photographs of Saggart (Swiftbrook) Paper Mills: machine house, power house, cutting department (c.1890–1910), National Library of Ireland", "https://catalogue.nli.ie/Record/vtls000519447"),
+ "nli_morgan_clond": ("Alexander Campbell Morgan, aerial photographs of Clondalkin Paper Mills (April and June 1956), National Library of Ireland", "https://catalogue.nli.ie/Record/vtls000737238"),
+ "bfa_clond": ("Aerofilms, Clondalkin Paper Mills, 1933 (ten oblique aerial photographs), Britain from Above", "https://www.britainfromabove.org.uk/image/XPW042272"),
+ "newsgroup_downshire": ("Downshire Bridge in the Slade of Saggart, Newsgroup (South Dublin local news)", "https://www.newsgroup.ie/?p=5450"),
+ "fallon_pub": ("Donal Fallon, The Dublin Pub (New Island Books, 2025); extract in The Irish Times, 19 October 2025", "https://www.irishtimes.com/food/drink/2025/10/19/dublin-pubs-book-donal-fallon-con-houlihan-john-b-keane-palace-bar-grogans-flowing-tide/"),
+ "ucd_exhib": ("Sophie von Maltzan, River Camac exhibition by UCD landscape architecture students, Small Changes, Inchicore (5 March to 5 April 2026), Instagram", "https://www.instagram.com/p/DVPGhh4DN-e/"),
  "ripples": ("Screening of the documentary film ‘Ripples on the Camac’, South Dublin County Council (November 2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html"),
  "ball": ("F. Elrington Ball, A History of the County Dublin, part 4 (1906): the parish of Clondalkin", "https://chaptersofdublin.ie/ball1-6/Ball4/ball4.11.htm"),
  "echo_swift": ("‘Rewind: Swiftbrook Paper Mills’, The Echo", "https://www.echo.ie/?p=119532"),
@@ -384,6 +409,7 @@ LOCAL_HISTORY = {
     "Joyce gives the fullest account of the explosion. In April 1787 at least 260 barrels of powder went up. The mill was torn from its foundations, blocks of masonry weighing tons were thrown five or six fields, one of them landing near the village, and the fish in the mill ponds were killed. " + src("joyce21"),
     "Exshaw’s Magazine reported on 25 April 1787 that two men were killed and many houses damaged, and that the shock brought down a stack of chimneys on Usher’s Quay in the city. It named the owner as Councillor Caldbeck. Joyce places the explosion at the Corkagh mills, while Ball and South Dublin Libraries put Caldbeck’s mill near the village, where the Mill Shopping Centre is now. " + src("joyce21", "clonmills"),
     "An earlier explosion, in 1733, had hurt several people, and Joyce says a third set of mills was built around 1800. " + src("joyce21"),
+    "Ripples on the Camac adds that Caldbeck made two ponds to feed his gunpowder mill, and that the 1787 blast was heard all over Dublin. It repeats a local story that a child who had never spoken or heard asked whether the bang was Napper Tandy. " + src("ripples_film"),
    ])],
  "drimnagh": [("The castle, its moat and its mills", [
     "Elrington Ball’s history of the parish (1906) says Drimnagh Castle’s moat was fed by a stream called the Bluebell. When Wolfran Barnewall put his lands in trust in 1435 they included three houses, two mills and a dovecot, and around 1482 Drimnagh was one of the principal castles of the county, with a mill and mill race counted among its important possessions. " + src("ball_drim"),
@@ -412,6 +438,35 @@ LOCAL_HISTORY = {
 }
 for _s in STOPS:
     _s["sections"] = list(_s["sections"]) + LOCAL_HISTORY.get(_s["slug"], [])
+
+# Films, writing and an exhibition about the Camac (from four Instagram posts Mark sent, 1 Jan 2027; films found online).
+ON_FILM = {
+ "corkagh": [("On film", [
+    "The artists Anne Cleary and Denis Connolly, who work as the School of Looking, followed the Camac through Corkagh Park for their 2026 Catchments project. They describe the river splitting into a maze of channels and ponds that once fed the gunpowder mills, in a landscape that still carries the marks of 18th-century industry, before it drops into Clondalkin over the weir known as Sandy Hole. " + src("sol_camac"),
+   ])],
+ "clondalkin": [("On film", [
+    "Clondalkin Camera Club’s six-minute film The River Camac won best photography at the Irish Photographic Federation’s national audio-visual competition in 2025. It follows the river from near Mount Seskin to the Liffey at Heuston (24 km, by the film’s count), gives the monks of Clondalkin credit for first diverting it into ponds and mills, and remembers it as a famous trout stream that held salmon until recent times. It says the river is recovering after years of pollution and neglect, thanks to the Clondalkin Anglers’ Association, Friends of the Camac and local volunteers. " + src("ccc_film"),
+    "Ripples on the Camac (2026), made by Cleary and Connolly with the fisheries scientist Ken Whelan and Friends of the Camac, looks at the river’s wildlife and heritage in Clondalkin Park, past the sediment ponds of the old paper mill, now so overgrown that it is hard to tell the engineering from nature. The makers note that older people in Clondalkin called the river ‘the Drinker’. The two films were shown together at Áras Chrónáin in November 2026, where Whelan spoke about the river’s importance for trout. " + src("ripples_film", "sol_camac", "ripples", "cleancoasts"),
+    "An older film of the Clondalkin Anglers’ Association, shot by Joe O’Connor and Vincent Hart in the late 1950s and early 1960s, was shown by Friends of the Camac at Orchard Lodge in August 2026. " + src("anglers_event"),
+    "One angler in Ripples on the Camac remembers the 1960s, when Tallaght new town was being built and its raw sewage went into the top of the Dodder. There were also plans to culvert parts of the Dodder, the Camac and the Tolka, turning them into drains. His angling club objected, and was once called an ‘extremist angling club’ for it. " + src("ripples_film"),
+   ])],
+ "saggart": [("A smaller river", [
+    "An angler in Ripples on the Camac, who began fishing the river as a boy, remembers it as a bigger river with more water, when there was an active angling club. He says another river used to feed into the Camac, and that soon after the Saggart paper mills closed (in 1971) it was diverted back into the Liffey, leaving the Camac much smaller. The film adds that the river once drove mills but would hardly drive anything now. " + src("ripples_film", "brittas"),
+    "This may be the extra water the mill owners brought in for the Brittas ponds. Clair Sweeney describes the head of the Camac as a partial diversion of the Lisheen, a Liffey stream, at a weir by Ballinascorney Gap Bridge, feeding the Brittas lakes. Wikipedia says the ponds were fed from the Camac itself. Neither source says when that feed was cut off. " + src("sweeney", "brittas"),
+   ])],
+ "inchicore": [("Students and the river", [
+    "In March 2026 landscape architecture students from University College Dublin showed a month of work on the Camac at Small Changes on Emmet Road: plans, installations, films, music, photographs and paintings. They worked with Inchicore Environmental, a community group that works on the river at every scale, from picking up litter to helping to create Turvey Park by the river, and that wants the Camac’s city stretch to get much more attention. " + src("ucd_exhib"),
+   ])],
+ "richmond-park": [("Con Houlihan’s walk", [
+    "The writer Con Houlihan (who died in 2012) wrote of his love for Inchicore and Kilmainham and his walks to and from Richmond Park. He found the Camac a remarkable river, running so wild and free that it was hard to believe people had partly shaped it. His favourite spot was the little lane behind Kilmainham Gaol, like a piece of the country in the city, with hedges, trees and birdsong, and the Old Royal Oak pub, which from outside looks like a private house. Donal Fallon quotes the piece in his book The Dublin Pub (2025); where and when Houlihan first published it is not yet known. Fallon’s Three Castles Burning podcast gave a whole episode to Houlihan’s Dublin in 2021, taking in the Evening Press, St Patrick’s Athletic and the Camac. " + src("houlihan", "fallon_pub", "tcb_con"),
+    "At Richmond Park, which Houlihan once called the ‘Palace of Varieties’ of Emmet Road, people remember him standing a little apart from the crowd on the ground’s Camac Terrace, watching the supporters as much as the match. Fallon and the sportswriter Roy Curtis recalled this in a 2025 episode marking Houlihan’s centenary, along with his early piece on the young Paul McGrath at St Pat’s. " + src("tcb_colossus"),
+   ])],
+ "kilmainham-mill": [("On film", [
+    "Dublin City Council Culture Company commissioned Arcade Film to make a documentary about the mill, Industry by the River: Kilmainham Mills Dublin. It runs about 25 minutes and is built around oral history interviews with people who worked in or were close to the mill, with archive material and footage from inside the building; the makers say family and community became its central thread. It was first shown inside the mill during the Dublin Festival of History on 2 October 2025, and the historian Donal Fallon, who worked on it, showed it at the Glen of Aherlow pub beside the Camac in September 2026. The full film is not online; a short trailer is on the makers’ page. " + src("arcade_mill", "dfh_mill", "tcb_mill"),
+   ])],
+}
+for _s in STOPS:
+    _s["sections"] = list(_s["sections"]) + ON_FILM.get(_s["slug"], [])
 
 # ---- From the Old Dublin Society's journal, Dublin Historical Record (read on JSTOR 1 Jan 2027, Mark's account;
 # notes in project files jstor-camac/). Paraphrased; where the scan was unclear, the text says so.
@@ -587,6 +642,41 @@ OLD_MAPS = {
 }
 for _s in STOPS:
     _s["sections"] = list(_s["sections"]) + OLD_MAPS.get(_s["slug"], [])
+
+# Mills, a bridge and a big house (Mark, 1 Jan 2027: history and context for the places shown in the
+# camera club's film; pictures only where free to use, others linked).
+MORE_HISTORY = {
+ "mount-seskin": [("Downshire Bridge", [
+    "In the Slade of Saggart an old stone bridge carries the old road over the river. Downshire Bridge, also called the Crooked Bridge, was built about 1760 and has four stone arches; it is about 100 feet long and just over 24 feet wide. It is a protected structure and a recorded monument, and local people say it needs care. " + src("newsgroup_downshire"),
+    "It was built for the old coach road to Blessington, before the new road through the Slade was made. " + src("brittas_hist") + " A photograph of a group waving from a mossy four-arched bridge over the stream in the Slade, in Clondalkin Camera Club’s film, appears to show it. " + src("ccc_film"),
+   ])],
+ "saggart": [("The great water wheel", [
+    "Swift Brook’s great water wheel was said to be the largest mill wheel in Europe in its day. It stood 53 feet high and was taken down in 1934, when mains electricity came to the mill. South Dublin Libraries hold a photograph of it from 1896. " + src("sdl_wheel"),
+    "The photographer Thomas Holmes Mason recorded the mill in about 1890 to 1910: the wheel, the machine house, the power house and the cutting department, with the men at work. The National Library holds his photographs. One of them, of the upper mill and its chimney, is free to use and is shown with Kit Brady on the Camac People page. " + src("nli_mason_wheel", "nli_mason_saggart"),
+    "The works were still there in 1937, when the Ordnance Survey marked them as ‘Swiftbrook Mills (Paper)’ with two mill ponds. They closed in 1971. " + src("map_os1937", "brittas"),
+   ])],
+ "corkagh": [("Corkagh House", [
+    _mapfig("clondalkin-corkagh-1816", "Corkagh, Clondalkin and the Powder Mills on John Taylor’s map of 1816. The walled demesne of Corkagh is in the middle, the Powder Mills at bottom left, and Clondalkin village with its round tower top right"),
+    "Corkagh House began as a small farmhouse of about 1650. Between 1702 and 1714 a large wing of eight bays with a parapet along the roof was added, and that became the main house; a porch was added to its front door later. " + src("aai_corkagh_house", "archiseek_corkagh"),
+    "The house was built into the river’s water. Channels taken off the Camac run round the back and the front of the farm buildings, the site of the house and the lawn, almost like a moat, with several stone bridges over the rear channel. " + src("aai_corkagh_house") + " Clondalkin Camera Club’s film says simply that Corkagh House was built on the Camac, and that its trees, lakes and ponds are its legacy to the park. " + src("ccc_film"),
+    "William Trundell lived at Corkagh after 1660. In 1703 Lewis Chaigneau, a Huguenot merchant in Dublin, acquired forfeited land here. Thomas Finlay rented the house in 1716 and bought it at auction in Dick’s Coffee House in Skinner’s Row in 1750, and his descendants were linked to it for over two hundred years. " + src("ball", "aai_corkagh_people", "echo_corkagh"),
+    "His son, Colonel John Finlay, was MP for the county from 1776 to 1797 and commanded local militia. In 1803, during Emmet’s rising, he asked the Government to protect the powder mills near Clondalkin. " + src("ball", "echo_corkagh"),
+    "One of the gunpowder makers, Arabin, lived in Corkagh House, and Joyce says that for some years it was the scene of a lot of gaiety. " + src("joyce21") + " South Dublin Libraries’ history of the owners records a sale by John Ladaveze Arabin to Philip Grierson in 1853, through the Incumbered Estates Court, which sits awkwardly with the family story that the house was never sold between 1750 and 1959. " + src("aai_corkagh_people"),
+    "In the 20th century the house passed through the Finlays to the Colleys: Edith Colley had it from 1936 or 1939, and Dudley Colley lived there in the 1950s. It was sold in 1959 or 1960, passed to Captain Cyril Harty and then in 1961 to a stud company, and was pulled down in the 1960s. " + src("aai_corkagh_people", "echo_corkagh", "archiseek_corkagh"),
+    "Dublin County Council bought the demesne in the 1980s (1983, by one account) and opened Corkagh Park in 1986; South Dublin County Council has run it since 1994. " + src("wiki_corkagh", "echo_corkagh"),
+    "Photographs of the house are held by South Dublin Libraries; they are not free to reuse, so none is shown here. " + src("echo_corkagh"),
+   ])],
+ "clondalkin": [("The paper mill in pictures", [
+    "In 1912 the paper mills in Clondalkin belonged to the Birmingham firm Kynoch, which also made ammunition. They were the village’s main industry, with neat cottages built for the workers, and N. C. Simpson was the manager. " + src("porter1912", "joyce21"),
+    "The mills were photographed from the air twice. Aerofilms flew over them in 1933, when the works had two chimneys, and Alexander Campbell Morgan in April and June 1956, by which time there was one chimney, a mill pond by the road and stacks of pulp and timber in the yard. A view very like Morgan’s appears in Clondalkin Camera Club’s film. Both sets are still in copyright, so they are linked here rather than shown. " + src("bfa_clond", "nli_morgan_clond", "ccc_film"),
+   ]),
+  ("Sally Park mill", [
+    "The 1937 map shows a second paper mill a short way south-west of the big one, below Sallypark House, with a string of mill ponds beside it. " + src("map_os1937") + " Porter’s directory of 1912 lists people living at Sallypark. " + src("porter1912"),
+    "Clondalkin Camera Club’s film includes a photograph captioned ‘Sally Park Mill, Clondalkin’: a tall stone building covered in ivy, with stepped stone walls of a mill race running past it. " + src("ccc_film") + " We have not yet found a written history of this mill, or when it stopped.",
+   ])],
+}
+for _s in STOPS:
+    _s["sections"] = list(_s["sections"]) + MORE_HISTORY.get(_s["slug"], [])
 # Kilmateed has no photograph yet, so its Rocque extract goes in the picture column beside the text (Jan 2027)
 for _s in STOPS:
     if _s["slug"] == "kilmateed" and not _s["images"]:
@@ -819,6 +909,12 @@ WILDLIFE = [
    "Inland Fisheries Ireland surveyed five places on the Camac in September 2017, from Moneenalion Commons near Baldonnel down to Lansdowne Valley. Brown trout were found at every site and were the commonest fish, with young of the year and fish up to three years old. The biggest, 27.2 cm long, was caught in Corkagh Park. " + src("ifi2017"),
    "Minnows, three-spined sticklebacks and lampreys were found too; the lampreys only in Corkagh Park, which had the most fish of all. " + src("ifi2017"),
    "Fish can still live in the river even through the city, which surprised the council’s drainage engineers. " + src("inq_stories"),
+   "In the film Ripples on the Camac (2026), the fisheries scientist Ken Whelan and local anglers watch wild brown trout rising on a summer evening in Clondalkin Park. They read the size of each fish from the ring it makes on the water. Most are two-year-olds of about 15 to 16 cm. The next age group is 20 to 22 cm, fish of 30 to 35 cm are about four years old, and a few really big ones are five or six. Each big fish keeps its own favourite spot, its lie, and chases smaller trout away from it. The film makes the point that people elsewhere in Europe pay a lot to fish for wild trout like these. " + src("ripples_film"),
+   "The film calls the Camac a limestone brook, like the Rye Water that joins the Liffey at Leixlip: narrow, deeper than it looks and very productive, with enough cover and food for big trout. Trout of six to eight pounds are said to have been taken from it in the past. Much of the Camac is fed by springs, which keep the water cool, so it should cope better with hotter summers than rivers drained for farming. " + src("ripples_film"),
+   "Besides trout, the film names eels, three-spined sticklebacks and minnows (the pinkeens children catch). Minnows are not native: they were brought into Ireland in the 1800s and are now a food for the trout. At dusk the trout feed hard on caddisflies coming back to the water to lay their eggs. There are plenty of young fish, a sign that the trout are breeding, even though the riverbed is short of gravel. " + src("ripples_film"),
+ ]),
+ ("Weirs and fish passage", [
+   "The sluices, weirs and weir boards left over from the mills are still in the river, and the film says they now stop fish moving up and down it. Local anglers once put planks across one channel to raise the water, which had dropped to a trickle. The planks help, but fish can’t get past them, and the flow below them is probably too strong for fish in autumn. Whelan suggests new designs that let fish through, and rebuilding the bed as a series of riffles, glides and pools, so that the whole river can breed fish. " + src("ripples_film"),
  ]),
  ("Water quality", [
    "In 2017 the fisheries scientists rated the four sites from Baldonnel to Yellow Meadows as moderate and Lansdowne Valley as poor. Under the EU Water Framework Directive the river is meant to reach good ecological status by 2027. " + src("ifi2017", "inq_stories"),
@@ -826,6 +922,7 @@ WILDLIFE = [
  ]),
  ("White-clawed crayfish", [
    "The native white-clawed crayfish, a protected and globally threatened species, lived in the Camac. In June 2026 crayfish plague, a disease caused by a water mould, was confirmed in the river at Corkagh Park. Earlier outbreaks in Ireland since 2015 have wiped out the crayfish where they struck. " + src("crayfish"),
+   "In Ripples on the Camac, Ken Whelan says the Camac had a thriving population of native crayfish, with lots of young. That was remarkable given the river’s history of pollution. He says the plague is almost always fatal, but that populations can recover over time, perhaps over decades. " + src("ripples_film"),
    "Anyone who uses the river is asked to clean, check and dry their boots and gear, and to report dead crayfish to the National Parks and Wildlife Service. " + src("crayfish"),
  ]),
  ("Otters", [
@@ -852,7 +949,12 @@ WILDLIFE_PAGE = (f'<article class="wrap page"><header class="page-head"><p class
 # ---- media
 MEDIA = [
  ("Films and radio", [
-  ("Ripples on the Camac (2026)", "https://sdcc.ie/en/news/screen-premier-of-documentary-of-film-on-the-river-camac.html", "A 15-minute film about the river’s wildlife and heritage, by Anne Cleary and Denis Connolly with Ken Whelan and Friends of the Camac, shown with Clondalkin Camera Club’s film The River Camac."),
+  ("Ripples on the Camac (2026), watch on Vimeo", "https://vimeo.com/1229483549", "A 15-minute film about the river’s wildlife and heritage in Clondalkin, by Anne Cleary and Denis Connolly (School of Looking) with the fisheries scientist Ken Whelan and Friends of the Camac."),
+  ("The River Camac (2025), watch on YouTube", "https://www.youtube.com/watch?v=6tGN8wOPD8c", "Clondalkin Camera Club’s 6-minute film on the river’s history and its place in Clondalkin; best photography, Irish Photographic Federation national audio-visual competition 2025."),
+  ("Industry by the River: Kilmainham Mills Dublin", "https://arcadefilm.com/work/documentary/kilmainham", "A 25-minute documentary by Arcade Film for Dublin City Council Culture Company, built on oral histories of the mill. Shown at screenings only; the makers’ page has a short trailer."),
+  ("The Press, The Pubs, The Camac: The Dublin of Con Houlihan (Three Castles Burning podcast, 2021)", "https://threecastlesburning.libsyn.com/the-press-the-pubs-the-camac-the-dublin-of-con-houlihan", "Donal Fallon on Houlihan’s Dublin: the Evening Press, St Patrick’s Athletic, his pubs and the Camac."),
+  ("Castle Island Colossus: Remembering Con (Three Castles Burning, 2025), watch on YouTube", "https://www.youtube.com/watch?v=EEM7QIxviS0", "Recorded at the Mansion House. Includes Houlihan’s walk down Kilmainham Lane and his spot on the Camac Terrace at Richmond Park."),
+  ("Clondalkin Anglers Association film (late 1950s to early 1960s)", "https://www.sdcc.ie/en/events/popular-events/remembering-the-clondalkin-anglers-association.html", "Heritage film by Joe O’Connor and Vincent Hart, shown by Friends of the Camac in August 2026. Not online."),
   ("Is there any future for Clondalkin Paper Mills? (RTÉ Archives)", "https://www.rte.ie/archives/2016/1222/840693-clondalkin-paper-mills-under-threat", "Television report on the threatened paper mill."),
   ("Clondalkin mill sit-in (RTÉ Archives)", "https://www.rte.ie/archives/2017/0124/847281-clondalkin-mill-sit-in", "News report on the workers’ occupation of the paper mill in 1982."),
  ]),
@@ -868,6 +970,12 @@ MEDIA = [
   ("This week in 1982: Clondalkin Paper Mill occupation (The Echo)", "https://www.echo.ie/?p=96071", ""),
   ("Rewind: Swiftbrook Paper Mills (The Echo)", "https://www.echo.ie/?p=119532", ""),
   ("Ardagh calls on government to speed up Camac flood alleviation scheme (Dublin People, December 2025)", "https://dublinpeople.com/news/southside/articles/2025/12/10/aradagh-flood-scheme", ""),
+ ]),
+ ("Writing and exhibitions", [
+  ("Con Houlihan on the Camac and Kilmainham Lane (Three Castles Burning, Instagram)", "https://www.instagram.com/p/DP9ljedDOB9/", "Donal Fallon quotes Houlihan on his walks to Richmond Park, the Camac and the Old Royal Oak."),
+  ("The Dublin Pub by Donal Fallon (The Irish Times extract, October 2025)", "https://www.irishtimes.com/food/drink/2025/10/19/dublin-pubs-book-donal-fallon-con-houlihan-john-b-keane-palace-bar-grogans-flowing-tide/", ""),
+  ("River Camac exhibition, Small Changes, Inchicore (March 2026)", "https://www.instagram.com/p/DVPGhh4DN-e/", "Work by UCD landscape architecture students with Inchicore Environmental."),
+  ("School of Looking: Catchments, the River Camac", "https://www.schooloflooking.org/CATCHMENTS/Camac.html", "The artists’ project page: film, field trips with Clonburris NS and a writing walk with the poet Colm Keegan."),
  ]),
  ("Libraries and archives", [
   ("South Dublin Libraries local studies (Source)", "https://source.southdublinlibraries.ie/", "Photographs and documents on the Clondalkin and Saggart mills."),
@@ -999,16 +1107,21 @@ _MAPSRC += ["map_rocque1756"]
 _LOCALHIST += ["jacob1944"]
 _LOCALHIST += ["barrow1985", "odea1965", "barrow1983", "jacob1945", "dhr1964"]
 _REPORTS = ["ifi2017", "camacfas", "lca", "plan_4392", "courtney_parkgate", "dart_fra"]
+_HERITAGE += ["aai_corkagh_house", "aai_corkagh_people", "archiseek_corkagh", "wiki_corkagh"]
+_NEWS += ["echo_corkagh", "newsgroup_downshire"]
+_LOCALHIST += ["porter1912"]
+_FILMS = ["ripples_film", "sol_camac", "ccc_film", "cleancoasts", "anglers_event", "arcade_mill", "dfh_mill", "tcb_mill", "houlihan", "fallon_pub", "tcb_con", "tcb_colossus", "ucd_exhib", "nli_mason_wheel", "nli_mason_saggart", "nli_morgan_clond", "bfa_clond", "sdl_wheel"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
     return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
-assert set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC)
+assert set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC + _FILMS) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC + _FILMS)
 SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Sources · Draft</p><h1>Sources</h1>
 <p class="dek">Maps, reports and articles about the River Camac, and the books still to read.</p></header>
 <section><h2>Reference and encyclopedia</h2>{_ul(_ONLINE)}</section>
 <section><h2>Heritage records and local studies</h2>{_ul(_HERITAGE)}</section>
 <section><h2>Local history books, journals and groups</h2>{_ul(_LOCALHIST)}</section>
 <section><h2>Newspapers and news</h2>{_ul(_NEWS)}</section>
+<section><h2>Films, social media and exhibitions</h2>{_ul(_FILMS)}</section>
 <section><h2>Reports and surveys</h2>{_ul(_REPORTS)}</section>
 <section><h2>Plaques and signs on the river</h2>{_ul(_SIGNS)}</section>
 <section><h2>Maps</h2>{_ul(_MAPSRC)}<ul class="links plain"><li>River line: © OpenStreetMap contributors.</li>

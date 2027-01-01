@@ -23,6 +23,14 @@
    "source": "https://commons.wikimedia.org/wiki/File:Island_in_Brittas_Lake_-_geograph.org.uk_-_927079.jpg",
    "licence": "CC BY-SA 2.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+   "file": "slademore",
+   "caption": "Slademore, near Brittas",
+   "credit": "Photo: jwd, geograph.org.uk",
+   "source": "https://commons.wikimedia.org/wiki/File:Slademore_near_Brittas_-_geograph.org.uk_-_3549697.jpg",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/"
   }
  ],
  "saggart": [
@@ -59,6 +67,14 @@
    "source": "https://commons.wikimedia.org/wiki/File:Round_Tower_Clondalkin_Dublin_1820.jpg",
    "licence": "public domain",
    "licence_url": ""
+  },
+  {
+   "file": "newenham-clondalkin-1830",
+   "caption": "Clondalkin castle and round tower, engraved for Robert O’Callaghan Newenham’s Picturesque Views of the Antiquities of Ireland (1830)",
+   "credit": "",
+   "source": "https://commons.wikimedia.org/wiki/File:NEWENHAM(1830)_p117_DUBLIN_-_CLONDALKIN_CASTLE_%26_TOWER.jpg",
+   "licence": "public domain",
+   "licence_url": ""
   }
  ],
  "bluebell": [
@@ -79,6 +95,16 @@
    "source": "https://commons.wikimedia.org/wiki/File:Richmond_Barracks,_Dublin.jpg",
    "licence": "public domain",
    "licence_url": ""
+  }
+ ],
+ "corkagh": [
+  {
+   "file": "corkagh-rose-garden",
+   "caption": "The rose garden in Corkagh Park, in the old demesne of Corkagh House",
+   "credit": "Photo: Liam Flag",
+   "source": "https://commons.wikimedia.org/wiki/File:Corkagh_Park_Rose_Garden.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
  ]
 }
