@@ -105,6 +105,12 @@ SOURCES = {
  "ehd_thack": ("‘The Camac in Inchicore-Kilmainham: Small Stream, Mighty River’, walk listing for Heritage Week 2025, European Heritage Days", "https://www.europeanheritagedays.com/fr/node/432408"),
  "thack_talk": ("‘Kilmainham-Inchicore: the routes and networks of Dublin’s south-western suburb’, talk by Francis Thackaberry, Richmond Barracks (August 2024)", "https://www.richmondbarracks.ie/news/kilmainham-inchicore-heritage-group-present-a-talk-for-national-heritage-week/"),
  "plan_4392": ("Planning file 4392/24, Goldenbridge Walk, Inchicore (Dublin City Council), and appeal ACP-323439-25 (An Coimisiún Pleanála, December 2026): Waterways Ireland letter of 9 May 2025, CS Consulting topographical survey and flood risk assessment (2024), Roger Goodwillie ecology screening (2024)", "https://www.pleanala.ie/en-ie/case/323439"),
+ # added 1 Jan 2027 (evening): Old Dublin Society papers read on JSTOR, notes in project files jstor-camac/
+ "barrow1985": ("G. Lennox Barrow, ‘The Knights Hospitaller of St. John of Jerusalem at Kilmainham’, Dublin Historical Record, vol. 38, no. 3 (1985), pp. 108 to 112 (Old Dublin Society)", "https://www.jstor.org/stable/30100662"),
+ "odea1965": ("Laurence O’Dea, ‘The Hospitals of Kilmainham’, Dublin Historical Record, vol. 20, no. 3/4 (1965), pp. 82 to 99 (Old Dublin Society)", "https://www.jstor.org/stable/30083962"),
+ "barrow1983": ("Lennox Barrow, ‘The Franchises of Dublin’, Dublin Historical Record, vol. 36, no. 2 (1983), pp. 68 to 80 (Old Dublin Society)", "https://www.jstor.org/stable/30100733"),
+ "jacob1945": ("W. J. Jacob, ‘Grand Canal Bridges’, Dublin Historical Record, vol. 7, no. 4 (1945), pp. 153 to 154 (Old Dublin Society)", "https://www.jstor.org/stable/30082519"),
+ "dhr1964": ("‘Old Rivers of Dublin’, editorial, Dublin Historical Record, vol. 19, no. 4 (1964), p. 103 (Old Dublin Society)", "https://www.jstor.org/stable/30083953"),
  "map_os1937": ("Ordnance Survey six-inch map, 1937 edition, on Dublin Historic Maps (courtesy OpenStreetMap Ireland and Brian Hollinshead)", "https://www.dublinhistoricmaps.ie/"),
  "map_dcla1908": ("Ordnance Survey 1:1056 city sheets XVIII.55 (1909) and XVIII.65 (1908), surveyed 1837, revised 1907, annotated by the Dublin Corporation Waterworks Department. Dublin City Library and Archive, WW/12/18 (photographed December 2026)", ""),
  "map_os1912": ("Ordnance Survey six-inch map of the city, 1912, on Dublin Historic Maps (courtesy Morrough Lacey)", "https://www.dublinhistoricmaps.ie/"),
@@ -461,6 +467,33 @@ ON_FILM = {
 }
 for _s in STOPS:
     _s["sections"] = list(_s["sections"]) + ON_FILM.get(_s["slug"], [])
+
+# ---- From the Old Dublin Society's journal, Dublin Historical Record (read on JSTOR 1 Jan 2027, Mark's account;
+# notes in project files jstor-camac/). Paraphrased; where the scan was unclear, the text says so.
+DHR_CAMAC = {
+ "bluebell": [("When the river was poisoned", [
+    "In 1964 the Old Dublin Society’s journal joined the anglers’ complaints about Dublin’s rivers. The ‘old Camac’, it said, had once been a good fishing river for many miles of its Dublin reaches, but chemical waste from factories had left much of it ‘pretty useless for fishing’. " + src("dhr1964"),
+   ])],
+ "inchicore": [("A bridge with the same name", [
+    "Not every Camac in Dublin is the river. Camac Bridge, which carries the road to Crumlin over the Grand Canal at Dolphin’s Barn, was built in 1791 and named after Turner Camac, one of the canal company’s directors. Locals called it Dolphin’s Barn Bridge, a name that first belonged to the bridge over the Poddle at the foot of Cork Street. " + src("jacob1945"),
+   ])],
+ "kilmainham": [("The Knights between two rivers", [
+    "Writing in the Old Dublin Society’s journal in 1985, Lennox Barrow points out that the Knights Hospitaller chose a strong place: the gravel ridge between the Camac and the Liffey, just west of the city. In 1360 Edward III said it was well placed for holding back the king’s Irish enemies. Strongbow’s grant, of about 1174, ran along the south bank of the Liffey from the mouth of the Camac west to Palmerstown. " + src("barrow1985"),
+    "The Knights’ castle stood a little west of the Royal Hospital. A map of 1656 shows it already in ruins, with its main gate in the south wall, looking across the Camac to a cluster of houses marked as Kilmainham town, probably where Old Kilmainham is now. Barrow places St John’s Well in the north-west corner of Bully’s Acre, and, like Laurence O’Dea before him, says the name Bully’s Acre comes from the ‘Bayl-yard’, the acre in the charge of the Knights’ bailiff. " + src("barrow1985", "odea1965"),
+    "Before the Reformation the Prior of Kilmainham had a mill of his own on the Camac. " + src("jacob1944"),
+   ]),
+  ("A king caught bathing", [
+    "Laurence O’Dea’s paper on the hospitals of Kilmainham (1965) tells the story of 1171, when Ruaidrí Ua Conchobair, the last High King, camped at Kilmainham and blockaded Strongbow in Dublin. The Normans broke out and routed the camp, and the king got away with no clothes on, because he had been bathing in the Liffey or in the Camac. O’Dea adds that Kilmainham lies between two rivers, and that Nathaniel Burton, the Royal Hospital’s historian, gave the Camac an older name meaning ‘young crooked stream’. " + src("odea1965"),
+    "O’Dea also says the Cross of Kilmainham, in Bully’s Acre, once marked the edge of the city’s liberties, and that when it was set up again about 1797 Viking coins and a sword were dug up beside it. " + src("odea1965"),
+   ]),
+  ("Bow Bridge and the Lord Mayor’s ride", [
+    "Bow Bridge was already standing by 1488. In the Riding of the Franchises that year the Lord Mayor’s party rode down to it and through one of its arches, along the water of the Camac. " + src("jacob1944"),
+    "In 1603, Lennox Barrow found, the riders came down Murdering Lane from Old Kilmainham to the Camac at Bow Bridge, then followed the east bank to the next ford and on to the great meadow of Christ Church, roughly where Heuston Station and part of the brewery are now. There they pitched tents and the mayor dined. The water where the Camac met the Liffey was then ‘quite extensive’, and they crossed the Camac by boat on their way to the old ford at Islandbridge. " + src("barrow1983"),
+    "In 1692 the bridge saw a brawl. As the city swordbearer passed under its arch, a man called Isaac Davys stood on the far side swearing he would beat his brains out, and threw stones at him. Davys slipped away, then reappeared on the Royal Hospital wall with a large stone, backed by soldiers from the hospital with guns, swords and half-pikes. An alderman got round through a stile and pushed him off the wall, the Lord Mayor, Sir Michael Mitchell, leapt the wall sword in hand, and after an hour a troop of horse arrived and drove the crowd away. No one was hurt. The officer in charge, Captain Sankey, later told the city assembly that old servants of the hospital had told him the city sword must not pass through its grounds. " + src("barrow1983"),
+   ])],
+}
+for _s in STOPS:
+    _s["sections"] = list(_s["sections"]) + DHR_CAMAC.get(_s["slug"], [])
 
 PHOTO_CREDIT = "Photo: Mark Finegan, December 2026."
 PHOTOS = json.load(open(os.path.join(RIVER_DIR, "photos.json"), encoding="utf-8"))   # Mark's walk, 30 Dec 2026
@@ -1072,6 +1105,7 @@ _ONLINE += ["wiki_heuston"]
 _HERITAGE += ["dia_wood", "niah_heuston", "niah_quay", "ballyknockan"]
 _MAPSRC += ["map_rocque1756"]
 _LOCALHIST += ["jacob1944"]
+_LOCALHIST += ["barrow1985", "odea1965", "barrow1983", "jacob1945", "dhr1964"]
 _REPORTS = ["ifi2017", "camacfas", "lca", "plan_4392", "courtney_parkgate", "dart_fra"]
 _HERITAGE += ["aai_corkagh_house", "aai_corkagh_people", "archiseek_corkagh", "wiki_corkagh"]
 _NEWS += ["echo_corkagh", "newsgroup_downshire"]
