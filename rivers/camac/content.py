@@ -63,6 +63,22 @@ SOURCES = {
  "boards_lambs": ("‘Fruitfield & Lambs’, memories of the factory posted on boards.ie", "https://www.boards.ie/discussion/2055671873/fruitfield-lambs"),
  "exc_drim": ("Eoin Sullivan, Drimnagh Castle, Drimnagh, excavation report 04E1673, excavations.ie", "https://excavations.ie/report/2006/Dublin/0015340/"),
  "echo_heritage": ("William O’Connor, ‘River heritage: a living thing with a past, present and future’, The Echo", "https://www.echo.ie/?p=111106"),
+ # added 1 Jan 2027: local history sources
+ "joyce20": ("Weston St John Joyce, The Neighbourhood of Dublin (1912; 3rd ed. 1921), ch. 20: Jobstown, Mount Seskin and the Tallaght Hills", "https://chaptersofdublin.ie/Neighbourhood/chapter20.html"),
+ "joyce21": ("Weston St John Joyce, The Neighbourhood of Dublin (1912; 3rd ed. 1921), ch. 21: Ballymount, Clondalkin, the Corkagh Powder Mills", "https://chaptersofdublin.ie/Neighbourhood/chapter21.html"),
+ "joyce22": ("Weston St John Joyce, The Neighbourhood of Dublin (1912; 3rd ed. 1921), ch. 22: Saggart, Rathcoole, Newcastle and Celbridge", "https://chaptersofdublin.ie/Neighbourhood/chapter22.html"),
+ "joyce33": ("Weston St John Joyce, The Neighbourhood of Dublin (1912; 3rd ed. 1921), ch. 33: Kilmainham, Chapelizod, Palmerston, Lucan and Esker", "https://chaptersofdublin.ie/Neighbourhood/chapter33.html"),
+ "brittas_hist": ("‘The History of Brittas’, Brittas Community website", "https://brittascommunity.com/history-of-brittas-community"),
+ "ball_drim": ("F. Elrington Ball, A History of the County Dublin, part 4 (1906): the parish of Drimnagh", "https://chaptersofdublin.ie/ball1-6/Ball4/ball4.12.htm"),
+ "corkagh_blog": ("‘Gunpowder mills’, Corkagh Snapshots blog (February 2009)", "https://corkagh.blogspot.com/2009/02/gunpowder-mills.html"),
+ "niah_kilbr": ("Kilmainham Bridge, South Circular Road, National Inventory of Architectural Heritage, reg. 50080059", "https://www.buildingsofireland.ie/buildings-search/building/50080059/kilmainham-bridge-south-circular-road-kilmainham-dublin-8-dublin"),
+ "exc_kearns": ("Claire Walsh, Kearn’s Place, Kilmainham, test excavation 03E0251 (2003), excavations.ie", "https://excavations.ie/?p=55629"),
+ "ih_bow": ("Bow Bridge over the Cammock, site listing DU01222, IrishHistory.com (2026)", "https://irishhistory.com/?p=60638"),
+ "mcnally_well": ("Frank McNally, ‘All Well and Good’, An Irish Diary, The Irish Times (14 May 2026)", "https://www.irishtimes.com/opinion/an-irish-diary/2026/05/14/all-well-and-good-frank-mcnally-on-the-holy-and-unholy-waters-of-kilmainham/"),
+ "jackson1950": ("Val. Jackson, ‘The Glib Water and Colman’s Brook’, Dublin Historical Record, vol. 11 (1950), pp. 17 to 28 (Old Dublin Society)", "https://www.jstor.org/stable/30083932"),
+ "obrennan1940": ("Lily M. O’Brennan, ‘Little Rivers of Dublin’, Dublin Historical Record, vol. 3, no. 1 (1940), pp. 19 to 25 (Old Dublin Society)", "https://www.jstor.org/stable/30083879"),
+ "ehd_thack": ("‘The Camac in Inchicore-Kilmainham: Small Stream, Mighty River’, walk listing for Heritage Week 2025, European Heritage Days", "https://www.europeanheritagedays.com/fr/node/432408"),
+ "thack_talk": ("‘Kilmainham-Inchicore: the routes and networks of Dublin’s south-western suburb’, talk by Francis Thackaberry, Richmond Barracks (August 2024)", "https://www.richmondbarracks.ie/news/kilmainham-inchicore-heritage-group-present-a-talk-for-national-heritage-week/"),
  "map_os1937": ("Ordnance Survey six-inch map, 1937 edition, on Dublin Historic Maps (courtesy OpenStreetMap Ireland and Brian Hollinshead)", "https://www.dublinhistoricmaps.ie/"),
  "map_os1912": ("Ordnance Survey six-inch map of the city, 1912, on Dublin Historic Maps (courtesy Morrough Lacey)", "https://www.dublinhistoricmaps.ie/"),
  "map_rocque": ("John Rocque, An Actual Survey of the County of Dublin, 1760, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
@@ -263,13 +279,13 @@ STOPS = [
    ]),
    ("Bow Bridge", [
     "Below the mill the river passes under Bow Bridge, where Bow Lane West crosses it on its way to Heuston. Much of it here is culverted. " + src("wiki", "wiki_inch"),
-    "Bow Bridge once marked the western edge of the city of Dublin. Neither the bridge nor Bow Lane is on the earliest maps, because they lay outside the city gates; the lane first appears on John Rocque’s map of 1756. The lane’s name may come from its crooked line. " + src("thack", "bowlane"),
+    "Bow Bridge once marked the western edge of the city of Dublin. Neither the bridge nor Bow Lane is on the earliest maps of the city, because they lay outside the city gates (though see the Down Survey below); the lane first appears on John Rocque’s map of 1756. The lane’s name may come from its crooked line. " + src("thack", "bowlane"),
    ]),
    ("Floods in 2011", [
     "In October 2011 the Camac burst its banks and flooded the streets between the river and Old Kilmainham, including Lady’s Lane, Kearn’s Place and Shannon Terrace. Some people nearly lost their lives. " + src("inq_fas"),
    ]),
   ],
-  flag="When Bow Bridge itself was built is still not known. Exactly where the Hibernian Mills stood on the river, and whether any part survives, also needs a source, as does whether the 1852 Hibernia Mills were the same business. They were not Kilmainham Mill, which dates from about 1800 to 1820."),
+  flag="When Bow Bridge was first built is still not known. Exactly where the Hibernian Mills stood on the river, and whether any part survives, also needs a source, as does whether the 1852 Hibernia Mills were the same business. They were not Kilmainham Mill, which dates from about 1800 to 1820."),
  dict(slug="heuston", name="Heuston and the Liffey", place="Heuston", lat=53.347, lon=-6.29261,
   teaser="The Camac’s last stretch runs in a culvert under Heuston Station into the Liffey.",
   brief="Under the station and into the Liffey.",
@@ -313,6 +329,80 @@ SWEENEY_CAMAC = {
 }
 for _s in STOPS:
     _s["sections"] = list(_s["sections"]) + SWEENEY_CAMAC.get(_s["slug"], [])
+
+# ---- More background from local history sources (1 Jan 2027, Mark asked): Weston St John Joyce's
+# The Neighbourhood of Dublin and Ball's History of the County Dublin (both on chaptersofdublin.ie),
+# the Brittas community history, the Corkagh Snapshots blog, the Old Dublin Society's Dublin Historical
+# Record (read on JSTOR, notes in project files jstor-poddle/), NIAH, excavations.ie and The Irish Times.
+# Paraphrased; where a source is local tradition or unsourced, the text says so.
+LOCAL_HISTORY = {
+ "mount-seskin": [("The name and the old coach road", [
+    "Weston St John Joyce, writing in 1912, says Mount Seskin is properly Mone Seskin, the bog of the seskin or marsh, the form found on older maps. The house of that name, with a belfry, stood beside the old coach road to Blessington, which was the only way south until the new road through the Slade of Saggart was made, by his reckoning over a hundred years before. " + src("joyce20"),
+    "The Brittas community’s own history adds that Charles Bianconi’s coaches ran to Blessington by Boherboy, the Slade and Brittas, until robberies by highwaymen drove them back for a time to the steep climb over Mount Seskin; Downshire Bridge over the Camac was built for the older road. The Dublin and Blessington Steam Tramway passed this way from 1888 until its last trains on 31 December 1932. " + src("brittas_hist"),
+   ]),
+  ("Brittas in local history", [
+    "The same history gives the name Brittas as the Irish Briotás, borrowed from Old French: a timber palisade, the kind once built round a motte or castle. " + src("brittas_hist"),
+    "It says John McDonnell bought 47 acres at Brittas from the Dowling family in 1847, during the Famine, lined the banks of his new ponds with granite from Ballyknockan and fitted sluice gates to send water to his mill. The old name of the ground was the Bog Larkin, and the small island in the pond is said, on the word of the archaeologist Geraldine Stout, to be the only crannog in County Dublin. " + src("brittas_hist"),
+    "It also says the name Camac first turns up in the records in an 1836 lawsuit against a Mr Bennett of Aughfarrell, when the Slade Mór was dug, and tells a story that the diggers were paid in ‘Cammack halfpence’. Since Sweeney finds the Camoke as early as 1488, that can only be the first time the name appears in the local papers, not its first use. " + src("brittas_hist", "sweeney"),
+    "The Brittas history places Brian Boru’s victory over the Norse of Dublin and the men of Leinster in 999, at Glen Mama, in the Slade of Saggart, and says Fiach Mac Hugh O’Byrne raided down the Slade in the 1590s, burning outposts at Saggart, Tallaght and Crumlin. " + src("brittas_hist"),
+   ])],
+ "saggart": [("Saint Moshacra’s house", [
+    "Joyce gives the story of the name. Saint Moshacra founded a monastery here about the end of the 7th century, called Teach Sacra, Moshacra’s house; over time that became Tassaggard and then Saggart. The Martyrology of Tallaght keeps his feast on 3 March. " + src("joyce22"),
+    "Saggart was one of the four royal manors of County Dublin, and on the edge of the Pale. Joyce records raids by the O’Byrnes and O’Tooles in 1312, a reward of 100 shillings in 1359 to two men who recovered stolen goods from raiders, and a gold ring worth £40 dug up in 1387 between Saggart and Rathcoole. In his day a small ruined castle stood across the road from the paper mills, and people still spoke of going ‘to Saggart to pick blackberries’. " + src("joyce22"),
+   ]),
+  ("The mill wheel", [
+    "According to the Brittas history, McDonnell built the Upper Mill on the site of the older Saggart mill. Its water wheel, made by J. and R. Mallet of Dublin, gave about 50 to 55 horsepower. The Drury family took the mill over in 1880, and the wheel was later replaced by electric power. " + src("brittas_hist"),
+    "Joyce also mentions a fight in January 1642, in the war of the 1640s, where the Naas road crossed ‘the Slade river’ half a mile north-east of Rathcoole. He uses the name Slade river for the Camac, but that crossing lies west of where the Camac meets today’s Naas Road, so he may mean a different stream. " + src("joyce22", "joyce21"),
+   ])],
+ "kilmateed": [("Huguenots, charcoal and rent in gunpowder", [
+    "A local blog on Corkagh tells how the powder mills began. Lewis Chaigneau, a merchant from a French Huguenot family, bought the land that became the Corkagh estate in 1703, and leased its south-western corner to the Gruebers, another Huguenot family who had powder mills in England. Building began in 1716. Part of the yearly rent, the blog says, was paid in gunpowder, and the hazel and alder on the wet ground gave the charcoal. " + src("corkagh_blog"),
+    "After the mills stopped in 1815 the land went back to the Finlays of Corkagh, and the family turned one mill to threshing and cleaning corn; one account has its wheel still turning in the 1940s. When the Colleys sold Corkagh in 1959 they kept the Kilmateed lands. " + src("corkagh_blog") + " The threshing mill fits what Samuel Lewis saw in 1837. " + src("lewis_clon"),
+    "In Joyce’s time the ruins covered 15 to 20 acres, and some of the old mill buildings were in use as hay sheds and cattle shelters. He dates a set of nine mills to 1783. " + src("joyce21"),
+   ])],
+ "clondalkin": [("The explosion of 1787", [
+    "Joyce gives the fullest account of the explosion. In April 1787 at least 260 barrels of powder went up. The mill was torn from its foundations, blocks of masonry weighing tons were thrown five or six fields, one of them landing near the village, and the fish in the mill ponds were killed. " + src("joyce21"),
+    "Exshaw’s Magazine reported on 25 April 1787 that two men were killed and many houses damaged, and that the shock brought down a stack of chimneys on Usher’s Quay in the city. It named the owner as Councillor Caldbeck. " + src("joyce21"),
+    "An earlier explosion, in 1733, had hurt several people, and Joyce says a third set of mills was built around 1800. " + src("joyce21"),
+   ])],
+ "drimnagh": [("The castle, its moat and its mills", [
+    "Elrington Ball’s history of the parish (1906) says Drimnagh Castle’s moat was fed by a stream called the Bluebell. When Wolfran Barnewall put his lands in trust in 1435 they included three houses, two mills and a dovecot, and around 1482 Drimnagh was one of the principal castles of the county, with a mill and mill race counted among its important possessions. " + src("ball_drim"),
+    "In 1727 the Drimnagh estate was sold to Henry, Earl of Shelburne. " + src("ball_drim") + " The Shelburne estates passed to the family who became Marquesses of Lansdowne, which would explain why Lewis found the castle belonging to the Marquess in 1837 and why the valley is called Lansdowne. " + src("lewis_drim"),
+   ])],
+ "kilmainham-mill": [("Kilmainham Bridge", [
+    "Kilmainham Bridge, which carries the South Circular Road over the Camac beside the mill, is a single round arch of local limestone with granite coping, built about 1770. It is on Rocque’s map of 1773 and is named Kilmainham Bridge on the first Ordnance Survey map. " + src("niah_kilbr"),
+   ])],
+ "kilmainham": [("Under Kearn’s Bridge", [
+    "A test dig at Kearn’s Place on the north bank in 2003 found about 1.4 m of river silt holding 18th- or early 19th-century pottery, a sign of how often the Camac spread over this ground. A bridge at Kearn’s Place is shown on maps of 1655 to 1656, though the bridge there now is modern. Nothing medieval has yet been found in the old village. " + src("exc_kearns"),
+   ]),
+  ("Bow Bridge on the Down Survey", [
+    "A bridge labelled ‘Bowe bridge’ is on the Down Survey map of 1655 to 1656 and again on Taylor’s survey of Kilmainham of 1671, where the city boundary crossed the Camac, according to a site listing on IrishHistory.com. The bridge there now is modern. " + src("ih_bow"),
+   ]),
+  ("St John’s Well and Bully’s Acre", [
+    "On the ridge above the river, beside the Royal Hospital, lay Bully’s Acre, once Dublin’s main burial ground. It was closed after the cholera of 1832, when about 3,200 people were buried there in six months. " + src("joyce33"),
+    "Nearby was St John’s Well, the goal of a midsummer pilgrimage on St John’s Day, 24 June. In 1538 Bishop Staples preached against the gatherings, and in 1710 the Irish House of Commons called them ‘dangerous, tumultuous and unlawful assemblies’. " + src("joyce33") + " A French traveller in the 1790s saw pilgrims going barefoot, touching the stones and pouring the water on their ailments. The pilgrimage ended after 1832, the railway into Kingsbridge was later cut through the ground, and the well’s stone surround now stands in the garden of St James’s Church near the brewery. " + src("mcnally_well"),
+   ]),
+  ("A western gateway", [
+    "The local historian Francis Thackaberry describes Kilmainham and Inchicore as Dublin’s western gateway: the meeting of the Camac and the Liffey drew monks, Vikings and Norman knights, and later the roads, canal and railway to the west and south turned a semi-rural district into the city’s main industrial suburb. " + src("thack_talk") + " His walks count four mills on the Camac between Lansdowne Valley and Bow Bridge, one of them among the largest woollen mills in Ireland and another Arthur Guinness’s flour mill. " + src("ehd_thack"),
+   ])],
+ "heuston": [("An older channel to the city?", [
+    "The Camac is one of the ‘little rivers’ crossed in the Riding of the Franchises of 1603, when the Lord Mayor rode the city’s bounds. " + src("obrennan1940"),
+    "In the Old Dublin Society’s journal in 1950 the engineer Val. Jackson looked at Colman’s Brook, a culverted stream that ran about 600 feet parallel to Cook Street to the Liffey and is first mentioned in 1406. He argued that it was the end of a conduit older than the Normans, fed from the Camac by way of the ‘Crockers’ Stream’ near St James’s Gate, rather than from the Poddle. That is his reading of the evidence, not something the records state. " + src("jackson1950"),
+   ])],
+}
+for _s in STOPS:
+    _s["sections"] = list(_s["sections"]) + LOCAL_HISTORY.get(_s["slug"], [])
+_EXTRA_FLAGS = {
+ "mount-seskin": " Much of the Brittas detail (the crannog, the 1836 lawsuit, the ‘Cammack halfpence’, Glen Mama in the Slade) is from the Brittas community history, which gives few sources; where Glen Mama was fought is argued over by historians.",
+ "saggart": " Whether Joyce’s 1642 fight on ‘the Slade river’ was on the Camac is not clear. The Upper Mill wheel details are from the Brittas community history, not yet checked.",
+ "kilmateed": " The Chaigneau lease, the rent paid in gunpowder and the 1940s wheel come from a local blog that cites no sources. Joyce’s 1783 for nine mills differs from the 1716 start in the other sources: he may mean a rebuilding.",
+ "clondalkin": " Joyce puts the 1787 explosion at the Corkagh mills; Ball and South Dublin Libraries put Caldbeck’s mill near the village, where the Mill Shopping Centre is now.",
+ "drimnagh": " That the Lansdowne name came through the Shelburne purchase is our reading of Ball and Lewis, not stated by either.",
+ "kilmainham": " The Down Survey ‘Bowe bridge’ is from an IrishHistory.com listing and has not been checked on the Down Survey map itself.",
+ "heuston": " Jackson’s Camac origin for Colman’s Brook is his argument, not proven.",
+}
+for _s in STOPS:
+    if _s["slug"] in _EXTRA_FLAGS:
+        _s["flag"] = ((_s.get("flag") or "").strip() + _EXTRA_FLAGS[_s["slug"]]).strip()
 
 PHOTO_CREDIT = "Photo: Mark Finegan, December 2026."
 PHOTOS = json.load(open(os.path.join(RIVER_DIR, "photos.json"), encoding="utf-8"))   # Mark's walk, 30 Dec 2026
@@ -380,7 +470,6 @@ OLD_MAPS = {
     "Some of the mill ponds and races taken off the Camac here still hold water. Some of the mill buildings survive, others are gone, and the chimney has been restored. " + src("echo_heritage"),
    ])],
  "kilmateed": [("On the old maps", [
-    _mapfig("kilmateed-1760", "‘Powder Mills’ beside the Camac at Corkagh and Kilmateed on John Rocque’s map of County Dublin, 1760"),
     "John Rocque’s survey of County Dublin, made in 1760 while the gunpowder trade was at its height, writes ‘Powder Mills’ along the river just below the walled gardens of Corkagh. " + src("map_rocque"),
     "Samuel Lewis wrote in 1837 that the gunpowder mills in the demesne of Little Corkagh, set up about a century before, had stood idle since 1815, and that one of them had been turned into a mill for threshing and cleaning corn, able to handle 100 barrels a day. " + src("lewis_clon"),
    ])],
@@ -442,6 +531,11 @@ OLD_MAPS = {
 }
 for _s in STOPS:
     _s["sections"] = list(_s["sections"]) + OLD_MAPS.get(_s["slug"], [])
+# Kilmateed has no photograph yet, so its Rocque extract goes in the picture column beside the text (Jan 2027)
+for _s in STOPS:
+    if _s["slug"] == "kilmateed" and not _s["images"]:
+        _s["images"] = [("camac/maps/kilmateed-1760", "‘Powder Mills’ beside the Camac at Corkagh and Kilmateed on John Rocque’s map of County Dublin, 1760. "
+                         "North is at the top; the river’s line today is drawn in light blue, which can sit off the river on this older, less accurate map. " + _MAPCREDIT["1760"])]
 
 UNDER = {"heuston"}   # stops where the river runs underground (dotted line on the walk)
 
@@ -451,11 +545,30 @@ def _stop_li(s):
     return (f'<li{under}><a href="{s["slug"]}.html"><span class="n">{s["n"]:02d}</span>'
             f'<span class="t"><strong>{esc(s["name"])}</strong><em>{esc(s["place"])}</em>'
             f'<span class="d">{esc(s["teaser"])}</span></span></a></li>')
+# A picture for each stop down the side of the walk (Mark, 1 Jan 2027, as on the Poddle's walk page):
+# the stop's lead picture, linked to its page, with a short credit. Other people's pictures are the
+# black-and-white Commons copies and old-map extracts already used on the stop pages.
+def _pic_credit(img):
+    f = img[0]
+    if f.startswith("camac/photos/"):
+        return "Photo: Mark Finegan"
+    if f.startswith("camac/maps/"):
+        return "Map: " + {"1760": "John Rocque, 1760", "1816": "John Taylor, 1816", "1912": "Ordnance Survey, 1912",
+                          "1937": "Ordnance Survey, 1937"}[f.rsplit("-", 1)[1]] + ", Dublin Historic Maps"
+    links = img[2] if len(img) > 2 else []
+    return ", ".join(t for t, u in links)
+def _stop_pic(s):
+    if not s["images"]:
+        return ""
+    img = s["images"][0]
+    alt = img[1].split(". ")[0]
+    return (f'<li><a href="{s["slug"]}.html"><figure class="fig"><img class="th" src="img/{img[0]}.jpg" alt="{esc(alt)}" loading="lazy">'
+            f'<figcaption><strong>{s["n"]:02d} {esc(s["name"])}</strong><span>{esc(_pic_credit(img))}</span></figcaption></figure></a></li>')
 WALK = f'''<div class="wrap page"><header class="page-head"><p class="kicker">The river walk · Draft</p><h1>Mount Seskin to the Liffey, stop by stop</h1>
 <p class="dek">The Camac rises on Mount Seskin in the Dublin Mountains and runs about 23 km to the Liffey at Heuston. Here it is as a single line, from the hills through Saggart and Clondalkin to the city, in twelve stops. The <a href="map.html">map</a> shows the same stops on today’s streets, with old maps underneath, and <a href="planning.html">the planning files</a> add facts about the river today.</p></header>
 <div class="walk-grid"><ol class="line">{"".join(_stop_li(s) for s in STOPS)}</ol>
-<div class="walk-maps"><p class="note">Solid line: the river in the open. Dotted: underground.</p>
-<p class="xlink"><a href="map.html">Open the map →</a></p></div></div></div>'''
+<div class="walk-maps walk-pics"><p class="note">Solid line: the river in the open. Dotted: underground. <a href="map.html">Open the map →</a></p>
+<ul class="pic-grid">{"".join(_stop_pic(s) for s in STOPS)}</ul></div></div></div>'''
 
 # ---- home
 HOME = f'''<section class="hero water"><div class="wrap hero-in"><div class="hero-text">
@@ -822,15 +935,19 @@ _MAPSRC = ["map_rocque", "map_taylor", "map_os1912", "map_os1937"]
 _ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas", "drimcastle", "bowlane", "guinness2", "hibernia", "logainm_robin"]
 _HERITAGE = ["day_fruitfield", "lewis_drim", "lewis_clon", "lewis_kil", "lewis_sag", "niah_holly", "exc_drim", "sweeney", "niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
 _NEWS = ["boards_lambs", "echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
+_LOCALHIST = ["joyce20", "joyce21", "joyce22", "joyce33", "ball_drim", "jackson1950", "obrennan1940", "brittas_hist", "corkagh_blog", "thack_talk", "ehd_thack", "ih_bow"]
+_HERITAGE += ["niah_kilbr", "exc_kearns"]
+_NEWS += ["mcnally_well"]
 _REPORTS = ["ifi2017", "camacfas", "lca"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
     return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
-assert set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS + _MAPSRC) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _NEWS + _REPORTS + _SIGNS + _MAPSRC)
+assert set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC) == set(SOURCES), set(SOURCES) - set(_ONLINE + _HERITAGE + _LOCALHIST + _NEWS + _REPORTS + _SIGNS + _MAPSRC)
 SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p class="kicker">Sources · Draft</p><h1>Sources</h1>
 <p class="dek">Maps, reports and articles about the River Camac, and the books still to read.</p></header>
 <section><h2>Reference and encyclopedia</h2>{_ul(_ONLINE)}</section>
 <section><h2>Heritage records and local studies</h2>{_ul(_HERITAGE)}</section>
+<section><h2>Local history books, journals and groups</h2>{_ul(_LOCALHIST)}</section>
 <section><h2>Newspapers and news</h2>{_ul(_NEWS)}</section>
 <section><h2>Reports and surveys</h2>{_ul(_REPORTS)}</section>
 <section><h2>Plaques and signs on the river</h2>{_ul(_SIGNS)}</section>
@@ -840,7 +957,9 @@ SOURCES_PAGE = f'''<div class="wrap page narrow"><header class="page-head"><p cl
 <section><h2>Still to read</h2><ul class="links plain"><li>Joseph W. Doyle, Ten Dozen Waters: The Rivers and Streams of County Dublin, and P. G. Hoare (1976) on the Slade meltwater channel, as cited by Wikipedia</li>
 <li>South Dublin Libraries’ local studies: the Swiftbrook and Clondalkin paper mill histories</li>
 <li>Dublin City Library and Archive: Kilmainham Township minutes (1868 to 1900), sewer and culvert maps for Kilmainham, Inchicore and Heuston, and reports on the Camac floods</li>
-<li>Dublin City Council, Kilmainham Mill conservation plan (2002)</li></ul></section></div>'''
+<li>Dublin City Council, Kilmainham Mill conservation plan (2002)</li>
+<li>Old Dublin Society, Dublin Historical Record: articles on Kilmainham, Inchicore and Clondalkin (on JSTOR, needs a sign-in)</li>
+<li>Dermot Looney, Saints Rising (St Patrick’s Athletic and Inchicore), and the Three Castles Burning podcast episode on it (November 2022)</li></ul></section></div>'''
 
 # ---- map: the same map code as the Poddle map (map.js): river line, 12 stops, planning files and old maps.
 # river.json: OpenStreetMap ways named "Camac" (fetched 27 Dec 2026), plus the unnamed stream that links the

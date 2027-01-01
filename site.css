@@ -757,3 +757,11 @@ sup.fn .fn-sep { color: var(--muted); }
 .history-chart .pk { fill: var(--river); stroke: var(--sheet); stroke-width: 1.5; }
 .history-chart .pl { fill: var(--ink); }
 .history figcaption { margin-top: 6px; }
+/* Camac walk: a picture for each stop down the side (Jan 2027) */
+.walk-pics { position: static; }
+.pic-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pic-grid a { color: inherit; text-decoration: none; }
+.pic-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; height: auto; }
+.pic-grid figcaption { display: grid; gap: 2px; font-size: .74rem; }
+.pic-grid figcaption strong { color: var(--ink, inherit); font-size: .82rem; }
+.pic-grid a:hover strong, .pic-grid a:focus-visible strong { text-decoration: underline; }
