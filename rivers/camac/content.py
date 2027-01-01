@@ -83,6 +83,15 @@ SOURCES = {
  "map_dcla1908": ("Ordnance Survey 1:1056 city sheets XVIII.55 (1909) and XVIII.65 (1908), surveyed 1837, revised 1907, annotated by the Dublin Corporation Waterworks Department. Dublin City Library and Archive, WW/12/18 (photographed December 2026)", ""),
  "map_os1912": ("Ordnance Survey six-inch map of the city, 1912, on Dublin Historic Maps (courtesy Morrough Lacey)", "https://www.dublinhistoricmaps.ie/"),
  "map_rocque": ("John Rocque, An Actual Survey of the County of Dublin, 1760, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
+ "map_rocque1756": ("John Rocque, An Exact Survey of the City and Suburbs of Dublin, 1756, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
+ # added 1 Jan 2027: building Kingsbridge (Heuston) station
+ "wiki_heuston": ("Heuston station, Wikipedia (dates from W. J. Jacob, ‘Kingsbridge Terminus’, Dublin Historical Record, vol. 6 no. 3, 1944, and the Registry of Deeds)", "https://en.wikipedia.org/wiki/Heuston_station"),
+ "dia_wood": ("Sancton Wood, Dictionary of Irish Architects 1720 to 1940 (Irish Architectural Archive)", "https://www.dia.ie/architects/view/5712/wood,+sancton+"),
+ "ballyknockan": ("‘Ballyknockan granite and Dublin’s mid-nineteenth century railway stations’, Blessington heritage pages, Wicklow Heritage", "https://blessington.wicklowheritage.org/places/ballyknockan-granite-and-dublins-mid-nineteenth-century-railway-stations-draft"),
+ "niah_heuston": ("Heuston Station train shed, St John’s Road West, National Inventory of Architectural Heritage, reg. 50080031", "https://www.buildingsofireland.ie/buildings-search/building/50080031/heuston-station-saint-johns-road-west-dublin-8-dublin"),
+ "niah_quay": ("Quay wall at Heuston Station, National Inventory of Architectural Heritage, reg. 50080032, as quoted in ‘Architectural Heritage Designations within the Rail Corridor’, DART+ Programme heritage memo (January 2021)", "https://www.dartplus.ie/getattachment/e26f32cf-7def-4212-96e1-a41db6605ac5/Appendix-B-Heritage-Memo.pdf"),
+ "courtney_parkgate": ("Lisa Courtney and Edmond O’Donovan, Archaeological Assessment Report: No. 42A Parkgate Street (former Hickey’s Fabric Factory), licence 19E0781 (March 2020), An Bord Pleanála case 310567", "https://www.pleanala.ie/publicaccess/EIAR-NIS/310567/EIAR/Volume%203/Appendix%2011.4-%20Archaeological%20Assessment%20Report.pdf"),
+ "dart_fra": ("DART+ South West, Site Specific Flood Risk Assessment (Iarnród Éireann, An Bord Pleanála case 316119, 2023), section 5 (Heuston)", "https://www.pleanala.ie/publicaccess/EIAR-NIS/316119/7%20Flood%20Risk%20Assessment%20Report/Site%20Specific%20Flood%20Risk%20Assessment.pdf"),
  "map_taylor": ("John Taylor, Map of the Environs of Dublin, 1816, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
 }
 def src(*keys):
@@ -287,6 +296,14 @@ STOPS = [
     "When the railway terminus at Kingsbridge, now Heuston, was built in 1846, the Camac was put in a culvert under it. It joins the Liffey just beside the station. " + src("wiki", "mcgill2"),
     "The river is about 55 km long if its tributaries are counted. Two thirds of it is in South Dublin and the rest in the city. " + src("inq_fas"),
    ]),
+   ("Building the station", [
+    "The Great Southern and Western Railway was set up by Act of Parliament in 1844, the year carved on the front of the station. It bought the ground beside Military Road in October 1845, asked for tenders that December, and ran its first trains from Kingsbridge on 4 August 1846. " + src("wiki_heuston", "ballyknockan"),
+    "The London architect Sancton Wood won the competition for the station building, and Sir John MacNeill, the company’s engineer, designed the train shed behind it, an early use of cast iron. The Dictionary of Irish Architects names William Dargan as the contractor; another account says the building itself was put up by Gilbert Cockburn and Son and finished about 1848. " + src("dia_wood", "niah_heuston", "ballyknockan"),
+    "Before the railway the Camac ran in the open here. Rocque’s map of 1756 shows it coming down from Bow Bridge along the foot of the Royal Hospital’s gardens and past the west side of Steevens’ Hospital to the Liffey. At high tide, an archaeological report for the old Hickey’s factory across the river says, the meeting of the two rivers was a broad sheet of water, as seen in eighteenth-century views from the Phoenix Park. The station was built over the Camac’s channel, burying it in the culvert it still runs through. " + src("map_rocque1756", "courtney_parkgate"),
+    "The company built on land that had belonged to the Royal Hospital, between the Master’s Garden and the Liffey. Within a month of the first trains the extra traffic was jamming the hospital’s gateway on Watling Street, so in 1847 the Board of Works took down Francis Johnston’s Richmond Tower there and rebuilt it at the end of the hospital’s west avenue, where it still stands. " + src("sweeney"),
+    "The river comes out under a round granite arch in the quay wall beside the station. The wall is not on the first Ordnance Survey map and was probably built with the station, around 1850; the National Inventory puts the culverting of the Camac at the same time. " + src("niah_quay"),
+    "The culvert is still the main flood risk here. Flood studies for the DART+ South West rail project in 2023 modelled the Camac and the Liffey together at Heuston, and in their most extreme case, a 1-in-1,000-year flood with climate change, water from the Camac reached the station’s terminal building. " + src("dart_fra"),
+   ]),
   ],
   ),
 ]
@@ -419,6 +436,7 @@ _MAPCREDIT = {
  "1912": "Ordnance Survey six-inch map of the city, 1912. From Dublin Historic Maps, courtesy Morrough Lacey",
  "1760": "John Rocque, An Actual Survey of the County of Dublin, 1760. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
  "1816": "John Taylor, Map of the Environs of Dublin, 1816. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
+ "1756": "John Rocque, An Exact Survey of the City and Suburbs of Dublin, 1756. From Dublin Historic Maps, courtesy Andrew Bonar-Law",
 }
 def _jpeg_size(path):
     """Width and height of a JPEG, read from its header (the build runs before Pillow is installed)."""
@@ -435,7 +453,7 @@ def _mapfig(f, cap):
     year = f.rsplit("-", 1)[1]
     w, h = _jpeg_size(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg"))
     return (f'<figure class="fig diagram oldmap"><a href="img/camac/maps/{f}.jpg"><img src="img/camac/maps/{f}.jpg" alt="{esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
-            f'<figcaption>{esc(cap)}. North is at the top. The river’s line today is drawn in light blue{", which can sit off the river on this older, less accurate map" if year in ("1760", "1816") else ""}. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
+            f'<figcaption>{esc(cap)}. North is at the top. The river’s line today is drawn in light blue{", which can sit off the river on this older, less accurate map" if year in ("1756", "1760", "1816") else ""}. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
 _DCLA_CREDIT = "Ordnance Survey 1:1056 city sheet {sheet}, annotated by the Dublin Corporation Waterworks Department. WW/12/18. Courtesy of Dublin City Library &amp; Archive"
 def _archfig(f, cap, sheet):
     w, h = _jpeg_size(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg"))
@@ -515,6 +533,8 @@ OLD_MAPS = {
     "Samuel Lewis, writing in 1837, gives a different story. He says the Hibernian mills were set up in 1812 by Messrs. Willans to make the finest woollen cloth, gave work to nearly 500 people, and that the owners built houses for their workers and a chapel for the Independent church. That fits the woollen ‘Hibernia Mills’ sold in 1852, but not the 1782 flour mills of Arthur Guinness. " + src("lewis_kil", "hibernia", "guinness2"),
    ])],
  "heuston": [("On the old maps", [
+    _mapfig("heuston-1756", "The Camac in the open before the railway, on John Rocque’s map of the city, 1756: it runs from Bow Bridge (bottom left) along the foot of the Royal Hospital’s gardens and past Steevens’ Hospital (top centre) towards the Liffey, beyond the top edge of the sheet"),
+    "Rocque’s map of 1756 shows the ground before the station: the river open in a small valley between the Royal Hospital’s sloping gardens and Steevens’ Hospital, close to the line it follows in its culvert today. " + src("map_rocque1756"),
     _mapfig("heuston-1912", "Kingsbridge (now Heuston) Station on the 1912 Ordnance Survey map, with Steevens’ Hospital and the Royal Hospital"),
     "By 1912 this was all railway and hospital ground: the map shows the station, its goods sheds and Steevens’ Hospital, with the river already hidden in its culvert beneath. " + src("map_os1912"),
     _archfig("heuston-1909", "The 1909 Ordnance Survey city sheet from Bow Lane (bottom) up to Military Road and St John’s Road: Kennedy’s Villas, St Patrick’s and Steevens’ Hospitals, and the steep-sided valley of the Camac running north beside the book’s spine", "XVIII.55, 1909 edition"),
@@ -928,7 +948,10 @@ _NEWS = ["boards_lambs", "echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", 
 _LOCALHIST = ["joyce20", "joyce21", "joyce22", "joyce33", "ball_drim", "jackson1950", "obrennan1940", "brittas_hist", "corkagh_blog", "thack_talk", "ehd_thack", "ih_bow"]
 _HERITAGE += ["niah_kilbr", "exc_kearns"]
 _NEWS += ["mcnally_well"]
-_REPORTS = ["ifi2017", "camacfas", "lca"]
+_ONLINE += ["wiki_heuston"]
+_HERITAGE += ["dia_wood", "niah_heuston", "niah_quay", "ballyknockan"]
+_MAPSRC += ["map_rocque1756"]
+_REPORTS = ["ifi2017", "camacfas", "lca", "courtney_parkgate", "dart_fra"]
 _SIGNS = ["panel_clondalkin", "plaque_kearns", "plaque_mill", "plaque_hartnett"]
 def _ul(keys):
     return '<ul class="links plain">' + "".join(f'<li><a href="{SOURCES[k][1]}" rel="noopener">{esc(SOURCES[k][0])}</a></li>' if SOURCES[k][1] else f'<li>{esc(SOURCES[k][0])}</li>' for k in keys) + '</ul>'
