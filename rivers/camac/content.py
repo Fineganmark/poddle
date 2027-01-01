@@ -64,6 +64,7 @@ SOURCES = {
  "exc_drim": ("Eoin Sullivan, Drimnagh Castle, Drimnagh, excavation report 04E1673, excavations.ie", "https://excavations.ie/report/2006/Dublin/0015340/"),
  "echo_heritage": ("William O’Connor, ‘River heritage: a living thing with a past, present and future’, The Echo", "https://www.echo.ie/?p=111106"),
  "map_os1937": ("Ordnance Survey six-inch map, 1937 edition, on Dublin Historic Maps (courtesy OpenStreetMap Ireland and Brian Hollinshead)", "https://www.dublinhistoricmaps.ie/"),
+ "map_dcla1908": ("Ordnance Survey 1:1056 city sheets XVIII.55 (1909) and XVIII.65 (1908), surveyed 1837, revised 1907, annotated by the Dublin Corporation Waterworks Department. Dublin City Library and Archive, WW/12/18 (photographed December 2026)", ""),
  "map_os1912": ("Ordnance Survey six-inch map of the city, 1912, on Dublin Historic Maps (courtesy Morrough Lacey)", "https://www.dublinhistoricmaps.ie/"),
  "map_rocque": ("John Rocque, An Actual Survey of the County of Dublin, 1760, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
  "map_taylor": ("John Taylor, Map of the Environs of Dublin, 1816, on Dublin Historic Maps (courtesy Andrew Bonar-Law)", "https://www.dublinhistoricmaps.ie/"),
@@ -365,6 +366,11 @@ def _mapfig(f, cap):
     w, h = _jpeg_size(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg"))
     return (f'<figure class="fig diagram oldmap"><a href="img/camac/maps/{f}.jpg"><img src="img/camac/maps/{f}.jpg" alt="{esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
             f'<figcaption>{esc(cap)}. North is at the top. The river’s line today is drawn in light blue{", which can sit off the river on this older, less accurate map" if year in ("1760", "1816") else ""}. {esc(_MAPCREDIT[year])}.</figcaption></figure>')
+_DCLA_CREDIT = "Ordnance Survey 1:1056 city sheet {sheet}, annotated by the Dublin Corporation Waterworks Department. WW/12/18. Courtesy of Dublin City Library &amp; Archive"
+def _archfig(f, cap, sheet):
+    w, h = _jpeg_size(os.path.join(OUT_DIR, "img", "camac", "maps", f + ".jpg"))
+    return (f'<figure class="fig diagram oldmap"><a href="img/camac/maps/{f}.jpg"><img src="img/camac/maps/{f}.jpg" alt="{esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
+            f'<figcaption>{esc(cap)}. North is at the top. Photographed at the archive, so the sheet is not stretched to today’s streets. {_DCLA_CREDIT.format(sheet=sheet)}.</figcaption></figure>')
 def _photofig(f, cap):
     return (f'<figure class="fig diagram"><a href="img/camac/photos/{f}.jpg"><img src="img/camac/photos/{f}.jpg" alt="{esc(cap)}" width="1600" height="1200" loading="lazy" decoding="async"></a>'
             f'<figcaption>{esc(cap)}. {PHOTO_CREDIT}</figcaption></figure>')
@@ -432,12 +438,18 @@ OLD_MAPS = {
     _mapfig("kilmainham-mill-1912", "Kilmainham on the 1912 Ordnance Survey map: the mill race on the left, Kilmainham Gaol and the court house, Kilmainham Bridge, and a weir below it"),
     "On the 1912 map the mill race runs along the north side of the valley past the gaol, while the river passes under Kilmainham Bridge. A weir is marked a short way downstream, near the Royal Hospital’s burial grounds. " + src("map_os1912"),
    ])],
- "kilmainham": [("Another account of the Hibernian Mills", [
+ "kilmainham": [("On the old maps", [
+    _archfig("kilmainham-1908", "Mount Brown and Bow Bridge on the 1908 Ordnance Survey city sheet: the ‘Mountbrown Paper Mills’ with their ‘Mill Pond’, ‘Sluice’ and ‘Mill Race’ on the left, and the river running east to Bow Bridge", "XVIII.65, 1908 edition"),
+    "The Dublin Corporation’s own copy of the 1908 city sheet shows the river open all the way from Old Kilmainham to Bow Bridge, between the backs of the houses on Mount Brown and Bow Bridge street. At the west edge it marks ‘Mountbrown Paper Mills’, with a ‘Mill Pond’, a ‘Sluice’ and a ‘Mill Race’, and a foot stick (a plank footbridge) over the river. This is the Mount Brown paper mill whose pond and race, Sweeney says, are now gone. An arrow on the water shows the flow to the east, and above Bow Bridge the map names the ‘Cammock River’. " + src("map_dcla1908", "sweeney"),
+   ]),
+  ("Another account of the Hibernian Mills", [
     "Samuel Lewis, writing in 1837, gives a different story. He says the Hibernian mills were set up in 1812 by Messrs. Willans to make the finest woollen cloth, gave work to nearly 500 people, and that the owners built houses for their workers and a chapel for the Independent church. That fits the woollen ‘Hibernia Mills’ sold in 1852, but not the 1782 flour mills of Arthur Guinness. " + src("lewis_kil", "hibernia", "guinness2"),
    ])],
  "heuston": [("On the old maps", [
     _mapfig("heuston-1912", "Kingsbridge (now Heuston) Station on the 1912 Ordnance Survey map, with Steevens’ Hospital and the Royal Hospital"),
     "By 1912 this was all railway and hospital ground: the map shows the station, its goods sheds and Steevens’ Hospital, with the river already hidden in its culvert beneath. " + src("map_os1912"),
+    _archfig("heuston-1909", "The 1909 Ordnance Survey city sheet from Bow Lane (bottom) up to Military Road and St John’s Road: Kennedy’s Villas, St Patrick’s and Steevens’ Hospitals, and the steep-sided valley of the Camac running north beside the book’s spine", "XVIII.55, 1909 edition"),
+    "The larger city sheet of 1909 shows the same ground in more detail. ‘Cammock River’ is written at the bottom edge, by Irwin Street and Bow Lane, and from there a steep-sided valley, drawn with hatching, runs north past Kennedy’s Villas towards St John’s Road. No open water is drawn in it, which fits the river already running in a culvert here; that is our reading of the map. " + src("map_dcla1908"),
    ])],
 }
 for _s in STOPS:
@@ -818,7 +830,7 @@ FLOODS = f'''<div class="wrap page narrow"><header class="page-head"><p class="k
 # ---- sources
 
 # ---- sources, laid out as on the Poddle's sources page
-_MAPSRC = ["map_rocque", "map_taylor", "map_os1912", "map_os1937"]
+_MAPSRC = ["map_rocque", "map_taylor", "map_dcla1908", "map_os1912", "map_os1937"]
 _ONLINE = ["wiki", "wiki_kil", "wiki_inch", "wiki_mill", "lansdowne", "grattan", "tower", "brittas", "drimcastle", "bowlane", "guinness2", "hibernia", "logainm_robin"]
 _HERITAGE = ["day_fruitfield", "lewis_drim", "lewis_clon", "lewis_kil", "lewis_sag", "niah_holly", "exc_drim", "sweeney", "niah_oil", "ruins_oil", "ball", "niah_mill", "niah_gold", "swift", "clonmills", "corkagh", "bluebell", "drimres", "thack"]
 _NEWS = ["boards_lambs", "echo_heritage", "echo_oilfund", "mcgill1", "mcgill2", "echo_swift", "echo_oil", "inq_fas", "inq_stories", "inq_lansdowne", "ardagh", "otters", "crayfish", "ripples"]
