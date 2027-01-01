@@ -43,10 +43,13 @@ def flood_timeline():
         rows.append(f'<li><span>{esc(when)}</span><div>{esc(what)}{tag}<small class="tl-src">Source: {src}</small></div></li>')
     return '<ol class="timeline-list flood-timeline">' + "".join(rows) + "</ol>"
 
+# A plain paragraph may link a cited author to the sources list or the People page,
+# e.g. <a href="media.html#src-sweeney">...</a>; only those links are let through the escaping.
+_SRC_LINK = re.compile(r'&lt;a href=&quot;((?:media|people)\.html#[a-z0-9-]+)&quot;&gt;(.*?)&lt;/a&gt;')
 def para(p):
     if p == "<!--FLOODS-->":
         return flood_timeline()
-    return p if p.startswith("<") else f"<p>{esc(p)}</p>"
+    return p if p.startswith("<") else "<p>" + _SRC_LINK.sub(r'<a href="\1">\2</a>', esc(p)) + "</p>"
 
 
 def shell(slug, title, desc, body, active, image=None, article=False, noindex=False):
@@ -397,7 +400,7 @@ def wfig(*keys):
 SOURCES_PART = f'''<div class="sources-part"><header class="page-head"><p class="kicker">Sources</p><h2 class="sources-title" id="sources">Further reading</h2>
 <p class="dek">Maps, reports and articles used in putting this site together.</p></header>
 <section class="shout-out"><h2>Thank you, fellow Poddlers</h2><p>Here’s to the local historians who were following this river long before this site existed. A huge shout-out to my fellow Poddlers at <a href="https://www.hidden-dublin.com/poddle/poddle_resources.html" rel="noopener">Hidden Dublin</a> and the <a href="#poddle-research">Crumlin and Walkinstown History Group</a>, and of course to the great <a href="https://arranqhenderson.com/2017/07/18/the-best-poddle-river/" rel="noopener">Arran Henderson</a>.</p></section>
-<ul class="links">{"".join((f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' if u else f'<li>{esc(t)}</li>') for t, u in RESOURCES)}</ul>
+<ul class="links">{"".join((f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' if u else f'<li{" id=\"src-sweeney\"" if t.startswith("Clair L. Sweeney") else ""}>{esc(t)}</li>') for t, u in RESOURCES)}</ul>
 {SOURCES_RESEARCH}
 <section><h2>Photo credits</h2><p>Photographs from Wikimedia Commons, shown in black and white. Licences as stated; adapted (converted to black and white and resized).</p><ul class="links plain">
 <li><a href="https://commons.wikimedia.org/wiki/File:County_Dublin_-_Firhouse_Weir_-_20210110130610.jpg" rel="noopener">Firhouse Weir, 2021</a>: Tdr112, CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">licence</a>)</li>
@@ -426,17 +429,17 @@ SOURCES_PART = f'''<div class="sources-part"><header class="page-head"><p class=
 </ul><p>Maps: Ordnance Survey Ireland, published by UCD Library (UCD Digital Library), licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a>; the extracts on this site are cropped and resized and are shared under the same licence. Which sheet covers which stretch is our own reading of each sheet’s position, so a stretch may run onto the next sheet.</p></section>
 <section><h2>Printed sources</h2><ul class="links plain">
 <li>Guinness Archive, Diageo Ireland: extract from Arthur Guinness’s lease of St James’s Gate, 31 December 1759 (sent to poddle.ie, November 2026)</li>
-<li>Rev. Myles V. Ronan, “The Poddle River and its Branches”, Journal of the Royal Society of Antiquaries of Ireland, 6th series, vol. 17, no. 1 (1927), pp. 39–46</li>
+<li id="src-ronan">Rev. Myles V. Ronan, “The Poddle River and its Branches”, Journal of the Royal Society of Antiquaries of Ireland, 6th series, vol. 17, no. 1 (1927), pp. 39–46</li>
 <li>Rev. Myles V. Ronan, “The Poddle River (1803–1829)”, Journal of the Royal Society of Antiquaries of Ireland, vol. 78, no. 1 (1948), pp. 5–10</li>
-<li>Val. Jackson, “The Inception of the Dodder Water Supply”, Dublin Historical Record, vol. 15, no. 2 (1959), pp. 33–41</li>
+<li id="src-jackson">Val. Jackson, “The Inception of the Dodder Water Supply”, Dublin Historical Record, vol. 15, no. 2 (1959), pp. 33–41</li>
 <li>A. M. P. Smithson, “Christmas in Old Dublin”, Dublin Historical Record, vol. 41, no. 4 (1988), pp. 146–151</li>
 <li>P. J. Holden, “Local Taxation in Dublin, 1812”, Dublin Historical Record, vol. 12 (1951)</li>
-<li>F. Carroll, “The Ancient Name of the Poddle”, Dublin Historical Record, vol. 13, nos. 3/4 (1953), pp. 155–157</li>
+<li id="src-carroll">F. Carroll, “The Ancient Name of the Poddle”, Dublin Historical Record, vol. 13, nos. 3/4 (1953), pp. 155–157</li>
 <li>Virginia Davis, “Relations between the Abbey of St. Thomas the Martyr and the Municipality of Dublin c. 1176–1527”, Dublin Historical Record, vol. 40, no. 2 (1987), pp. 57–65</li>
 <li>F. E. Dixon, “Weather in Old Dublin”, Dublin Historical Record, vol. 13, nos. 3/4 (1953), pp. 94–107</li>
 <li>Dublin Historical Record articles are free to read on JSTOR with a free account. Thanks to James Scannell of the Old Dublin Society for the pointer.</li>
-<li>D. McEntee and M. Corcoran, The Rivers Dodder and Poddle: Mills, Storms, Droughts and the Public Water Supply (Dublin City Council), chapters 5, 11 and 19</li>
-<li>Sister Ann Dominica Fitzgerald O.P., “Down the Old Poddle”, in Elgy Gillespie (ed.), The Liberties of Dublin (E. and T. O’Brien, 1973), pp. 24–32</li>
+<li id="src-mcentee">D. McEntee and M. Corcoran, The Rivers Dodder and Poddle: Mills, Storms, Droughts and the Public Water Supply (Dublin City Council), chapters 5, 11 and 19</li>
+<li id="src-fitzgerald">Sister Ann Dominica Fitzgerald O.P., “Down the Old Poddle”, in Elgy Gillespie (ed.), The Liberties of Dublin (E. and T. O’Brien, 1973), pp. 24–32</li>
 <li>Dublin Corporation, Reports and Printed Documents, 1901, Report No. 129, “Report of the Paving Committee re Covering of the Poddle River at Donore Avenue”, pp. 301–316 (Dublin City Library and Archive)</li>
 <li>J. Warburton, J. Whitelaw and R. Walsh, History of the City of Dublin (1818), as quoted by McEntee and Corcoran</li>
 <li>Robert Mallet, Report on the proposed formation of reservoirs on the River Dodder (1844), as quoted by McEntee and Corcoran</li>
@@ -444,12 +447,12 @@ SOURCES_PART = f'''<div class="sources-part"><header class="page-head"><p class=
 <li>Dublin Corporation (Dublin City Council) minutes, 1901–1987, from the index entries for the Poddle supplied by Dublin City Library and Archive, 2026</li>
 <li>Dublin Corporation minutes, 1902 (p. 157), 1962 (p. 285), 1972 (p. 8), 1979 (pp. 327, 365–366) and 1986 (pp. 312, 321, 338, 397), and Reports 1971, vol. 1, Report No. 287/1971 (pp. 1251–1252), read from photographs by Mark Finegan at Dublin City Library and Archive, 22 December 2026</li>
 <li>Greater Dublin Strategic Drainage Study (2005)</li>
-<li>H. F. Berry, “The water supply of ancient Dublin”, Journal of the Royal Society of Antiquaries of Ireland 21 (1891), pp. 557–73</li>
+<li id="src-berry">H. F. Berry, “The water supply of ancient Dublin”, Journal of the Royal Society of Antiquaries of Ireland 21 (1891), pp. 557–73</li>
 <li>H. F. Berry, “Notes on an unpublished MS inquisition (AD 1258) relating to the Dublin city watercourse”, Proceedings of the Royal Irish Academy 24 (1902–4), pp. 39–46</li>
-<li>Weston St John Joyce, The Neighbourhood of Dublin (1912; 1988 edition), pp. 452–3</li>
-<li>William Domville Handcock, The History and Antiquities of Tallaght (1877; 2nd edition 1899)</li>
-<li>J. Hegarty, “The Dodder Valley”, Dublin Historical Record 2, no. 2 (1939), p. 62</li>
-<li>B. Mac Giolla Phádraig, History of Terenure (1954)</li>
+<li id="src-joyce">Weston St John Joyce, The Neighbourhood of Dublin (1912; 1988 edition), pp. 452–3</li>
+<li id="src-handcock">William Domville Handcock, The History and Antiquities of Tallaght (1877; 2nd edition 1899)</li>
+<li id="src-hegarty">J. Hegarty, “The Dodder Valley”, Dublin Historical Record 2, no. 2 (1939), p. 62</li>
+<li id="src-macgiollaphadraig">B. Mac Giolla Phádraig, History of Terenure (1954)</li>
 <li>Simpson (1997), as cited in the flood scheme’s EIAR Chapter 11, pp. 22–5</li>
 <li>Joseph W. Doyle, Ten Dozen Waters: The Rivers and Streams of County Dublin (2013; 2018 edition), as summarised in Wikipedia’s River Poddle article</li>
 <li>Poddle Flood Alleviation Scheme, Environmental Impact Assessment Report, Non-Technical Summary</li>
@@ -484,7 +487,7 @@ WILDLIFE = [
  ("The water", [
    "Like most urban watercourses, the Poddle suffers from pollution. When the Environmental Protection Agency sampled it at Priory Road, Kimmage, in 2007, it scored Q3 on the EPA’s scale, which means moderately polluted, and samples taken at four sites in 2020 gave the same score. The small creatures living in the riverbed were the hardier kinds, such as leeches, midge larvae, water hoglice and small snails, rather than the mayflies and stoneflies of the cleanest mountain streams.",
    "The city and county councils are working hard to address that. As part of the flood scheme, an integrated constructed wetland is being created in Tymon Park: a series of planted ponds that cleans the water naturally as it passes through, with the aim of bringing it up to a “good” standard.",
-   "Pollution is an old problem for the Poddle. In the 18th century the mills along its banks had already turned it into what Whitelaw and Walsh called “an immense sewer”, and there are accounts of cattle and horses dying after drinking from it."]),
+   "Pollution is an old problem for the Poddle. In the 18th century the mills along its banks had already turned it into what Warburton, Whitelaw and Walsh’s History of the City of Dublin (1818) called “an immense sewer”, and there are accounts of cattle and horses dying after drinking from it."]),
  ("Fish", [
    wfig("stickleback"),
    "The only fish caught when the river was electrofished in August and September 2020 was the three-spined stickleback. There were hundreds at Whitehall Park, but only five to ten at each of the other sites. Inland Fisheries Ireland says minnows live in the river too.",
