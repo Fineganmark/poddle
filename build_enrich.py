@@ -64,7 +64,7 @@ EXTRA = {
    "Tymon Park is split in two by the M50. The flood scheme’s documents call the part west of the motorway Tymon North and the part east of it Tymon Park. The Poddle flows through Tymon North, passes under the motorway and carries on into Tymon Park.",
    "East of the M50 a field inspection in March 2019 noted a number of ponds in the park, and that at the park’s eastern end the river runs behind the gardens of a housing estate."])],
  "palace-street": [("Out of the Lower Castle Gate", [
-   "The engineering report for the Ship Street development cites Clair Sweeney’s Rivers of Dublin, which says the exact historic line of the river through the city is not known, although the section through Dublin Castle is well documented.",
+   "The engineering report for the Ship Street development cites Clair L. Sweeney’s book The Rivers of Dublin (1991, revised 2017), which says the exact historic line of the river through the city is not known, although the section through Dublin Castle is well documented.",
    "According to that account the river ran along the city walls and the castle ramparts, around the Royal Chapel, and out at the Lower Castle Gate at Palace Street and Dame Street."])],
  "ship-street-little": [("The ground beneath", [
    "Boreholes sunk for the nearby Ship Street application in 2005 found made ground, soil built up by people, to between 3 and 5 metres down, glacial till to about 9 metres, and limestone bedrock between 7 and 9 metres down.",
@@ -80,7 +80,7 @@ EXTRA = {
    "A 1244 inquisition ordered by the justiciar Maurice Fitzgerald looked at how to bring more water to Dublin, and the Dodder weir was enlarged."])],
  "second-diversion": [("The agreement of 1259", [
    "In 1245 the King directed John FitzGeffrey to finish his hall in the castle and to bring water to it by the summer of 1246. A 1259 inquisition records an agreement between the monks of St Thomas’s and the citizens to make the new watercourse.",
-   "The heritage chapter, drawing on H. F. Berry in 1891, says the watercourse was built in the middle of the 13th century, with its head at Balrothery. It flowed north-east, skirting the churchyard wall at Templeogue, and was joined by the Poddle at Mount Down Flour Mills. From there the two ran as one stream to the Tongue at Kimmage."])],
+   "The heritage chapter, drawing on the historian H. F. Berry in 1891, says the watercourse was built in the middle of the 13th century, with its head at Balrothery. It flowed north-east, skirting the churchyard wall at Templeogue, and was joined by the Poddle at Mount Down Flour Mills. From there the two ran as one stream to the Tongue at Kimmage."])],
 }
 for _s in STOPS + HISTORY + [dict(slug="planning-record")]:
     pass
